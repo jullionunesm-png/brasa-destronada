@@ -32,7 +32,7 @@ body{overscroll-behavior:none;-webkit-touch-callout:none}button{touch-action:man
 /* ================= TELAS: base ================= */
 .toque .painel{width:100%;max-width:980px;max-height:100dvh;padding:var(--st_) var(--sr) var(--sb) var(--sl);gap:10px;overscroll-behavior:contain;scrollbar-width:none}.toque .painel::-webkit-scrollbar,.toque .corpo::-webkit-scrollbar{display:none}
 .toque .painel h2{font-size:clamp(22px,7vmin,34px)}.toque .painel h3{font-size:18px}.toque .corpo{grid-auto-rows:max-content;scrollbar-width:none;overscroll-behavior:contain;padding:0}
-.toque #ov .painel:has(>:is(.ir,.doisB):last-child){padding-bottom:0}.toque #ov .painel>:is(.ir,.doisB):last-child{position:sticky;z-index:2}.toque #ov .painel>.ir:last-child{justify-self:stretch;text-align:center;bottom:var(--sb);margin-bottom:var(--sb);box-shadow:0 20px 0 8px #181512}.toque #ov .painel>.doisB:last-child{bottom:0;padding:8px 0 var(--sb);background:#181512;box-shadow:0 0 0 2px #181512}
+.toque #ov .painel:has(>:is(.ir,.doisB):last-child){padding-bottom:0}.toque #ov .painel>:is(.ir,.doisB):last-child{position:sticky;z-index:2}.toque #ov .painel>.ir:last-child{justify-self:stretch;text-align:center;bottom:var(--sb);margin-bottom:var(--sb);box-shadow:0 20px 0 8px #100d1e}.toque #ov .painel>.doisB:last-child{bottom:0;padding:8px 0 var(--sb);background:#100d1e;box-shadow:0 0 0 2px #100d1e}
 .toque .ir b,.toque .ofi>button b{font-size:17px}.toque .ir,.toque .ofi>button{padding:7px 18px}
 .toque .lista button{min-height:48px}.toque :is(.dead,.win,.pausa) .lista{gap:2px}.toque .pausa .lista{grid-template-columns:auto}.toque .lista b{font-size:21px}
 .toque .op{min-height:52px;padding:4px 0}.toque .aj button{width:46px;height:44px;display:grid;place-items:center;padding:0}.toque .aj output{min-width:5.4em}
@@ -64,7 +64,7 @@ body{overscroll-behavior:none;-webkit-touch-callout:none}button{touch-action:man
 }
 /* ================= EM PÉ ================= */
 @media (orientation:portrait){
- .toque #ov.menu{background:linear-gradient(#17151200 46%,#171512d9 66%,#171512 100%);place-items:end stretch}
+ .toque #ov.menu{background:linear-gradient(#100d1e00 46%,#100d1ed9 66%,#100d1e 100%);place-items:end stretch}
  .toque #ov.menu .painel.menu{height:100dvh;width:100%;padding:calc(var(--st_) + 2.2dvh) 24px calc(var(--sb) + 6px);grid-template-rows:auto 1fr auto;justify-items:stretch}.toque .painel.menu .titulo{text-align:center}.toque .painel.menu .titulo h1{font-size:clamp(44px,15vw,84px)}.toque .painel.menu .titulo p{display:none}.toque .painel.menu .lista{justify-items:stretch;align-self:end}.toque .painel.menu .lista button{min-height:48px;border-left:0;border-bottom:1px solid #ffffff1f;padding:6px 2px}.toque .painel.menu .prog{width:100%}
  #alav{left:calc(var(--sl) + 58*var(--b))}.toque .tl{gap:4px}.toque #vida{width:40vw}.toque #calor{width:34vw}.toque .tr{right:var(--sr);top:calc(var(--st_) + 50px)}.toque #obj{top:calc(var(--st_) + 88px);max-width:92vw}.toque #chefe{top:calc(var(--st_) + 130px);width:88vw}.toque #mis{top:calc(var(--st_) + 78px)}.toque #dica,.toque #chefe.on~#dica{bottom:calc(var(--sb) + 262*var(--b));width:86vw}.toque #combo{top:30%}.toque #aviso{top:21%;max-width:88vw;width:max-content}.toque #achados{top:calc(var(--st_) + 130px)}.toque #faixa.vilao :is(img,canvas){width:104px;height:104px}.toque #faixa{padding-inline:14px}.toque #faixa b{font-size:28px}
  .toque #ov .cartas{display:grid;grid-template-columns:1fr;gap:9px}.toque #ov .cartas>.carta{max-width:none;width:100%;grid-template-columns:44px 1fr;column-gap:12px;text-align:left;justify-items:start}.toque #ov .cartas>.carta>*{grid-column:2;margin-inline:0}.toque #ov .cartas>.carta>i{grid-column:1;grid-row:1/span 4;align-self:center}
@@ -74,7 +74,7 @@ body{overscroll-behavior:none;-webkit-touch-callout:none}button{touch-action:man
  .toque .ofi{flex-wrap:wrap}.toque .hub>.ofi:first-child .abas{order:3;flex:1 0 100%}.toque .hub>footer{flex-wrap:nowrap}.toque .ofi .cz{margin-left:auto}
  .toque .corpo.aba-fases{display:block;overflow:auto;height:auto}.toque .mapa{display:grid;grid-template-rows:auto auto;gap:8px}.toque .terra{height:min(58dvh,560px);--u:clamp(8px,2.3vmin,13px)}.toque .fdet{margin-top:14px;overflow:visible}
  .toque .terra h3{font-size:18px;top:8px}.toque .vf{height:96px}.toque .vf :is(img,canvas){height:104px}
- .toque div.invg{grid-template-columns:1fr;gap:14px;height:auto}.toque .manequim{--u:8.4px}.toque .res{grid-template-columns:1fr 1fr}.toque .grade{grid-template-columns:repeat(6,1fr)}.toque .mochila{order:-1}.toque .boneco{order:1}.toque .det{grid-column:auto;order:2;position:sticky;bottom:0;z-index:3;max-height:42dvh;overflow:auto;background:#181613;box-shadow:0 -10px 18px #181613;padding-top:4px;scrollbar-width:none}
+ .toque div.invg{grid-template-columns:1fr;gap:14px;height:auto}.toque .manequim{--u:8.4px}.toque .res{grid-template-columns:1fr 1fr}.toque .grade{grid-template-columns:repeat(6,1fr)}.toque .mochila{order:-1}.toque .boneco{order:1}.toque .det{grid-column:auto;order:2;position:sticky;bottom:0;z-index:3;max-height:42dvh;overflow:auto;background:#100d1e;box-shadow:0 -10px 18px #100d1e;padding-top:4px;scrollbar-width:none}
  .toque .ops,.toque .amigos,.toque .receitas,.ctls{grid-template-columns:1fr}
  .toque .conv,.toque .conv.curta{grid-template-columns:1fr;gap:14px}.toque .fala{align-items:start}
 }
@@ -101,3 +101,14 @@ body{overscroll-behavior:none;-webkit-touch-callout:none}button{touch-action:man
 .toque #ov.menu .painel.menu{align-content:safe center}
 @media (orientation:landscape){.toque .painel.menu .lista{grid-template-columns:auto auto;justify-content:start;column-gap:22px}.toque .painel.menu .lista button{min-width:200px}}
 .toque .masD .lista button,.toque .linhaG button{min-height:44px}.toque .campo input{min-height:46px}
+/* v19: acabamento novo no celular */
+.toque .carta>i{width:42px;height:42px}.toque .carta>i svg{width:23px;height:23px}
+.toque #retH{width:38px;height:38px}.toque #caraH{border-width:1px}.toque #nivel{font-size:10px;bottom:-5px}.toque .tl{column-gap:8px}
+.toque #jogo #mini{width:calc(var(--u)*17);height:calc(var(--u)*11)}
+.toque .painel.menu .lista.curta{display:flex;gap:8px}.toque .painel.menu .lista.curta button{min-width:0;width:auto;flex:none;padding:3px 16px}.toque .painel.menu .lista.curta b{font-size:15px}.toque .painel.menu .lista{gap:6px}
+.toque .lista button,.toque .painel.menu .lista button{border:1px solid #ffffff26;padding:5px 12px}
+.toque .cenah .bal{padding:26px 16px 12px}.toque .cenah .bal p{min-height:0}.toque .passoC{font-size:12px}
+.toque #faixa.falaM{top:calc(var(--st_) + 62px);max-width:min(58vw,420px)}.toque #faixa.falaM :is(img,canvas){width:46px;height:46px}.toque #faixa.falaM b,.toque #faixa.falaM span{font-size:13px}
+@media (orientation:portrait){.toque .cabT{flex-wrap:wrap}.toque .cabT .fch,.toque .fala .fch{flex:1 0 100%;margin:0}.toque .fala{flex-wrap:wrap}.toque #vida{width:33vw}.toque #calor{width:28vw}.toque #vidaN,.toque #calorN{font-size:11px}.toque #faixa.falaM{top:calc(var(--st_) + 176px);max-width:92vw}.toque .painel.menu .lista button{border-bottom:1px solid #ffffff26}.toque .res{gap:0 14px}}
+@media (orientation:landscape){.toque #vida{width:min(27vw,190px)}.toque #calor{width:min(23vw,164px)}}
+@media (orientation:portrait){.toque #obj{left:var(--sl);transform:none;max-width:46vw}.toque #obj b{white-space:normal}}

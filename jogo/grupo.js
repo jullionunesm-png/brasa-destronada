@@ -44,7 +44,7 @@ function limpo(o,n=0){const r={};for(const k in o){if(k[0]==='_'||k[0]==='$'||k=
 function volta_(o){for(const k in o){const v=o[k];if(v&&typeof v==='object'){if(v.$e!==undefined)o[k]=G.foes.find(e=>e.id===v.$e);else if(v.$j!==undefined)o[k]=pDe(v.$j);else if(!Array.isArray(v))volta_(v)}}return o}
 const poeFila=(t,d)=>{GR.fila.push([t,d])};
 /* efeitos que eu causo e os outros também veem (chamado por efeito, faiscas e toca quando ecoa está ligado) */
-let ecoa=0;const SEMECO=new Set(['txt','poeira','brilho','metade','fant','portal']);
+let ecoa=0;const SEMECO=new Set(['alvo_','txt','poeira','brilho','metade','fant','portal']);
 function ecoFx(o){if(!emG()||SEMECO.has(o.k)||GR.fx.length>26)return;GR.fx.push(limpo(o))}
 function ecoSom(k){if(ecoa===2&&emG()&&GR.som.size<6)GR.som.add(k)}
 /* ================= O QUE MUDOU DESDE O ÚLTIMO ENVIO ================= */

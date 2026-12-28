@@ -89,7 +89,7 @@ function inimigo(e,dt){
 /* ================= VILÕES ================= */
 /* três fases de luta: em 66% e 33% da vida, o vilão se enfurece */
 /* no meio da luta: ele fala e Ardan responde */
-function falaMeio(e,f){const m=VIL[ph()]?.m[f-1],n=FOES[e.k].n;faixa={t:f>1?'MAGIA FINAL':'FÚRIA',s:m?`${n}: “${m[0]}”`:n+(f>1?' luta com tudo.':' acelera.'),b:1,a:0,d:2};if(m)depois(2.1,()=>{if(e.hp>0&&!G.scr)faixa={t:'Ardan',s:`“${m[1]}”`,a:0,d:1.7}})}
+function falaMeio(e,f){const m=VIL[ph()]?.m[f-1],n=FOES[e.k].n;faixa=m?{q:e.k,t:n,h:f>1?'Última fúria':'Fúria',s:m[0],b:1,a:0,d:2.8}:{t:f>1?'MAGIA FINAL':'FÚRIA',s:n+(f>1?' luta com tudo.':' acelera.'),b:1,a:0,d:2};if(m)depois(2.9,()=>{if(e.hp>0&&!G.scr)faixa={q:'ardan',t:'Ardan',s:m[1],a:0,d:2.4}})}
 function ordemChefe(e){const q=e.hp/e.max,f=q<.33?2:q<.66?1:0;if(f>e.fase){e.fase=f;e.vel=[1,.88,.77][f];e.imune=1.1;G.golpes=G.golpes.filter(h=>h.heroi);G.balas=G.balas.filter(b=>b.heroi);falaMeio(e,f);toca('boss');treme(.8);onda(e.x,e.y,6,PH().c,.6);faiscas(e.x,e.y,40,['#fff',PH().c],11);const a=angDe(e,G.p);if(dist(e,G.p)<4){G.p.vx=Math.cos(a)*14;G.p.vy=Math.sin(a)*14}
   e.co=(function*(){yield .9;if(e.k!=='reflexo'){for(let i=0;i<=f;i++)nascer(pick(PH().pool),undefined,undefined,.9);roda(e,10+f*4,5)}yield .4})();e.esp=0;return true}return false}
 function* ataqueChefe(e){

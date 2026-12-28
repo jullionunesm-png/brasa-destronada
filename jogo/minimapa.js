@@ -25,7 +25,7 @@ function minimapa(dt){const c=$('mini');if(!c)return;const on=!G.scr&&!pausado&&
  const poe=(b,dx,dy,esc)=>{const f=b.foto;if(!f)return;x.drawImage(f.c,X(dx-MX),Y(dy-MY),PASX*e+.6,PASY*e+.6);if(esc){x.fillStyle=`rgba(8,6,14,${esc})`;x.fillRect(X(dx-MX),Y(dy-MY),PASX*e+.6,PASY*e+.6)}};
  for(const k in a.l){const b=mundo.id[a.l[k]];if(!vale(a,k)||!b.est)continue;/* uma foto nova por vez, e nunca no meio da luta */if(!b.foto||b.foto.pl&&b.chao&&b.chao.pronto){if(emLuta())continue;fotoArea(b)}poe(b,DR[k][0]*PASX,DR[k][1]*PASY,feita(b.id)?.25:.5)}
  fotoArea(a);poe(a,0,0,0);
- for(const s of G.portas||[]){const i=s.lado?corP(s.t):'#ffd34d';x.globalAlpha=.65+.35*Math.sin(tR*5);cruPt(x,X(s.x),Y(s.y),3.2,i);x.globalAlpha=1}
+ for(const s of G.portas||[]){const r=Math.max(8,w*.042)*(s.lado?1:1.12+.1*Math.sin(tR*4)),y=clamp(Y(s.y),r,h-r),q=clamp(X(s.x),r,w-r);x.drawImage(emblema(s.t),q-r,y-r,r*2,r*2)}
  for(const n of G.npcs)cruPt(x,X(n.x),Y(n.y),2.6,'#7dffb0');if(G.ponto&&!G.ponto.us)cruPt(x,X(G.ponto.x),Y(G.ponto.y),3.2,'#ffe27a');
  for(const o of G.objs)cruPt(x,X(o.x),Y(o.y),1.5,'#ffb01f');for(const i of G.itens)if(i.k==='eq')cruPt(x,X(i.x),Y(i.y),2.4,RAR[i.it.r].c);
  for(const o of destinos())cruPt(x,X(o.x),Y(o.y),3.4,'#ffd34d');

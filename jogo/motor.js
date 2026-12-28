@@ -229,7 +229,7 @@ function golpear(e,d,ang,o={}){
  elementos(e,clamp(d/danoArma(),.3,3),ang);
  calor((o.pesado?.7:.35)*(G.w==='foice'?1.6:1));G.combo++;G.combT=3.2;G.best=Math.max(G.best,G.combo);conta('combo',0,G.combo);G.hits++;toca(crit?'crit':o.pesado?'heavy':'h');
  if(has('roubo')&&++G.vh>=15-3*has('roubo')){G.vh=0;curar(1);efeito({k:'elo2',x:e.x,y:e.y,c:'#ff2e5f',d:.4})}
- if(zonas.some(z=>z.k==='lua')&&++G.vl>=5){G.vl=0;curar(1);efeito({k:'elo2',x:e.x,y:e.y,c:'#ff2e5f',d:.4})}
+ if(zonas.some(z=>z.k==='lua')&&++G.vl>=5){G.vl=0;luaCura(e)}
  if(e.hp>0){if(aff('aliado'))queima(e,1);if(G.w==='sledge'&&!boss(e))tonteia(e,.6);if(G.w==='bellows')queima(e,1);if(G.w==='sabre')sangra(e,G.up>1?7:3);if(G.w==='montante'&&!boss(e))tonteia(e,G.up>1?.7:.35)}
  if(aff('lasca'))G.shards=Math.min(6,G.shards+.5)}
 /* ================= CONTRA-ATAQUE =================
@@ -320,6 +320,7 @@ function ferirInimigo(e,d,ang,src,o={}){
  d=Math.max(o.exato?.05:.5,d);aoFerir(e,d);e.hp-=d;e.flash=.11;e.fdx=Math.cos(ang||0);e.fdy=Math.sin(ang||0);e.flz=o.crit||o.pesado?1.6:1;if(!o.dot)e.levou=G.t;
  const c=COR[src]||'#ffd98a',X=e.x,Y=e.y-e.r*.7,forte=o.crit||o.pesado,dot=o.dot;
  texto(X+(o.exato?pick([-.75,.75]):0),Y-(o.exato?.1:.5),Math.max(1,Math.round(d*DD)),o.crit?'#ffe27a':c,(o.crit?1.45:o.pesado?1.25:dot?.7:.95));
+ toqueAlvo(e,src,dot);
  if(!dot){efeito({k:'impacto',x:X-Math.cos(ang||0)*e.r*.5,y:Y,ang,c,z:forte?1.5:.9,d:forte?.28:.2});faiscas(X,Y,forte?16:7,['#fff',c,'#ff8a2a'],forte?9:6,ang)}
  if(!dot&&ang!==undefined&&!boss(e)&&e.k!=='selo'){const m=e.el?.5:1;e.kx+=Math.cos(ang)*(o.emp||2)*m;e.ky+=Math.sin(ang)*(o.emp||2)*m;e.lanc=o.emp>7?.35:e.lanc}
  if(src==='arma'){treme(o.crit?.16:o.pesado?.22:.05);postura(e,o.pesado?9:4);if(!boss(e)&&!e.el&&o.pesado&&e.co&&!e.arm)cancela(e)}else if(src==='riposta')postura(e,30);else if(src==='poder'||src==='cenario')postura(e,14);
@@ -341,7 +342,7 @@ function morre(e,ang,forte){
 const item=(k,e)=>G.itens.push({k,x:e.x,y:e.y,z:.3,vx:rnd(-2,2),vy:rnd(-2,2),vz:4,t:0});
 const congela=(e,t)=>{if(e.hp<=0||e.imu>0)return;e.fz=Math.max(e.fz,boss(e)?t*.4:t);if(!boss(e)||e.fz>.5)cancela(e);faiscas(e.x,e.y-.3,10,['#fff','#9df4ff'],4);toca('gelo');if(boss(e))e.imu=6},sangra=(e,n)=>{e.bl=Math.min(12,Math.max(e.bl,n+Math.floor(G.at.san/2)))},envenena=(e,n)=>{e.po=Math.min(12,Math.max(e.po,n))},queima=(e,n)=>{e.qu=Math.min(8,e.qu+n)},tonteia=(e,t)=>{if(boss(e))return;e.stun=Math.max(e.stun,t);if(t>.4)cancela(e)};
 function raio(e,d,de){if(!e||e.hp<=0)return;const o=de||{x:e.x+rnd(-1,1),y:e.y-7};efeito({k:'raio',x:o.x,y:o.y-.3,X:e.x,Y:e.y-.3,d:.22});e.sh=4;ferirInimigo(e,d,angDe(o,e),'raio',{emp:1});toca('z')}
-function explode(x,y,r,d,c,o={}){onda(x,y,r,c,.38);efeito({k:'bola',x,y,r,c,d:.3});faiscas(x,y,20,['#fff',c],r*3.2);efeito({k:'fumo',x,y,r:Math.min(3,r)*.8,c:'#1a1030',d:.95});treme(.25);if(o.som!==0)toca('n');mancha(x,y,'queima');if(o.vis)return;for(const e of vivos())if(dist(e,{x,y})<r+e.r)ferirInimigo(e,d,angDe({x,y},e),o.src||'poder',{emp:o.emp||6,pesado:o.pesado});baterCenario(x,y,r,0,7,d);if(o.fere&&dist(G.p,{x,y})<r+.2)atingir({dano:harm(),cor:'rubro',cenario:1,ang:angDe({x,y},G.p)})}
+function explode(x,y,r,d,c,o={}){onda(x,y,r,c,.38);efeito({k:'bola',x,y,r,c,d:.3});faiscas(x,y,20,['#fff',c],r*3.2);efeito({k:'fumo',x,y,r:Math.min(3,r)*.8,c:/^#[0-9a-f]{6}$/i.test(c)?mistura(c,'#1c1826',.72):'#1c1826',an:1,d:.8});treme(.25);if(o.som!==0)toca('n');mancha(x,y,'queima');if(o.vis)return;for(const e of vivos())if(dist(e,{x,y})<r+e.r)ferirInimigo(e,d,angDe({x,y},e),o.src||'poder',{emp:o.emp||6,pesado:o.pesado});baterCenario(x,y,r,0,7,d);if(o.fere&&dist(G.p,{x,y})<r+.2)atingir({dano:harm(),cor:'rubro',cenario:1,ang:angDe({x,y},G.p)})}
 /* objetos golpeáveis: caixa, vagem, bobina, parede rachada, baú e barril */
 function baterCenario(x,y,r,ang,arc,d){bateMec(x,y,r,ang,arc);
  for(let j=Math.max(0,(y-r)|0);j<=Math.min(H-1,y+r);j++)for(let i=Math.max(0,(x-r)|0);i<=Math.min(W-1,x+r);i++){const m=G.map[j][i];if(!'cVZ%T'.includes(m))continue;const X=i+.5,Y=j+.5,q=Math.hypot(X-x,Y-y);if(q>r+.4||(arc<6.3&&Math.abs(difAng(Math.atan2(Y-y,X-x),ang))>arc/2+.4))continue;
