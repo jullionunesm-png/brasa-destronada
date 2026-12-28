@@ -71,7 +71,7 @@ function atravessa(d){const a=AQ(),b=mundo.id[a.l[d]];if(!b)return;a0A=a.andar;p
 function chega(b){const nova=!feita(b.id);if(nova&&!b.lado&&G.tfF!==ph()&&(G.room-1)%4===0){G.tf=0;G.tfF=ph()}
  if(G.masm){if(nova&&!b.lado&&a0A!==b.andar)faixa=faixaMasm(b)}else if(nova&&!b.lado&&(b.n-1)%4===0)faixa=faixaFase();
  if(QUIETA.includes(G.type)){if(nova){if(!G.masm||b.lado)faixa={t:LUGARES[G.type][0],s:LUGARES[G.type][1],a:0,d:2.4};conta('lugar')}abrePortas()}else if(!nova)G.portas=saidas();else guardaP()}
-const faixaFase=()=>({t:PH().n,s:PH().lore,h:REALMS[realm()].n+' · Fase '+(ph()+1),a:0,d:3.6});
+const faixaFase=()=>({t:PH().n,s:PH().lore,h:REALMS[realm()].n+', fase '+(ph()+1),a:0,d:3.6});
 const LUGARES={loja:['Loja','Alguém ainda vende, mesmo em guerra.'],fonte:['Fonte de magia','Chegue perto da fonte para se curar.'],forja:['Forja','O carvão continua quente.'],evento:['Encontro','Tem alguém aqui.'],santuario:['Santuário','Um poder espera por dono.'],secreta:['Sala secreta','Só um dos três baús pode ser aberto.'],memoria:['Memória do rei','Este lugar lembra de você.'],acampamento:['Acampamento','Gente do seu reino se esconde aqui.'],covil:['Covil','Campeões guardam um tesouro.'],chefe:['Vilão','']};
 /* a luta começa quando o herói está mesmo dentro */
 function comeca(){const p=G.p,fora=p.x<1.5||p.x>W-1.5||p.y<1.8||p.y>H-1.6;G.espera=0;G.t0=0;G.dor=0;if(fora){p.x=clamp(p.x,1.7,W-1.7);p.y=clamp(p.y,2,H-1.9);onda(p.x,p.y,1.6,corH(),.4)}

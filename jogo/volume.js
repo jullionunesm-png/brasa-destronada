@@ -24,6 +24,7 @@ float pr(int i,vec3 w,out vec4 e){vec3 p=lc(i,w);vec4 a=tx(i,4);e=tx(i,5);int t=
  if(t==6){/* lâmina */float v=clamp((p.y+a.x)/(2.*a.x),0.,1.),w=a.y*(1.-smoothstep(a.w,1.,v))*mix(1.,.86,v)+.001;float zz=a.z*min(1.,w/a.z+.12);vec3 q=abs(p);float d=(q.x/w+q.z/zz-1.)*min(w,zz)*.9;return max(d,q.y-a.x)*.75;}
  if(t==7){/* cristal */vec3 q=abs(p);float r=max(q.x*.866+q.z*.5,q.z),v=p.y/a.x;return max(r-a.y*(v>0.?1.-pow(max(v,0.),1.6):1.+v*.5),q.y-a.x)*.7;}
  if(t==8){/* cúpula oca */float r=length(p);float d=abs(r-a.x)-a.w;d=max(d,a.y-p.y);float g=abs(atan(p.x,p.z));return max(d,min(e.w-g,1.)*r*.8*step(.01,e.w)-(e.w<.01?1.:0.));}
+ if(t==9){/* pele esticada entre três pontos, com a borda de fora cavada */vec2 K=a.yz,h=normalize(K),bc=K-vec2(0.,a.x);float l=length(bc);bc/=l;vec2 w=p.xy-vec2(0.,a.x);float s=clamp(dot(w,bc)/l,0.,1.),v=clamp(p.x/K.x,0.,1.);p.z+=e.w*.8*v*(1.-v);float d=max(max(-p.x,dot(p.xy,vec2(h.y,-h.x))),dot(w,vec2(-bc.y,bc.x))+e.w*4.*s*(1.-s));return max(d,abs(p.z)-a.w)*.62;}
  return 1.;}
 float sm(float a,float b,float k,out float h){h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}
 /* cada peça ocupa um trecho [TN,TF] ao longo do raio; longe dele, nem precisa ser calculada */
@@ -49,6 +50,7 @@ void mat(vec3 p,out vec3 c,out vec4 m,out float hh,out float pt){c=vec3(0);m=vec
  else if(pt<12.5){/* brocado: losangos bordados na segunda cor */vec2 g=vec2(atan(q.x,q.z)*.17,q.y)*s*15.;g.x+=step(1.,mod(g.y,2.))*.5;vec2 f=fract(g)-.5;float l=abs(f.x)+abs(f.y)*.8,a=fb(u*vec3(9,2.5,9)),r=clamp(1.-smoothstep(.02,.055,abs(l-.31))+1.-smoothstep(.07,.11,l),0.,1.)*(.55+.6*ns(u*vec3(90,160,90)));hh=a*.02+r*.005;c*=.62+.62*a;c=mix(c,c2(ib),clamp(r,0.,1.)*.85);m.x-=r*.35;m.y=r*.5;}
  else if(pt<13.5){/* metal gravado: volutas em baixo relevo */vec2 g=vec2(atan(q.x,q.z)*.17,q.y)*s*52.;float w=sin(g.x+sin(g.y)*1.6)*cos(g.y+cos(g.x)*1.6),r=smoothstep(.02,.16,abs(w)),a=fb(u*11.);hh=r*.007+a*.004;c*=(.34+.72*r)*(.75+.4*a);m.x+=(1.-r)*.3;}
  else if(pt<14.5){/* rocha com veios acesos na segunda cor */float a=fb(u*7.),k=abs(ns(u*4.6+ns(u*9.)*.5)-.5),w=.012+.05*ns(u*2.3+3.),g=1.-smoothstep(w*.45,w,k),b=1.-smoothstep(w,w*3.6,k);hh=a*.03-b*.02;c*=(.5+.85*a)*(1.-.5*b);c+=c2(ib)*b*.22;c=mix(c,c2(ib),g);m.z=max(m.z,g);}
+ else if(pt>15.5){/* pele de asa: escura no pulso, segunda cor na borda, com nervuras */float r=length(q.xy)*s,t=atan(q.x,q.y),a=fb(u*3.),k=abs(ns(vec3(t*7.+ns(u*2.5)*1.6,r*1.1,3.))-.5),f=abs(ns(u*4.2+8.)-.5);float g=1.-smoothstep(.02,.09,k),b=1.-smoothstep(.01,.05,f);c=mix(c*(.55+.7*a),c2(ib)*(.7+.5*a),smoothstep(.55,2.9,r+a*.7-.35));c*=1.-.5*g-.22*b;hh=g*.012+b*.005;}
  else{/* vidro */float a=ns(u*5.);hh=a*.003;c*=.8+.4*a;}
  hh*=smoothstep(0.,.7,bd);/* o relevo some na emenda de duas peças, senão aparece um risco */}
 vec3 env(vec3 r){float y=r.y;vec3 c=mix(vec3(.05,.045,.05),vec3(.2,.23,.3),smoothstep(-.2,.7,y));c+=vec3(.95,.86,.72)*pow(max(dot(r,normalize(vec3(-.55,.62,.6))),0.),14.)*1.6;c+=vec3(.35,.45,.7)*pow(max(dot(r,normalize(vec3(.8,.25,-.45))),0.),8.)*.9;return c;}
@@ -79,7 +81,7 @@ void main(){vec2 u=V.xy+gl_FragCoord.xy/S*V.zw;vec3 a=R*u.x+U*u.y-F*6.;cull(a,F,
  float rm=pow(1.-nv,3.);col+=rm*max(dot(nn,normalize(vec3(.75,.35,-.55))),0.)*vec3(.55,.68,.95)*.95*ao;
  col+=FC*max(dot(nn,normalize(vec3(.1,-.75,.5))),0.)*c*ao;
  col+=RC*(pow(1.-nv,2.4)*max(dot(nn,normalize(vec3(-.82,.3,-.45))),0.)*2.2+pow(1.-nv,3.)*.25)*ao;
- if(pt>14.5){col=c*(.2+.55*pow(1.-nv,1.7)+.75*max(dot(nn,-kd)*.6+.25,0.))+fr*min(dd*.3/(nv*.6+.2),7.)*sh*2.+env(rf)*(.12+.8*pow(1.-nv,3.));}
+ if(pt>14.5&&pt<15.5){col=c*(.2+.55*pow(1.-nv,1.7)+.75*max(dot(nn,-kd)*.6+.25,0.))+fr*min(dd*.3/(nv*.6+.2),7.)*sh*2.+env(rf)*(.12+.8*pow(1.-nv,3.));}
  float gz=dot(col,vec3(.3,.59,.11));col=mix(vec3(gz),col,1.1);col=mix(col,c*(.55+.75*nv),clamp(m.z,0.,1.));
  col=col*(2.51*col+.03)/(col*(2.43*col+.59)+.14);col=pow(clamp(col,0.,1.),vec3(1./2.2));o=vec4(col,1.);}`;
 let VG=null,volRuim=false,VP=null;
@@ -102,8 +104,8 @@ const mpos=([x,y,z],r)=>{const m=r?mrot(...r):[1,0,0,0,0,1,0,0,0,0,1,0];m[3]=x;m
 function osso(p,r,f){MV.push(mul(MV[MV.length-1],mpos(p,r)));f();MV.pop()}
 const linr=v=>Math.pow(v/255,2.2), corL=h=>{if(h.length===4)h='#'+h[1]+h[1]+h[2]+h[2]+h[3]+h[3];const n=parseInt(h.slice(1,7),16);return[linr(n>>16),linr(n>>8&255),linr(n&255)]};
 /* material: cor, textura, aspereza, metal, emissão, escala */
-const TEX={liso:0,pano:1,couro:2,aco:3,pedra:4,pelo:5,malha:6,gelo:7,madeira:8,pele:9,brasa:10,escama:11,brocado:12,gravado:13,veios:14,vidro:15};
-const RUG={liso:[.6,0],pano:[.95,0],couro:[.62,0],aco:[.36,.95],pedra:[.9,0],pelo:[.75,0],malha:[.42,.8],gelo:[.16,0],madeira:[.75,0],pele:[.6,0],brasa:[.9,0],escama:[.45,.1],brocado:[.85,0],gravado:[.32,.95],veios:[.85,0],vidro:[.1,0]};
+const TEX={liso:0,pano:1,couro:2,aco:3,pedra:4,pelo:5,malha:6,gelo:7,madeira:8,pele:9,brasa:10,escama:11,brocado:12,gravado:13,veios:14,vidro:15,asa:16};
+const RUG={liso:[.6,0],pano:[.95,0],couro:[.62,0],aco:[.36,.95],pedra:[.9,0],pelo:[.75,0],malha:[.42,.8],gelo:[.16,0],madeira:[.75,0],pele:[.6,0],brasa:[.9,0],escama:[.45,.1],brocado:[.85,0],gravado:[.32,.95],veios:[.85,0],vidro:[.1,0],asa:[.55,0]};
 const mt=(c,t='pano',o={})=>({c:corL(c),t:TEX[t],r:o.r??RUG[t][0],m:o.m??RUG[t][1],e:o.e||(t==='brasa'?1:0),s:o.s||1,c2:o.c2?parseInt(o.c2.slice(1,7),16):0});
 /* h: meia altura ao longo do eixo y da peça; b: raio em volta desse eixo. Servem para descartar o que não encosta no raio */
 function pecaV(t,p,M,m,b,k=0,x=0,h=0){const w=mul(MV[MV.length-1],M);PV.push({t,p,w,m,b:b+k+.02,k,x,h})}
@@ -118,6 +120,9 @@ const cupula=(c,r,corte,e,m,o={})=>pecaV(8,[r,corte,0,e],mpos(c,o.rot),m,r+e,o.k
 /* cápsula de A até B, com um raio em cada ponta */
 function cap(A,B,a,b,m,o={}){const d=[B[0]-A[0],B[1]-A[1],B[2]-A[2]],l=Math.hypot(...d)||.001,y=d.map(v=>v/l);let z=Math.abs(y[2])>.95?[0,1,0]:[0,0,1];const q=z[0]*y[0]+z[1]*y[1]+z[2]*y[2];z=z.map((v,i)=>v-q*y[i]);const n=Math.hypot(...z);z=z.map(v=>v/n);const x=[y[1]*z[2]-y[2]*z[1],y[2]*z[0]-y[0]*z[2],y[0]*z[1]-y[1]*z[0]];
  const M=[x[0],y[0],z[0],A[0],x[1],y[1],z[1],A[1],x[2],y[2],z[2],A[2]];pecaV(o.menos?103:3,[l,a,b,0],M,m,Math.max(a,b)*Math.max(1,o.f||1),o.k,o.f||1,l/2);PV[PV.length-1].mid=l/2}
+/* pele de asa: A é o pulso, B e C as pontas dos dedos; sa: quanto a borda BC é cavada */
+function memb(A,B,K,sa,m,th=.016){const v=(a,b)=>a.map((x,i)=>x-b[i]),pt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],d=v(B,A),l=Math.hypot(...d),y=d.map(q=>q/l),c=v(K,A),cy=pt(c,y);let x=c.map((q,i)=>q-cy*y[i]);const cx=Math.hypot(...x)||.001;x=x.map(q=>q/cx);const z=[x[1]*y[2]-x[2]*y[1],x[2]*y[0]-x[0]*y[2],x[0]*y[1]-x[1]*y[0]];
+ pecaV(9,[l,cx,cy,th],[x[0],y[0],z[0],A[0],x[1],y[1],z[1],A[1],x[2],y[2],z[2],A[2]],m,Math.hypot(cx,Math.max(0,cy-l,-cy))+th+sa*.2,0,sa,l/2);PV[PV.length-1].mid=l/2}
 /* curva: várias cápsulas afinando (chifre, rabo, tentáculo) */
 /* n: refaz a linha em n trechos curvos, para chifre e lâmina não ficarem quebrados */
 function suave(P,n){const R=[],N=P.length-1;for(let i=0;i<=n;i++){const u=i/n*N,k=Math.min(N-1,u|0),t=u-k,[a,b,c,d]=[P[Math.max(0,k-1)],P[k],P[k+1],P[Math.min(N,k+2)]];R.push(b.map((v,j)=>.5*(2*v+(c[j]-a[j])*t+(2*a[j]-5*v+4*c[j]-d[j])*t*t+(3*v-a[j]-3*c[j]+d[j])*t*t*t)))}return R}

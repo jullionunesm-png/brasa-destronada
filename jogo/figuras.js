@@ -48,7 +48,8 @@ function corpoV(o,p){
   cone([0,.045,0],.03,.162*L*G_,.16*L*G_,.012,m.couro);cxa([0,.045,.158*L*G_],[.034,.034,.014],.008,m.ouro||m.metal);cxa([.13*L,-.01,.1],[.045,.055,.035],.02,m.couro);cap([-.02,.03,.16*G_],[-.045,-.12,.17*G_],.012,.01,m.couro);
   if(o.faixa)cap([-.17*L,.44,.09],[.15*L,.08,.135*G_],.02,.02,m.couro,{f:.5});
   /* capa e gola */
-  if(o.capa){pano([0,-.0*A,-.045],.52*A,.4*L,.19*L,m.capa,{e:.011,ab:1.15,rot:[(an?.3:.1)+(ata?.12:0)-inc*.4,0,0]})}
+  if(o.capa&&p.vento!=null){const f=p.vento*6.2832,P=(i,j)=>{const v=j/5,s=Math.pow(v,1.25);return[i*(.082+.05*v)*L+s*(.5+.1*Math.sin(f-j*.95+i*.45)),(.47-1.0*v+s*(.22+.07*Math.sin(f-j*.95+i*.45+1.2)))*A,-.125-.05*(2-Math.abs(i))/2-s*(.3+.075*Math.sin(f*1-j*1.1+i*1.7))]};for(let i=-2;i<3;i++)for(let j=0;j<5;j++)cap(P(i,j),P(i,j+1),.058+.007*j,.065+.007*j,m.capa,{f:.42,k:.05})}
+  else if(o.capa){pano([0,-.0*A,-.045],.52*A,.4*L,.19*L,m.capa,{e:.011,ab:1.15,rot:[(an?.3:.1)+(ata?.12:0)-inc*.4,0,0]})}
   if(o.gola){const r=.175*L*Math.max(1,G_*.96);osso([0,.505*A,-.012],[.16,0,0],()=>anel([0,0,0],r*.86,.05,m.gola,{alt:.8,k:.02}));for(let c=0;c<2;c++)for(let i=0;i<17-c*2;i++){const g=((i+c*.5)/(17-c)-.5)*5.5+3.1416,R=r*(c?.9:1.08);osso([Math.sin(g)*R*1.08,(c?.52:.49)*A-Math.cos(g)*.03,Math.cos(g)*R*.86-.012],[0,g,0],()=>osso([0,0,0],[2.35+.2*(i%3-1),0,.25*(i%2?1:-1)],()=>cone([0,.022,0],.05+.01*(i%3),.034,.008,.006,m.gola,{k:.026})))}}
   if(o.capuzCaido)eli([0,.49*A,-.1],[.14,.07,.08],m.capa,{k:.03});
   /* cabeça */

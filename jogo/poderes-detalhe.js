@@ -83,7 +83,7 @@ const MOLDE={
  lodo:()=>pocaT(rampa('#071206','#1c4410','#4a8a18','#b4e83a','#f4ffc4'),8),
  lava:()=>lavaT(0),lavaq:()=>lavaT(1),poco:pocoT,
  vort:()=>vortT(rampa('#0a0838','#3448c8','#7fa8ff','#e8f0ff','#ffffff')),vortf:()=>vortT(rampa('#2a0408','#a82410','#ff7a1c','#ffd86a','#ffffff')),
- rocha0:()=>rochaT(1,rampa('#0e0a12','#3a3036','#7a685e','#b8a48c','#efe0c4')),rocha1:()=>rochaT(2,rampa('#0e0a12','#3a3036','#7a685e','#b8a48c','#efe0c4')),rocha2:()=>rochaT(3,rampa('#0e0a12','#3a3036','#7a685e','#b8a48c','#efe0c4')),
+ rocha0:()=>rochaT(1,rampa('#0c0812','#2c2430','#54484e','#8a7a74','#d8c4a8')),rocha1:()=>rochaT(2,rampa('#0c0812','#2c2430','#54484e','#8a7a74','#d8c4a8')),rocha2:()=>rochaT(3,rampa('#0c0812','#2c2430','#54484e','#8a7a74','#d8c4a8')),
  rochaf:()=>rochaT(4,rampa('#12060c','#3a141a','#7a2a1a','#ff6a1a','#ffcf4a','#fffbe0'),1),
  bloco0:()=>blocoT(0),bloco1:()=>blocoT(1),bloco2:()=>blocoT(2),
  plasma:()=>plasmaT(rampa('#1a1a6a','#5a6aff','#ffcf4a','#fff6c8','#ffffff')),gema:()=>plasmaT(rampa('#0f3a8a','#2f8ae0','#8fe0ff','#e8fbff','#ffffff')),

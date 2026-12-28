@@ -72,7 +72,7 @@ const LUGAR=[[.775,12],[.83,12.500],[.455,12],[.885,12],[.935,12.500],[.41,11.50
 const bonecoM=(k,t,f)=>temV()&&FIG[k]?assaV('M'+k+'|'+f%2+'|'+C,t*caixaM().h*1.12/1e4,()=>FIG[k]({r:f%2}),{yaw:-.7,pitch:.2}):assa('M'+k+'|'+f+'|'+C,t*caixaM().h/1e4,()=>{relogio=4000+f*140;noBlink=true;(NART[k]||(q=>ART[k](q,{id:0,dg:1})))([-1,0]);relogio=null;noBlink=false});
 const solta_=(q,x,y,a=1)=>{g.globalAlpha=a;g.drawImage(q.c,x+(OX(q)-50)*q.s,y+(OY(q)-90)*q.s);g.globalAlpha=1};
 const LUGARP=[.74,.83,.2,.91,.97,.12,.04,.67];
-function desMenu(dt){if(!cenaM||cenaM.k!==VW+'x'+VH)pintaMenu();const{w,h,e,y:y0,cx:XC}=caixaM(),u=h/100,m=cenaM.m,t=still?0:tR,k=1-Math.exp(-3*dt);
+function desMenu(dt){if(temV()){desMenuV(dt);return}if(!cenaM||cenaM.k!==VW+'x'+VH)pintaMenu();const{w,h,e,y:y0,cx:XC}=caixaM(),u=h/100,m=cenaM.m,t=still?0:tR,k=1-Math.exp(-3*dt);
  if(!still&&IN.mx){paX+=((IN.mx/innerWidth-.5)*2-paX)*k;paY+=((IN.my/innerHeight-.5)*2-paY)*k}const D=(c,d)=>g.drawImage(c,-m-paX*m*d,-paY*u*d*1.2),X0=d=>-m-paX*m*d;
  g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';if(e){g.fillStyle=VG?'#05070c':'#171512';g.fillRect(0,0,VW,VH);g.fillStyle=VG?'#08090c':'#292622';g.fillRect(0,y0+h-2,VW,VH);for(let i=0;i<40;i++){g.globalAlpha=.3+.6*hs(i,5);el(hs(i,1)*w,hs(i,2)*y0,u*.14,u*.14,'#fff')}g.globalAlpha=1;g.setTransform(1,0,0,1,0,y0)}D(cenaM.ceu,.05);
  /* aurora: três véus de luz */
