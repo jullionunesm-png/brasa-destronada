@@ -1,4 +1,4 @@
-/* Brasa destronada: inimigos e vilões em tempo real.
+/* Coroa Partida: inimigos e vilões em tempo real.
    Cada ataque é um gerador: "yield n" espera n segundos (já ajustados pelo ritmo da fase).
    Cor do aviso: ouro = dá para contra-atacar; rubro = só esquivando. */
 const rt=e=>ritmo()*(e.vel||1);
@@ -51,14 +51,14 @@ function nascer(k,x,y,espera=.6){
  const f=FOES[k],b=f.boss,q=IA[k]||{},i=ph();
  if(x===undefined)for(let n=0;n<200;n++){x=1.5+R(W-2);y=1.5+R(H-3);if(!soli(x-.5,y-.4)&&!soli(x+.5,y+.4)&&!'^~g'.includes(tile(x,y))&&Math.hypot(x-G.p.x,y-G.p.y)>4.2&&!G.foes.some(e=>dist(e,{x,y})<1))break}
  const hp=b?f.hp*tune.ehp/100*(17-i*.16)*DURO.vida*(1.1+GANHO.vida*ph())*DIF[op.dif][6]:Math.max(2,f.hp*tune.ehp/100*hm()*(mut('vidro')?.5:1)*DURO.vida*(1.1+GANHO.vida*ph())*DIF[op.dif][6]);
- const e={id:uid++,k,x,y,s:b?2:1,r:q.r||(b?(k==='reflexo'?.36:.78):.36),esc:b?(k==='reflexo'?1.05:2.35):1.12,hp,max:hp,f:[0,1],vx:0,vy:0,kx:0,ky:0,stun:0,fz:0,sh:0,po:0,bl:0,qu:0,ps:0,pm:b?110+i*2.6:44,psT:0,cs:!b&&mut('casco')?1:0,cd:rnd(.5,1.4),co:null,esp:0,mov:null,nasce:espera,nasceT:espera,ar:0,voa:q.voa||0,cdE:0,flash:0,lanc:0,quebrada:0,imune:0,imu:0,dot:.5,giro:pick([-1,1]),giroT:rnd(1,3),anda:0,vel:1,fase:0};
+ const e={id:uid++,k,x,y,s:b?2:1,r:q.r||(b?(k==='reflexo'?.36:.9):.36),esc:b?(k==='reflexo'?1.05:ESCB):1.12,hp,max:hp,f:[0,1],vx:0,vy:0,kx:0,ky:0,stun:0,fz:0,sh:0,po:0,bl:0,qu:0,ps:0,pm:b?110+i*2.6:44,psT:0,cs:!b&&mut('casco')?1:0,cd:rnd(.5,1.4),co:null,esp:0,mov:null,nasce:espera,nasceT:espera,ar:0,voa:q.voa||0,cdE:0,flash:0,lanc:0,quebrada:0,imune:0,imu:0,dot:.5,giro:pick([-1,1]),giroT:rnd(1,3),anda:0,vel:1,fase:0};
  G.foes.push(e);if(!b){if(aff('veneno'))e.po=4}
  efeito({k:'portal',x,y,d:espera+.25,r:b?1.8:.8});return e}
 /* campo de caminho até o herói, refeito 5 vezes por segundo */
 let campo=null,campoT=0;
-function fazCampo(){campo=new Int16Array(W*H).fill(999);const s=[[G.p.x|0,G.p.y|0]];campo[s[0][1]*W+s[0][0]]=0;for(let i=0;i<s.length;i++){const[x,y]=s[i],d=campo[y*W+x];for(const[a,b]of DIRS){const X=x+a,Y=y+b;if(dentro(X,Y)&&!soli(X+.5,Y+.5)&&G.map[Y][X]!=='~'&&campo[Y*W+X]===999){campo[Y*W+X]=d+1;s.push([X,Y])}}}}
+function fazCampo(){campo=new Int16Array(W*H).fill(999);const s=[[clamp(G.p.x|0,0,W-1),clamp(G.p.y|0,0,H-1)]];campo[s[0][1]*W+s[0][0]]=0;for(let i=0;i<s.length;i++){const[x,y]=s[i],d=campo[y*W+x];for(const[a,b]of DIRS){const X=x+a,Y=y+b;if(dentro(X,Y)&&!soli(X+.5,Y+.5)&&G.map[Y][X]!=='~'&&campo[Y*W+X]===999){campo[Y*W+X]=d+1;s.push([X,Y])}}}}
 const veLimpo=(a,b)=>{const n=Math.ceil(dist(a,b)/.4);for(let i=1;i<n;i++)if(soli(a.x+(b.x-a.x)*i/n,a.y+(b.y-a.y)*i/n))return false;return true};
-function rumo(e){if(e.voa||veLimpo(e,G.p))return mira(e);const x=e.x|0,y=e.y|0;let m=999,r=null;for(let a=-1;a<2;a++)for(let b=-1;b<2;b++){if(!a&&!b||!dentro(x+a,y+b))continue;if(a&&b&&(soli(x+a+.5,y+.5)||soli(x+.5,y+b+.5)))continue;const v=campo[(y+b)*W+x+a]+(a&&b?.4:0);if(v<m){m=v;r=[x+a+.5,y+b+.5]}}return r?Math.atan2(r[1]-e.y,r[0]-e.x):mira(e)}
+function rumo(e){if(e.voa||veLimpo(e,G.p))return mira(e);if(!campo)fazCampo();const x=e.x|0,y=e.y|0;let m=999,r=null;for(let a=-1;a<2;a++)for(let b=-1;b<2;b++){if(!a&&!b||!dentro(x+a,y+b))continue;if(a&&b&&(soli(x+a+.5,y+.5)||soli(x+.5,y+b+.5)))continue;const v=campo[(y+b)*W+x+a]+(a&&b?.4:0);if(v<m){m=v;r=[x+a+.5,y+b+.5]}}return r?Math.atan2(r[1]-e.y,r[0]-e.x):mira(e)}
 function inimigo(e,dt){
  if(e.hp<=0)return;if(e.nasce>0){e.nasce-=dt;if(e.nasce<=0){onda(e.x,e.y,boss(e)?4:1.3,th0()[5],.35);toca('nasce');if(boss(e)){treme(.8);faiscas(e.x,e.y,50,['#fff',PH().c],9)}}return}
  const b=boss(e);e.flash-=dt;e.cdE-=dt;e.golpeT=(e.golpeT||0)-dt;e.imu-=dt;e.imune-=dt;e.bloq=(e.bloq||0)-dt;if(e.sh>0)e.sh-=dt;if((e.psT-=dt)<0&&e.ps>0)e.ps=Math.max(0,e.ps-(b?7:12)*dt);if(e.quebrada>0)e.quebrada-=dt;
@@ -86,9 +86,12 @@ function inimigo(e,dt){
  const k=1-Math.exp(-8*dt);e.vx+=(Math.cos(a)*v+sx-e.vx)*k;e.vy+=(Math.sin(a)*v+sy-e.vy)*k;if(anda(e,e.vx*dt,e.vy*dt,e.voa))e.giro*=-1;e.anda+=Math.hypot(e.vx,e.vy)*dt}
 /* ================= VILÕES ================= */
 /* três fases de luta: em 66% e 33% da vida, o vilão se enfurece */
-function ordemChefe(e){const q=e.hp/e.max,f=q<.33?2:q<.66?1:0;if(f>e.fase){e.fase=f;e.vel=[1,.88,.77][f];e.imune=1.1;G.golpes=G.golpes.filter(h=>h.heroi);G.balas=G.balas.filter(b=>b.heroi);faixa={t:f>1?'ÚLTIMA CHAMA':'FÚRIA',s:FOES[e.k].n+(f>1?' luta com tudo.':' acelera.'),b:1,a:0,d:1.5};toca('boss');treme(.8);onda(e.x,e.y,6,PH().c,.6);faiscas(e.x,e.y,40,['#fff',PH().c],11);const a=angDe(e,G.p);if(dist(e,G.p)<4){G.p.vx=Math.cos(a)*14;G.p.vy=Math.sin(a)*14}
+/* no meio da luta: ele fala e Ardan responde */
+function falaMeio(e,f){const m=VIL[ph()]?.m[f-1],n=FOES[e.k].n;faixa={t:f>1?'MAGIA FINAL':'FÚRIA',s:m?`${n}: “${m[0]}”`:n+(f>1?' luta com tudo.':' acelera.'),b:1,a:0,d:2};if(m)depois(2.1,()=>{if(e.hp>0&&!G.scr)faixa={t:'Ardan',s:`“${m[1]}”`,a:0,d:1.7}})}
+function ordemChefe(e){const q=e.hp/e.max,f=q<.33?2:q<.66?1:0;if(f>e.fase){e.fase=f;e.vel=[1,.88,.77][f];e.imune=1.1;G.golpes=G.golpes.filter(h=>h.heroi);G.balas=G.balas.filter(b=>b.heroi);falaMeio(e,f);toca('boss');treme(.8);onda(e.x,e.y,6,PH().c,.6);faiscas(e.x,e.y,40,['#fff',PH().c],11);const a=angDe(e,G.p);if(dist(e,G.p)<4){G.p.vx=Math.cos(a)*14;G.p.vy=Math.sin(a)*14}
   e.co=(function*(){yield .9;if(e.k!=='reflexo'){for(let i=0;i<=f;i++)nascer(pick(PH().pool),undefined,undefined,.9);roda(e,10+f*4,5)}yield .4})();e.esp=0;return true}return false}
 function* ataqueChefe(e){
+ {const M=vezMec(e);if(M){e.cdB=[.75,.6,.45][e.fase];yield*M;return}}
  if(e.k==='reflexo'){yield*espelho(e);return}
  const d=dist(e,G.p),L=PH().pt.filter(p=>p!==e.last&&p!=='anda'),f=e.fase;e.n=(e.n||0)+1;e.cdB=[.75,.6,.45][f];
  if(d<4&&e.n%2){e.last='';yield*duelo(e);return}

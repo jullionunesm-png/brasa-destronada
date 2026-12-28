@@ -1,0 +1,43 @@
+/* Coroa Partida: cena do menu em volume: noite, neve, o castelo sem trono e o rei junto do fogo. */
+const castV=()=>{const p=PD('#5c6068'),e=PD('#40444c'),t=ACO('#2a3440',.5),j=LZ('#ffb050'),J=LZ('#a8e0ff'),n=LI('#c8d2dc',.7),b=LI('#050608',.6);
+ const torre=(x,z,r,h,o={})=>{cone([x,h/2,z],h/2,r*1.06,r,.02,p);cone([x,.12,z],.16,r*1.22,r*1.08,.03,e);cone([x,h,z],.09,r*1.05,r*1.25,.02,e);for(let i=0;i<10;i++){const g=i*.628;cxa([x+Math.sin(g)*r*1.13,h+.16,z+Math.cos(g)*r*1.13],[r*.17,.09,r*.1],.01,e,{rot:[0,g,0]})}
+  if(o.te){cone([x,h+r*1.35,z],r*1.3,r*1.12,.015,.01,t);cone([x-.02,h+r*1.5,z-.02],r*1.18,r*.9,.012,.01,n);cap([x,h+r*2.6,z],[x,h+r*3.1,z],.018,.008,t)}
+  if(o.q)cxa([x+r*.7,h+.02,z+r*.5],[r*.8,.5,r*.8],.02,p,{rot:[.4,.3,.5],menos:1});
+  for(const[a,y,on]of o.j||[]){const X=x+Math.sin(a)*r,Z=z+Math.cos(a)*r;osso([X,y,Z],[0,a,0],()=>{cxa([0,0,0],[.09,.2,.06],.03,e);cxa([0,0,.045],[.05,.15,.03],.025,on===2?J:on?j:b)})}};
+ const muro=(x0,z0,x1,z1,h)=>{const L=Math.hypot(x1-x0,z1-z0),g=Math.atan2(-(z1-z0),x1-x0);osso([(x0+x1)/2,0,(z0+z1)/2],[0,g,0],()=>{cxa([0,h/2,0],[L/2,h/2,.16],.02,p);cxa([0,h-.04,.06],[L/2,.05,.17],.01,e);const N=Math.round(L/.36);for(let i=0;i<N;i++)cxa([-L/2+(i+.5)*L/N,h+.09,.1],[L/N*.3,.09,.06],.01,e)})};
+ /* rochedo */
+ for(const[x,y,z,a,c,d,g]of[[0,-.9,0,4.4,.95,2.2,.03],[-3.3,-1.3,.6,2.1,1.0,1.5,.2],[3.4,-1.35,.4,2.3,1.0,1.6,-.18],[1.4,-1.6,1.9,2.2,.9,.9,.1],[-1.8,-1.7,1.7,1.9,.9,.9,-.12]])cxa([x,y,z],[a,c,d],.25,PD('#3a3c42'),{rot:[.1,g*2,g],k:.12});
+ muro(-3.4,1.3,-1.0,1.7,1.25);muro(1.0,1.7,3.5,1.2,1.25);muro(-3.4,1.3,-3.0,-1.2,1.3);muro(3.5,1.2,3.0,-1.2,1.3);
+ torre(-3.4,1.3,.5,2.0,{j:[[.2,1.3,0]]});torre(3.5,1.2,.52,2.2,{te:1,j:[[-.2,1.5,1]]});torre(-1.0,1.75,.42,1.9,{j:[[0,1.3,1]]});torre(1.0,1.75,.42,1.9,{j:[[0,1.3,0]]});
+ cxa([0,.75,1.7],[.72,.75,.24],.03,p);cxa([0,.5,1.92],[.4,.5,.1],.03,b);for(let i=0;i<5;i++)cap([-.28+i*.14,0,1.93],[-.28+i*.14,1,1.93],.018,.018,ACO('#3a3a3e',.5));
+ cxa([0,1.3,-.2],[1.9,1.3,1.0],.04,p);for(let i=0;i<6;i++)cxa([-1.55+i*.62,1.5,.82],[.07,1.05,.09],.02,e);for(let i=0;i<5;i++){cxa([-1.24+i*.62,1.75,.8],[.12,.34,.05],.05,i%3===1?j:b)}cxa([0,2.66,-.2],[2.0,.09,1.08],.02,e);
+ torre(-2.2,-.5,.62,4.0,{te:1,j:[[.3,3.2,0],[.3,2.2,0]]});torre(2.15,-.6,.66,4.6,{te:1,j:[[-.2,3.8,1],[-.2,2.6,0]]});torre(-.95,-.9,.5,4.9,{te:1,j:[[.1,4.2,0]]});
+ /* torre maior: o salão do trono foi arrancado de cima dela */
+ torre(.55,-.7,.95,5.5,{q:1,j:[[0,4.4,2],[-.5,3.4,0],[.45,3.3,0]]});for(const[x,y,z,s]of[[.2,6.2,-.6,.22],[1.0,6.5,-.8,.3],[.6,7.1,-.7,.18],[1.3,7.3,-.7,.13]])cxa([x,y,z],[s,s*.7,s*.8],.03,p,{rot:[x,y,z]});
+ for(const[x,z,h,a]of[[-4.3,1.6,1.7,-.3],[-3.9,2.0,1.1,.1],[4.4,1.5,1.9,.3],[4.0,1.9,1.2,-.05],[-2.6,2.1,.8,-.2],[2.4,2.1,.9,.2],[1.5,-.2,5.2,.12]])crist([x,h*.4,z],h*.62,.16+h*.045,GL('#7f9cb0'),{rot:[0,0,-a]})};
+/* plano de pedra em perspectiva: cada linha do chão busca uma linha da textura */
+function chaoP(L,h,y0){const T=['#565a62','#4c5058','#26282e','#8a8e96','#3c4048','#ffffff'],S=tela(16*C,10*C),o=g;g=S.getContext('2d');for(let i=0;i<4;i++)lajota(0,i*4,0,4,10,0,T,5);g=o;
+ for(let y=y0|0;y<h;y++){const t=(y-y0+2)/(h-y0+2),v=1/(t*1.15+.08),sy=clamp((1-(v-.8)/11.6)*(S.height-2),0,S.height-2),w=S.width*clamp(v*.105,.05,1);g.drawImage(S,(S.width-w)/2,sy,w,2,0,y,L,1.5)}
+ g.fillStyle=lg(0,y0,0,h,'#0b0e14e6','#0b0e1455','#05060999');g.fillRect(0,y0,L,h-y0)}
+const nuvemM=(L,h,n,y,a,c,s)=>{for(let i=0;i<n;i++){const X=hs(i,s)*L,Y=y+(hs(i,s+1)-.5)*a,R0=h*(.05+.13*hs(i,s+2));g.save();g.translate(X,Y);g.scale(2.6+hs(i,s+3)*2,1);const q=g.createRadialGradient(0,0,0,0,0,R0);q.addColorStop(0,c);q.addColorStop(1,c.slice(0,7)+'00');g.fillStyle=q;g.fillRect(-R0,-R0,R0*2,R0*2);g.restore()}};
+function pintaMenuV(){const{w,h,e,cx:XC}=caixaM(),u=h/100,m=w*.12,L=w+m*2,X=L*XC;
+ const ceu=emTela(L,h,()=>{g.fillStyle=lg(0,0,0,h*.85,'#0a0820','#17143c','#2e2a62','#5c5a96');g.fillRect(0,0,L,h);for(let i=0;i<420;i++){g.globalAlpha=.15+.5*hs(i,5)*hs(i,6);const s=u*(.04+.09*hs(i,4));el(hs(i,1)*L,hs(i,2)*h*.45,s,s,'#dfe8f0')}g.globalAlpha=1;
+  const Mx=X-u*27,My=u*20,q=g.createRadialGradient(Mx,My,u*3,Mx,My,u*42);q.addColorStop(0,'#b8cad855');q.addColorStop(.3,'#8aa0b422');q.addColorStop(1,'#8aa0b400');g.fillStyle=q;g.fillRect(0,0,L,h);el(Mx,My,u*5.2,u*5.2,rg(Mx-u,My-u,u*7,'#e9eef0','#b9c4cc','#7f8d99'));for(let i=0;i<14;i++){g.globalAlpha=.22;const a=hs(i,6)*6.28,d=u*4.2*Math.sqrt(hs(i,7));el(Mx+Math.cos(a)*d,My+Math.sin(a)*d,u*(.3+.9*hs(i,8)),u*(.3+.8*hs(i,8)),'#66727e')}g.globalAlpha=1;
+  nuvemM(L,h,26,h*.16,h*.3,'#0a0f1677',61);nuvemM(L,h,26,h*.42,h*.26,'#2a384644',71)});
+ /* cordilheiras: crista irregular, com neve nas faces voltadas para a lua */
+ const serra=(y0,am,c1,c2,sm,nv)=>{const N=Math.ceil(L/2),Yv=i=>{let y=0,a=1,fq=3.2*L/h/N;for(let o=0;o<7;o++){const p=i*fq+o*17.3,k=Math.floor(p),t=p-k,s=t*t*(3-2*t),v=hs(k,sm+o)*(1-s)+hs(k+1,sm+o)*s;y+=a*(1-Math.abs(v*2-1));a*=.5;fq*=2.03}return h*(y0-am*y*.5)};const P=[...Array(N+1)].map((_,i)=>Yv(i));for(let i=0;i<N;i++){const x=i*2,y=P[i],d=clamp((P[i+1]-P[i])*.55+.5,0,1);g.fillStyle=c1;g.fillRect(x,y,2.5,h-y);const e=(P[Math.min(N,i+9)]-P[Math.max(0,i-9)])/18,al=clamp(.5-e*.55,0,1)*clamp((h*y0-y)/(h*am*.8),0,1);for(let j=0;j<9;j++){const q=h*am*.05,v=hs((i>>2)+j*31,sm+9);g.globalAlpha=al*.5*(1-j/9)*(.35+.65*v);g.fillStyle=nv;g.fillRect(x,y+j*q*.7,2,q*.7)}g.globalAlpha=1}g.globalCompositeOperation='source-atop';g.fillStyle=lg(0,h*(y0-am),0,h*(y0+.06),c2+'00',c2+'ee');g.fillRect(0,0,L,h);g.globalCompositeOperation='source-over'};
+ const montes=emTela(L,h,()=>{const a=emTela(L,h,()=>serra(.68,.3,'#2a2c58','#4a4c80',21,'#b4b8e0')),b=emTela(L,h,()=>serra(.78,.24,'#181a3a','#34365e',33,'#8a8cbe'));g.drawImage(a,0,0);g.drawImage(b,0,0)});
+ const f=fotoV(castV,{pitch:.1,yaw:-.22,px:Math.min(3,u*(e?.105:.118)*1.4)}),k=u*(e?.105:.118);
+ const castelo=emTela(L,h,()=>{g.imageSmoothingQuality='high';const B=u*70;g.drawImage(f.c,f.sx,f.sy,f.w,f.h,X+(f.x-50)*k,B+(f.y-90)*k,f.W*k,f.H*k);g.globalCompositeOperation='source-atop';g.fillStyle=lg(0,u*10,0,u*92,'#14103000','#14103030','#120e2a99','#0e0b20');g.fillRect(0,0,L,h);g.fillStyle=lg(X-u*50,0,X+u*50,0,'#b0a8f040','#0a0f1600','#05041466');g.fillRect(0,0,L,h);g.globalCompositeOperation='source-over';nuvemM(L,h,16,u*80,u*12,'#46566444',31)});
+ const chao=emTela(L,h,()=>{const y0=h*.845;chaoP(L,h,y0);nuvemM(L,h,16,y0,u*4,'#55667433',41);g.globalAlpha=1});
+ cenaM={k:VW+'x'+VH,m,ceu,montes,castelo,chao};neveM=[...Array(still?30:110)].map((_,i)=>({x:hs(i,81),y:hs(i,82),p:.3+hs(i,83)*1.1,f:hs(i,84)*6}))}
+/* título: ouro com serifa, partido por uma rachadura de magia, como a coroa */
+let logoURL='';
+function logo(){if(!logoURL){const s=5,h=100*s,F=`700 ${54*s}px Constantia,"Palatino Linotype","Book Antiqua",Georgia,"Noto Serif",serif`,m=tela(1,1).getContext('2d');m.font=F;const w=Math.ceil(Math.max(m.measureText('Coroa').width,m.measureText('Partida').width)+26*s),L=[['Coroa',42*s],['Partida',90*s]];
+ const cam_=(f,dx=0,dy=0)=>{const c=tela(w,h),x=c.getContext('2d');x.font=F;x.textBaseline='alphabetic';x.lineJoin='round';for(const[t,y]of L){x.save();x.translate(9*s+dx,y+dy);f(x,t);x.restore()}return c};
+ const face=cam_((x,t)=>{const q=x.createLinearGradient(0,-38*s,0,2*s);for(const[p,c]of[[0,'#fff6da'],[.3,'#f0d08a'],[.52,'#c8933e'],[.56,'#8a5a22'],[.74,'#d9a850'],[1,'#fbe6b0']])q.addColorStop(p,c);x.fillStyle=q;x.fillText(t,0,0)});
+ const luzT=cam_((x,t)=>{x.fillStyle='#fffbe8';x.fillText(t,0,0);x.globalCompositeOperation='destination-out';x.fillText(t,.55*s,.65*s)}),somT=cam_((x,t)=>{x.fillStyle='#3a1f0c';x.fillText(t,0,0);x.globalCompositeOperation='destination-out';x.fillText(t,-.5*s,-.6*s)}),base=cam_((x,t)=>{x.strokeStyle='#120a22';x.lineWidth=2.6*s;x.strokeText(t,0,0);x.fillStyle='#120a22';x.fillText(t,0,1.6*s)});
+ const T=tela(w,h),y=T.getContext('2d');for(const c of[base,face,luzT,somT]){y.globalAlpha=c===luzT?.85:c===somT?.7:1;y.drawImage(c,0,0)}
+ const R=[[.66,-.02],[.6,.12],[.645,.2],[.575,.33],[.62,.42],[.53,.56],[.58,.65],[.5,.8],[.54,.88],[.47,1.02]].map(([a,b])=>[a*w,b*h]),c=tela(w,h),x=c.getContext('2d'),lado=(d,dx,dy)=>{x.save();x.beginPath();R.forEach(([a,b],i)=>i?x.lineTo(a+d,b):x.moveTo(a+d,b));x.lineTo(d<0?-9:w+9,h*1.02);x.lineTo(d<0?-9:w+9,-9);x.closePath();x.clip();x.drawImage(T,dx,dy);x.restore()};lado(-.9*s,0,1.2*s);lado(.9*s,1.6*s,-1.2*s);
+ x.globalCompositeOperation='destination-over';for(const[l,k,b]of[[.9*s,'#f4ecff',2*s],[2*s,'#8a4dff',7*s]]){x.shadowColor='#8a4dff';x.shadowBlur=b;x.strokeStyle=k;x.lineWidth=l;x.lineJoin='miter';x.beginPath();R.slice(1,-1).forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.stroke()}logoURL=c.toDataURL()}
+ return`<img class="logo" src="${logoURL}" alt="Coroa Partida">`}

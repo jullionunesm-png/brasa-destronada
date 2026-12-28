@@ -1,6 +1,6 @@
-/* Brasa destronada: dados da campanha. Mexa aqui para balancear. */
+/* Coroa Partida: dados da campanha. Mexa aqui para balancear. */
 /* ================= DADOS (mexa aqui para balancear) ================= */
-const ICON={raio:'M13 1 4 14h7l-2 9L20 9h-7z',lasca:'M12 1l3 8 8 3-8 3-3 8-3-8-8-3 8-3z',aliado:'M12 1c1 5 7 8 7 14a7 7 0 0 1-14 0c0-3 2-5 2-8 2 1 3 3 3 5 2-3 3-6 2-11z',crosta:'M12 1l9 3v7c0 6-4 10-9 12-5-2-9-6-9-12V4z',torre:'M5 2h4v3h2V2h2v3h2V2h4v8l-3 2 2 10H6l2-10-3-2z',geral:'M9 2h6v7h7v6h-7v7H9v-7H2V9h7z',loja:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-2 5h4v10h-4z',fonte:'M12 22C4 16 1 12 1 8a5.500 5.500 0 0 1 11-2 5.500 5.500 0 0 1 11 2c0 4-3 8-11 14z',forja:'M2 3h14l6 5-6 4h-4v11H7V12H2z',evento:'M2 3h20v14H12l-6 6v-6H2z',secreta:'M12 2a6 6 0 0 1 3 11v9H9v-9a6 6 0 0 1 3-11z',sangue:'M12 1c4 7 8 10 8 14a8 8 0 0 1-16 0c0-4 4-7 8-14z',santuario:'M12 1l11 11-11 11L1 12zM12 7l-5 5 5 5 5-5z',chefe:'M1 6l6 5 5-9 5 9 6-5-3 15H4z',
+const ICON={mana:'M12 1l6 6 1 6-7 10-7-10 1-6zM12 4.500L8.500 8 12 19z',selo:'M12 1l9.500 5.500v11L12 23l-9.500-5.500v-11zM12 6l4 3-1.500 7h-5L8 9z',raio:'M13 1 4 14h7l-2 9L20 9h-7z',lasca:'M12 1l3 8 8 3-8 3-3 8-3-8-8-3 8-3z',aliado:'M12 1c1 5 7 8 7 14a7 7 0 0 1-14 0c0-3 2-5 2-8 2 1 3 3 3 5 2-3 3-6 2-11z',crosta:'M12 1l9 3v7c0 6-4 10-9 12-5-2-9-6-9-12V4z',torre:'M5 2h4v3h2V2h2v3h2V2h4v8l-3 2 2 10H6l2-10-3-2z',geral:'M9 2h6v7h7v6h-7v7H9v-7H2V9h7z',loja:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-2 5h4v10h-4z',fonte:'M12 22C4 16 1 12 1 8a5.500 5.500 0 0 1 11-2 5.500 5.500 0 0 1 11 2c0 4-3 8-11 14z',forja:'M2 3h14l6 5-6 4h-4v11H7V12H2z',evento:'M2 3h20v14H12l-6 6v-6H2z',secreta:'M12 2a6 6 0 0 1 3 11v9H9v-9a6 6 0 0 1 3-11z',sangue:'M12 1c4 7 8 10 8 14a8 8 0 0 1-16 0c0-4 4-7 8-14z',santuario:'M12 1l11 11-11 11L1 12zM12 7l-5 5 5 5 5-5z',chefe:'M1 6l6 5 5-9 5 9 6-5-3 15H4z',
  gelo:'M11 1h2v7l5-4 1.500 1.500-5 5h8.500v3h-8.500l5 5L18 20l-5-4v7h-2v-7l-5 4-1.500-1.500 5-5H1v-3h8.500l-5-5L6 4l5 4z',veneno:'M9 1h6v5c4 2 6 5 6 9a9 8 0 0 1-18 0c0-4 2-7 6-9zM8 13a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7-1a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3z',tempo:'M4 1h16v4c0 4-4 5-4 7s4 3 4 7v4H4v-4c0-4 4-5 4-7S4 9 4 5z',sombra:'M15 1A11 11 0 1 0 23 16 9 9 0 0 1 15 1z',espada:'M21 1l2 2-1 5L11 19l-2-2-3 3 1 2-2 1-4-4 1-2 2 1 3-3-2-2L16 2z',alvo:'M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22zm0 4a7 7 0 1 1 0 14 7 7 0 0 1 0-14zm0 4a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',bota:'M7 1h8v11l7 4c1 1 1 3 1 5H4c0-6 3-10 3-20zM1 5h4v2H1zm-1 5h4v2H0z',mais:'M9 1h6v8h8v6h-8v8H9v-8H1V9h8z',ima:'M2 2h7v11a3 3 0 0 0 6 0V2h7v11a10 10 0 0 1-20 0zM2 6h7v3H2zM15 6h7v3h-7z'};
 /* escala dos números na tela: por dentro o combate conta em unidades pequenas; 1 de vida vira 20 e 1 de dano vira 30 */
 const VV=20, DD=30, Nu=v=>String(Math.round(v)).replace(/\B(?=(\d{3})+$)/g,'.');
@@ -9,15 +9,15 @@ const RAR=[{n:'Comum',c:'#c9c3dc',p:52,q:46},{n:'Raro',c:'#4aa8ff',p:28,q:28},{n
 const svg=(k,c='')=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${ICON[k]}"/></svg>`;
 const ROOMS=160, FS=['raio','sangue','lasca','aliado','crosta','torre','gelo','veneno','tempo','sombra','ima'], SP=['loja','fonte','forja','evento','santuario'];
 const WEAPONS={
- poker:{n:'Atiçador',d:'Três cortes em arco. O último é pesado e empurra.',c:'#6d3b2a'},
- tongs:{n:'Tenazes',d:'Cinco golpes muito rápidos e curtos.',c:'#444'},
- needle:{n:'Agulha',d:'Estocadas longas e estreitas. Pelas costas, dano triplo.',c:'#8d8d9c'},
- sledge:{n:'Marreta',d:'Lenta e enorme: esmaga tudo em volta e atordoa.',c:'#5a4a55'},
- bolt:{n:'Fagulha',d:'Cada golpe é um bote que atravessa o alvo.',c:'#ff8a1f'},
- sling:{n:'Estilingue',d:'Atira brasas de longe. Fraca de perto.',c:'#7a4a1e'},
- bellows:{n:'Fole',d:'Jato de fogo curto que queima quem estiver na frente.',c:'#7a4a1e'}};
+ poker:{n:'Cetro partido',d:'Três golpes em arco. O último é pesado e empurra.',c:'#6a4a9a'},
+ tongs:{n:'Adagas gêmeas',d:'Cinco golpes muito rápidos e curtos.',c:'#444'},
+ needle:{n:'Estoque',d:'Estocadas longas e estreitas. Pelas costas, dano triplo.',c:'#8d8d9c'},
+ sledge:{n:'Malho',d:'Lenta e enorme: esmaga tudo em volta e atordoa.',c:'#5a4a55'},
+ bolt:{n:'Lança-raio',d:'Cada golpe é um bote que atravessa o alvo.',c:'#ff8a1f'},
+ sling:{n:'Funda',d:'Atira fagulhas de magia de longe. Fraca de perto.',c:'#7a4a1e'},
+ bellows:{n:'Cospe-fogo',d:'Jato de fogo curto que queima quem estiver na frente.',c:'#7a4a1e'}};
 /* caminho de cada arma: nível 1 = +30 de dano, nível 2 = especial, nível 3 = +30 de dano */
-const UP={poker:'o golpe final gira e atinge em volta',tongs:'o quinto golpe explode',needle:'costas causam dano quíntuplo',sledge:'cada golpe solta uma onda de choque',bolt:'atravessar dá um escudo (máx. 2)',sling:'atira três brasas de uma vez',bellows:'o jato alcança mais longe'};
+const UP={poker:'o golpe final gira e atinge em volta',tongs:'o quinto golpe explode',needle:'costas causam dano quíntuplo',sledge:'cada golpe solta uma onda de choque',bolt:'atravessar dá um escudo (máx. 2)',sling:'atira três fagulhas de uma vez',bellows:'o jato alcança mais longe'};
 const FAM={raio:{n:'Raio',c:'#ffd21f'},lasca:{n:'Lascas',c:'#ffc46a'},aliado:{n:'Fogo',c:'#ff8a3a'},crosta:{n:'Crosta',c:'#ffb070'},torre:{n:'Torres',c:'#6b95ff'},forja:{n:'Forja',c:'#ff6a3a'},evento:{n:'Encontro',c:'#b08bff'},sangue:{n:'Sangue',c:'#ff2e5f'},santuario:{n:'Santuário',c:'#2ff3ff'},secreta:{n:'Secreta',c:'#9d8bff'},loja:{n:'Loja',c:'#2fe08a'},fonte:{n:'Descanso',c:'#d97bff'},chefe:{n:'Chefe',c:'#3fc3ff'},gelo:{n:'Gelo',c:'#7fe0ff'},veneno:{n:'Veneno',c:'#a6ff3a'},tempo:{n:'Tempo',c:'#b9a0ff'},sombra:{n:'Sombra',c:'#9d6bff'},ima:{n:'Ímã',c:'#6b95ff'}};
 /* cartas de atributo: poucas, diretas e com número. Os poderes também vêm em cartas ('p:chave') e as fusões também ('f:chave') */
 const CARDS={
@@ -30,13 +30,14 @@ const CARDS={
  roubo:{f:'sangue',i:'sangue',n:'Roubo de vida',d:'A cada 12 acertos com arma, cura 20. Repetida: menos acertos.',max:3},
  cura:{f:'fonte',i:'mais',n:'Regenerar agora',d:'Recupera 60% da vida na hora.',max:999},
  regen:{f:'veneno',i:'tempo',n:'Regeneração',d:'Cura 20 a cada 20 segundos de luta. Repetida: mais rápido.',max:3},
- calor:{f:'aliado',i:'aliado',n:'Fornalha',d:'+15% de brasa máxima e enche 20% mais rápido.',max:3},
+ calor:{f:'aliado',i:'aliado',n:'Fornalha',d:'+15% de mana máxima e enche 20% mais rápido.',max:3},
  escudo:{f:'gelo',i:'crosta',n:'Escudo',d:'Começa cada sala com +1 escudo.',max:2},
  calma:{f:'tempo',i:'tempo',n:'Sangue-frio',d:'A janela do contra-ataque fica 25 ms maior.',max:3}};
 /* ---- camada de RPG ---- */
-/* aparência: só muda as cores e os enfeites da panela, não dá vantagem */
-const CLASSES={trovejante:{h:'Brasa'},hemomante:{h:'Rubra'},ferreiro:{h:'Bigorno'}};
-const ATTR={for:['Força','+30 de dano por golpe de arma.','forja'],vig:['Vigor','+20 de vida máxima e cura 40.','fonte'],mag:['Centelha','Poderes mais fortes e um pouco mais de brasa máxima.','raio'],san:['Sangue','Sangramento dura mais e brasas de vida caem mais.','sangue'],agi:['Reflexo','Janela de contra-ataque maior, você corre mais e a esquiva volta mais cedo.','lasca']};
+/* personagens: o conteúdo está em herois.js */
+/* antes: aparência, só mudava as cores e os enfeites da panela, não dá vantagem */
+const CLASSES={};
+const ATTR={for:['Força','+30 de dano por golpe de arma.','forja'],vig:['Vigor','+20 de vida máxima e cura 40.','fonte'],mag:['Centelha','Poderes mais fortes e um pouco mais de mana máxima.','raio'],san:['Sangue','Sangramento dura mais e poções de vida caem mais.','sangue'],agi:['Reflexo','Janela de contra-ataque maior, você corre mais e a esquiva volta mais cedo.','lasca']};
 const POW={
  relampago:{n:'Relâmpago',f:'raio',c:4,h:0,d:'Raios caem nos 3 inimigos mais próximos. Eletriza.'},
  passo:{n:'Passo-trovão',f:'raio',c:2,h:0,d:'Bote elétrico longo. O caminho fica eletrificado por 2 segundos.'},
@@ -49,7 +50,7 @@ const POW={
  maldicao:{n:'Maldição',f:'sangue',c:3,h:0,d:'Todos sangram. Quem morrer amaldiçoado explode e passa a maldição.'},
  erupcao:{n:'Erupção',f:'aliado',c:4,h:0,d:'Três explosões correm até o inimigo e deixam uma poça de lava.'},
  cometa:{n:'Cometa',f:'aliado',c:5,h:0,d:'Um cometa largo deixa rastro de fogo e explode no fim.'},
- enxame:{n:'Enxame',f:'aliado',c:4,h:0,d:'Chama 2 faisquinhas que já chegam explodindo e ficam até o fim da sala.'},
+ enxame:{n:'Enxame',f:'aliado',c:4,h:0,d:'Chama 2 espíritos de fogo que já chegam explodindo e ficam até o fim da sala.'},
  fenix:{n:'Fênix',f:'aliado',c:5,h:0,d:'Queima em volta. Por 12 segundos, um golpe fatal faz você renascer.'},
  supernova:{n:'Supernova',f:'aliado',c:7,h:0,d:'Puxa os inimigos e explode a sala inteira.'},
  nevasca:{n:'Nevasca',f:'gelo',c:5,h:0,d:'Congela todos por 2,5 segundos, e a neve fere quem está perto.'},
@@ -65,7 +66,7 @@ const POW={
  muralha:{n:'Muralha',f:'crosta',c:2,h:0,d:'Ganha um escudo (máx. 3) e ergue pedras que ferem em volta.'},
  torreta:{n:'Torreta',f:'torre',c:3,h:0,d:'Torre que cai com impacto e atira até o fim da sala. A cada 3 tiros, uma rajada.'},
  leque:{n:'Leque de lascas',f:'lasca',c:3,h:0,d:'Leque de lascas que atravessam e voltam para você.'},
- bencao:{n:'Aconchego',f:'fonte',c:6,h:0,d:'Cura 40 e acende uma fogueira que dá brasa e queima projéteis.'},
+ bencao:{n:'Fonte de magia',f:'fonte',c:6,h:0,d:'Cura 40 e abre uma fonte que dá mana e desfaz projéteis.'},
  /* ---- segunda leva ---- */
  esfera:{n:'Esfera elétrica',f:'raio',c:4,h:0,d:'Bola de raios que persegue devagar, choca 3 inimigos por vez e explode.'},
  lua:{n:'Lua de sangue',f:'sangue',c:5,h:0,d:'Por 7 segundos, a lua fere e faz sangrar. A cada 5 acertos com arma, cura 20.'},
@@ -111,7 +112,7 @@ const POW={
  cristal:{n:'Tempestade de cristal',f:'gelo',f2:'raio',c:5,h:0,de:['relampago','lancagelo'],d:'Cristais brotam e disparam raios que congelam.'},
  fortaleza:{n:'Fortaleza',f:'torre',f2:'crosta',c:6,h:0,de:['muralha','torreta'],d:'Quatro torres, 3 escudos e um domo que apaga projéteis por 8 segundos.'},
  mil:{n:'Mil lâminas',f:'lasca',f2:'sombra',c:6,h:0,de:['leque','laminas'],d:'Vinte lâminas giram em volta de você e depois voam nos inimigos.'},
- exercito:{n:'Exército de brasas',f:'tempo',f2:'aliado',c:6,h:0,de:['clone','enxame'],d:'Quatro cópias em chamas lutam com você por 7 segundos.'},
+ exercito:{n:'Exército arcano',f:'tempo',f2:'aliado',c:6,h:0,de:['clone','enxame'],d:'Quatro cópias em chamas lutam com você por 7 segundos.'},
  lancaceu:{n:'Lança do céu',f:'raio',f2:'sangue',c:7,h:0,de:['azagaia','lanca'],d:'Uma lança do tamanho de uma torre cai no alvo. Depois, três ondas de raios.'},
  horamorta:{n:'Hora morta',f:'tempo',f2:'sombra',c:7,h:0,de:['pendulo','corvos'],d:'Um relógio no chão conta doze batidas. Na última, quem tem menos de 35% da vida cai.'},
  vulcao:{n:'Vulcão',f:'aliado',f2:'crosta',c:7,h:0,de:['jorro','tremor'],d:'Um vulcão nasce na sala e cospe rochas de lava por 5 segundos.'},
@@ -136,28 +137,28 @@ const FORCA_P={relampago:[7.5,1],pacto:[0,0],cometa:[11.3,5.9],lancagelo:[6,1],s
 /* listas prontas: poderes comuns e fusões; nível máximo de um poder */
 const BASE=Object.keys(POW).filter(k=>!POW[k].de), FUSOES=Object.keys(POW).filter(k=>POW[k].de), NMAX=6;
 const RELICS={
- coracao:['Coração de ferrugem','Brasas de vida curam o dobro.','fonte'],bobina:['Bobina','Enche um pouco de brasa a cada 4 segundos.','raio'],presa:['Presa','A cura a cada 5 inimigos derrotados passa de 20 para 40.','sangue'],
+ coracao:['Coração de ferrugem','Poções de vida curam o dobro.','fonte'],bobina:['Bobina','Enche um pouco de mana a cada 4 segundos.','raio'],presa:['Presa','A cura a cada 5 inimigos derrotados passa de 20 para 40.','sangue'],
  bigorna:['Bigorna de bolso','+30 de dano com arma.','forja'],ampulheta:['Ampulheta','Janela de contra-ataque 30 ms maior.','secreta'],pena:['Diário','+1 de experiência por inimigo.','evento'],espelho:['Caco de espelho','A resposta ao aparo causa +50%.','crosta']};
 const AFF={raio:'a cada 5 segundos cai um raio',sangue:'limpar uma sala cura 20',lasca:'seus acertos soltam lascas teleguiadas',aliado:'golpes de arma queimam',crosta:'+1 escudo por sala',torre:'cada sala começa com uma torre, e torres alcançam tudo',gelo:'a cada 7 segundos congela o mais próximo',veneno:'inimigos chegam envenenados',tempo:'esquiva perfeita deixa o mundo lento por mais tempo',sombra:'esquiva perfeita dá um escudo',ima:'+20 moedas por inimigo'};
 const FOES={
  guarda:{n:'Guarda',hp:4,g:2},arqueiro:{n:'Arqueiro',hp:3,g:3},bomba:{n:'Bombardeiro',hp:3,g:3},
  carneiro:{n:'Carneiro',hp:5,g:3},escudo:{n:'Escudeiro',hp:4,g:4},
  duelista:{n:'Duelista',hp:4,g:4},
- prisma:{n:'Prisma',hp:4,g:3},vulto:{n:'Vulto',hp:3,g:4},boneca:{n:'Bailarina',hp:4,g:3},
- broto:{n:'Broto-bomba',hp:3,g:3},vespa:{n:'Vespa-drone',hp:2,g:3},sapo:{n:'Sapo-mola',hp:4,g:3},
- sucata:{n:'Sucateiro',hp:4,g:4},ima:{n:'Ímã Vivo',hp:4,g:4},fornalha:{n:'Fornalhinha',hp:4,g:4},
- sentinela:{n:'Sentinela',hp:4,g:4},astro:{n:'Astrônomo',hp:3,g:4},
- medusa:{n:'Medusa de Vidro',hp:3,g:4},lanterna:{n:'Peixe-lanterna',hp:4,g:4},caranguejo:{n:'Caranguejo Tenaz',hp:5,g:4},
+ prisma:{n:'Prisma',hp:4,g:3},vulto:{n:'Vulto',hp:3,g:4},boneca:{n:'Marionete',hp:4,g:3},
+ broto:{n:'Vagem armada',hp:3,g:3},vespa:{n:'Vespa de ferro',hp:2,g:3},sapo:{n:'Sapo do brejo',hp:4,g:3},
+ sucata:{n:'Sucateiro',hp:4,g:4},ima:{n:'Ímã Vivo',hp:4,g:4},fornalha:{n:'Fornalha',hp:4,g:4},
+ sentinela:{n:'Sentinela',hp:4,g:4},astro:{n:'Astrólogo',hp:3,g:4},
+ medusa:{n:'Medusa de Vidro',hp:3,g:4},lanterna:{n:'Peixe-lanterna',hp:4,g:4},caranguejo:{n:'Caranguejo',hp:5,g:4},
  escaravelho:{n:'Escaravelho',hp:4,g:4},mumia:{n:'Múmia',hp:5,g:4},ampulheto:{n:'Ampulheto',hp:3,g:4},
- drone:{n:'Drone',hp:3,g:4},moto:{n:'Motoqueiro Neon',hp:4,g:4},hacker:{n:'Hacker',hp:3,g:4},
- leviata:{n:'Leviatã das Marés',hp:60,g:40,s:2,boss:1},cronarca:{n:'Cronarca',hp:60,g:40,s:2,boss:1},mainframe:{n:'Mainframe',hp:60,g:40,s:2,boss:1},
- matriarca:{n:'Matriarca Carnívora',hp:42,g:35,s:2,boss:1},colosso:{n:'Colosso da Prensa',hp:50,g:35,s:2,boss:1},
+ drone:{n:'Olheiro',hp:3,g:4},moto:{n:'Cão de choque',hp:4,g:4},hacker:{n:'Operador',hp:3,g:4},
+ leviata:{n:'Leviatã das Marés',hp:60,g:40,s:2,boss:1},cronarca:{n:'Cronarca',hp:60,g:40,s:2,boss:1},mainframe:{n:'A Voz',hp:60,g:40,s:2,boss:1},
+ matriarca:{n:'A Matriarca',hp:42,g:35,s:2,boss:1},colosso:{n:'Colosso da Prensa',hp:50,g:35,s:2,boss:1},
  reflexo:{n:'Reflexo',hp:30,g:30,boss:1},
  sino:{n:'Sino de Gelo',hp:28,g:20,s:2,boss:1},rainha:{n:'Rainha Geada',hp:58,g:40,s:2,boss:1}};
 const META=[
- [['m_hp','Panela grossa','+20 de vida máxima',5],['m_gold','Bolso fundo','Inimigos soltam 15% mais moedas',4],['m_sorte','Faro fino','+10% de sorte: itens e poderes raros aparecem mais',6],['m_vende','Boa lábia','Seus itens vendem por 25% a mais',6]],
- [['m_dmg','Ferro bom','+30 de dano',14],['m_sta','Fôlego','+1 de stamina',12],['m_brasa','Lenha seca','Começa com a brasa cheia',12]],
- [['m_rev','Reacender','Volta uma vez por partida',22],['m_item','Espólio','O primeiro vilão de cada partida solta um item épico ou melhor',20],['m_forja','Pedra de afiar','Começa com a arma no nível 1',20],['m_card','Mão cheia','O poder inicial vem raro ou melhor',18]]];
+ [['m_hp','Sangue real','+20 de vida máxima',5],['m_gold','Tributo','Inimigos soltam 15% mais moedas',4],['m_sorte','Bom presságio','+10% de sorte: itens e poderes raros aparecem mais',6],['m_vende','Barganha','Seus itens vendem por 25% a mais',6]],
+ [['m_dmg','Aço temperado','+30 de dano',14],['m_sta','Fôlego','+1 de stamina',12],['m_brasa','Mente cheia','Começa com a mana cheia',12]],
+ [['m_rev','Reacender','Volta uma vez por partida',22],['m_item','Espólio','O primeiro vilão de cada partida solta um item épico ou melhor',20],['m_forja','Pedra de afiar','Começa com a arma no nível 1',20],['m_card','Dom antigo','O poder inicial vem raro ou melhor',18]]];
 /* dureza: quanto os inimigos ficam acima do equilíbrio da v10. Medido com node testes/acao.js dureza */
 /* quanto os inimigos crescem por fase para acompanhar os itens: vida e dano (somam a 1.1 e 1.15) */
 const GANHO={vida:.018,dano:.034};
@@ -168,62 +169,62 @@ const TECH={
  gelo:['Pista de gelo','você e eles escorregam'],portal:['Portais','entrar em um leva ao outro'],vagem:['Vagens','golpeie para soltar esporos que atordoam'],flor:['Flores','tocar cura 20'],
  esteira:['Esteiras','arrastam quem pisa'],corrente:['Correntezas','arrastam quem pisa'],laser:['Lasers','cortam a sala e ferem todo mundo'],
  ampulheta:['Ampulhetas','tocar deixa o mundo lento'],portao:['Portões de energia','abrem e fecham'],bobina:['Bobinas','golpeie para eletrocutar quem estiver perto'],
- lava:['Lava','queima quem fica nela'],calor:['Cristais de calor','tocar enche parte da brasa'],escuro:['Escuridão','só se enxerga perto do fogo'],meteoro:['Meteoros','caem sem parar e ferem todo mundo'],
+ lava:['Lava','queima quem fica nela'],calor:['Cristais de calor','tocar enche parte da mana'],escuro:['Escuridão','só se enxerga perto do fogo'],meteoro:['Meteoros','caem sem parar e ferem todo mundo'],
  vento:['Ventania','rajadas empurram todos'],barril:['Depósito de barris','golpeie para arremessar']};
 const MUT={casco:['Casco','inimigos ignoram o primeiro golpe'],pressa:['Pressa','inimigos atacam mais rápido'],cura:['Regeneração','inimigos recuperam vida'],estopim:['Estopim','inimigos explodem ao cair'],ninhada:['Ninhada','inimigos podem se dividir ao cair'],vidro:['Vidro','inimigos têm metade da vida, mas vêm em maior número']};
 const REALMS=[
  {n:'Reino do Gelo',npc:'concha',pool:['guarda','arqueiro','bomba','carneiro','escudo'],w:['#fff'],up:1},
  {n:'Palácio dos Espelhos',npc:'lume',pool:['prisma','vulto','boneca'],w:['#ffb0f0','#9ff0ff'],up:.6},
- {n:'Mata Biomecânica',npc:'musgo',pool:['broto','vespa','sapo'],w:['#eaff7a','#8be04a'],up:-.7},
+ {n:'Mata de Ferro',npc:'musgo',pool:['broto','vespa','sapo'],w:['#eaff7a','#8be04a'],up:-.7},
  {n:'Império da Fundição',npc:'pinca',pool:['sucata','ima','fornalha'],w:['#ff8a1f','#ffd21f'],up:-1.4},
  {n:'Abismo Submarino',npc:'boia',pool:['medusa','lanterna','caranguejo'],w:['#bff6ff','#7fe0ff'],up:-1.1},
  {n:'Deserto do Tempo',npc:'corda',pool:['escaravelho','mumia','ampulheto'],w:['#ffe9b0','#ffcf7a'],up:.5},
- {n:'Cidade Neon',npc:'pixel',pool:['drone','moto','hacker'],w:['#ff5fd8','#2ff3ff'],up:3},
+ {n:'Cidade sem Noite',npc:'pixel',pool:['drone','moto','hacker'],w:['#ff5fd8','#2ff3ff'],up:3},
  {n:'Órbita Real',npc:'orbita',pool:['sentinela','astro','duelista'],w:['#fff','#ffe27a'],up:.25}];
 /* nome | história | cor do piso (matiz, saturação, luz) e matiz da energia | tecnologias | mutação | vilão: nome, corpo, chapéu, mão, matizes | fala | golpes */
 const P=(n,lore,pal,tech,mut,boss,q,pt)=>({n,lore,pal,tech:tech.split(' '),mut,boss,q,pt:pt.split(' ')});
 const PHASES=[
-P('Cozinha Criogênica','Onde você nasceu. A corte congelou os fogões e pôs soldados no lugar dos cozinheiros.',[256,60,43,184],'gelo','',['Chef Granizo','geleia','toque','martelo',195,45],'Hoje o prato é você. Servido frio.','cruz petalas anda'),
-P('Despensa Nevada','Mil potes de comida que ninguém pode comer. O último inverno foi guardado aqui.',[215,55,42,50],'gelo calor','',['Dona Geladeira','robo','antena','orbe',205,340],'Fecha essa porta, está entrando calor!','anel prensa anda'),
-P('Adega de Cristal','Garrafas que cantam quando alguém mente. Estão cantando agora.',[285,50,38,165],'gelo bobina','casco',['Barão Rolha','cristal','cartola','cajado',285,165],'Envelheci mil anos. Você mal passou de hoje.','xis cruz mira'),
-P('Forno Apagado','O maior forno do castelo. Ainda há um fundo de lava que se recusa a morrer.',[10,45,30,28],'lava calor','estopim',['Cinzarrão','fera','chamas','garras',14,45],'Eu era o fogo desta casa antes de você.','cacada onda petalas'),
-P('Salão do Banquete','A mesa está posta para a vitória da Rainha. O sino chama os convidados.',[265,65,36,45],'gelo vento','',{key:'sino'},'Toco uma vez, e a casa inteira para. Volte para o frio, brasinha.','cruz anel anda'),
-P('Galeria dos Espelhos','Um museu que copia quem passa por ele. Nem todos os reflexos aceitaram ser cópia.',[198,80,30,310],'portal','',['Dama Moldura','mago','coroa','foice',312,190],'Que cara horrível. Ah, é a sua.','diagonal xis anda'),
-P('Corredor Infinito','Toda porta dá no mesmo corredor. Alguém contou quarenta mil e parou.',[235,60,38,330],'portal portao','pressa',['Porteiro Duplo','armadura','elmo','espada',235,330],'Nome? Senha? Coragem? Faltam duas.','cruz mira prensa'),
-P('Ateliê de Vidro','Os vidreiros fugiram e deixaram as obras respirando.',[170,60,32,290],'portal calor','vidro',['Mestre Soprador','geleia','cartola','orbe',170,290],'Um sopro, e você vira enfeite de estante.','petalas chuva espiral'),
-P('Teatro de Sombras','A peça começou há cem anos. O público nunca pôde sair.',[280,45,24,50],'escuro portal','ninhada',['Titereiro','mago','cartola','garras',275,48],'Sente os fios? Eu sinto os seus.','cerco xis mira'),
-P('Sala do Duplo','No centro do palácio há um só espelho. Ele já sabe o seu próximo passo.',[205,75,34,320],'portal laser','',{key:'reflexo'},'Eu sou você, sem a parte que queima. A parte melhor.','cruz'),
-P('Jardim Biomecânico','As estufas cresceram sozinhas e aprenderam a mastigar metal.',[150,62,32,68],'vagem flor','',['Barão Besouro','inseto','chifres','nada',150,70],'Saia do meu gramado. Ele acabou de comer.','investida cruz anda'),
-P('Estufa Febril','O aquecimento quebrou há anos. As plantas gostaram.',[95,55,32,20],'vagem lava','cura',['Coronel Espinho','totem','elmo','martelo',95,22],'Aqui só cresce quem espeta primeiro.','espiral cruz raizes'),
-P('Bosque Cogumelo','Os cogumelos sussurram mapas errados para quem pergunta o caminho.',[320,45,34,130],'vagem escuro','ninhada',['Vovó Micélio','geleia','cogumelo','cajado',325,130],'Entra, querido. Tem sopa de visita.','chuva petalas cerco'),
-P('Colmeia Drone','Cada favo é uma pista de pouso. Cada zumbido, uma ordem.',[45,70,36,190],'flor meteoro','pressa',['Rainha Zumbido','inseto','coroa','espada',44,190],'Operárias, temos doce fresco no saguão.','mira chuva investida'),
-P('Coração da Mata','Todas as raízes do reino terminam numa única boca.',[160,65,26,340],'vagem vento','',{key:'matriarca'},'Cobre, carvão, coragem... tudo vira adubo, meu bem.','raizes petalas cacada'),
-P('Fundição Magnética','A Rainha derrete armas antigas para montar um exército que não sente calor.',[218,12,40,26],'esteira','',['Capataz Rebite','robo','elmo','martelo',28,205],'Atrasado de novo! Desconto no salário e nos ossos.','prensa cruz anda'),
-P('Rio de Escória','O que a fundição não quer desce por aqui, ainda vivo.',[12,55,28,38],'lava esteira','estopim',['Salamandra Bessemer','fera','chamas','nada',8,42],'Mergulhe. A temperatura está ótima.','onda investida cacada'),
-P('Oficina Tesla','Cada ferramenta tem eletricidade suficiente para se ofender.',[230,45,34,55],'bobina esteira','casco',['Doutor Faísca','mago','antena','cajado',230,55],'Hipótese: você explode. Vamos ao teste.','xis chuva mira'),
-P('Cemitério de Robôs','Eles foram desligados. Ninguém avisou os sonhos deles.',[85,18,32,8],'barril escuro','ninhada',['Sucatão','robo','chifres','garras',85,10],'P-peças... novas... obrigado... pela d-doação.','carga prensa cerco'),
-P('A Grande Prensa','Uma máquina do tamanho de um castelo, feita para achatar castelos.',[28,40,32,190],'esteira barril','',{key:'colosso'},'PEÇA FORA DO PADRÃO. INICIAR PRENSAGEM.','prensa cruz anda carga petalas'),
-P('Porto Afundado','A cidade desceu numa noite. As luzes ficaram acesas por teimosia.',[205,75,32,165],'corrente','',['Capitão Âncora','armadura','cartola','ancora',208,40],'Fogo no fundo do mar? Isso eu preciso ver acabar.','prensa mira anda'),
-P('Recife Elétrico','O coral aprendeu com as enguias. Não encoste em nada bonito.',[335,55,38,185],'corrente bobina','',['Moreia Volt','fera','antena','nada',185,335],'Bzz. Fica. Bzz. Para. Bzz. Sempre.','investida xis raizes'),
-P('Navio Fantasma','A tripulação segue remando. O navio está de cabeça para baixo.',[35,35,30,175],'corrente escuro','casco',['Almirante Craca','armadura','coroa','espada',172,42],'Toda chama vira fumaça, marujo. Toda fumaça afunda.','cruz cerco onda'),
-P('Fossa Vulcânica','A água ferve e congela no mesmo lugar, sem se decidir.',[255,45,24,15],'lava corrente','estopim',['Polvo Magma','geleia','chamas','garras',352,30],'Oito braços, e sobra um abraço para você.','espiral chuva petalas'),
-P('Templo das Marés','A lua mandava aqui até a Rainha comprar a lua.',[185,70,30,48],'corrente portal','',{key:'leviata'},'Já apaguei vulcões. Você é um fósforo.','onda anel raizes investida'),
-P('Deserto dos Relógios','Cada grão de areia é um segundo que alguém perdeu.',[36,62,46,190],'ampulheta','',['Escriba de Areia','mago','capuz','livro',38,190],'Capítulo final: a panela tropeça.','mira faixas anda'),
-P('Pêndulo Partido','O pêndulo se soltou e ainda está decidindo onde cair.',[18,50,38,50],'ampulheta vento','pressa',['Cuco Carrasco','totem','chifres','foice',18,50],'Cu-co! São sua hora e quinze.','onda cruz prensa'),
-P('Tumba de Engrenagens','Um rei mandou enterrar o tempo junto com ele. O tempo reclama à noite.',[52,45,30,285],'ampulheta portao','casco',['Faraó Corrente','totem','coroa','cajado',48,285],'Ajoelhe-se. Panelas não têm joelhos? Então amasse.','diagonal raizes cerco'),
+P('Cozinha Congelada','Você descia aqui antes do sol, todo dia. Agora há soldados onde ficavam os cozinheiros.',[256,60,43,184],'gelo','',['Granizo, o Magarefe','geleia','elmo','martelo',195,45],'Doze anos cortando carne para a sua mesa. Hoje corto por gosto.','cruz petalas anda'),
+P('Despensa Nevada','A comida de mil famílias, trancada no gelo. Ninguém vem buscar.',[215,55,42,50],'gelo calor','',['O Intendente','robo','antena','orbe',205,340],'Racionamento. O senhor não consta na lista.','anel prensa anda'),
+P('Adega de Cristal','O vinho congelou e partiu os barris. O chão ainda corta.',[285,50,38,165],'gelo bobina','casco',['Barão Vidrasco','cristal','capuz','cajado',285,165],'Eu guardei os seus segredos aqui embaixo, um por garrafa.','xis cruz mira'),
+P('Forno Apagado','O maior forno do castelo. No fundo, a lava ainda se mexe.',[10,45,30,28],'lava calor','estopim',['Cinzarrão','fera','chamas','garras',14,45],'Eu era o fogo desta casa antes de você.','cacada onda petalas'),
+P('Salão do Banquete','A mesa está posta para a vitória da Rainha. O sino chama os convidados.',[265,65,36,45],'gelo vento','',{key:'sino'},'O sino tocou no seu batizado. Vai tocar no seu enterro.','cruz anel anda'),
+P('Galeria dos Espelhos','Os espelhos guardam quem passou por aqui. Alguns já não aceitam ficar presos.',[198,80,30,310],'portal','',['Dama Moldura','mago','coroa','foice',312,190],'Olhe bem. É a última vez que você se vê inteiro.','diagonal xis anda'),
+P('Corredor Infinito','Toda porta dá no mesmo corredor. Há ossos de quem insistiu.',[235,60,38,330],'portal portao','pressa',['O Porteiro','armadura','elmo','espada',235,330],'Ninguém sai. Eu também tentei.','cruz mira prensa'),
+P('Ateliê de Vidro','Os vidreiros fugiram e deixaram os fornos acesos. As peças ficaram.',[170,60,32,290],'portal calor','vidro',['Mestre Soprador','geleia','capuz','orbe',170,290],'Vidro se faz com fogo e fôlego. Você ainda tem os dois.','petalas chuva espiral'),
+P('Teatro de Sombras','A peça começou há cem anos. O público nunca saiu das cadeiras.',[280,45,24,50],'escuro portal','ninhada',['O Titereiro','mago','capuz','garras',275,48],'Todo rei tem fios. Eu só puxo.','cerco xis mira'),
+P('Sala do Duplo','No centro do palácio há um só espelho. Ele já sabe o seu próximo passo.',[205,75,34,320],'portal laser','',{key:'reflexo'},'Eu sou você na noite em que não abriu a porta.','cruz'),
+P('Jardim de Ferro','As estufas foram abandonadas. As raízes aprenderam a atravessar metal.',[150,62,32,68],'vagem flor','',['Barão Besouro','inseto','chifres','nada',150,70],'A terra daqui é funda. Cabe mais um.','investida cruz anda'),
+P('Estufa Febril','O aquecimento nunca foi desligado. Aqui o verão apodreceu.',[95,55,32,20],'vagem lava','cura',['Coronel Espinho','totem','elmo','martelo',95,22],'Enterrei um regimento neste canteiro. Veja como cresceu.','espiral cruz raizes'),
+P('Bosque dos Esporos','Quem respira fundo aqui esquece o caminho de volta.',[320,45,34,130],'vagem escuro','ninhada',['O Coveiro','geleia','capuz','cajado',325,130],'Respire. Dói menos quando você para de lutar.','chuva petalas cerco'),
+P('Colmeia de Ferro','Cada favo guarda um corpo. O zumbido não para nem à noite.',[45,70,36,190],'flor meteoro','pressa',['Rainha Zumbido','inseto','coroa','espada',44,190],'Elas têm fome. Eu só abro a porta.','mira chuva investida'),
+P('Coração da Mata','Todas as raízes do reino terminam numa única boca.',[160,65,26,340],'vagem vento','',{key:'matriarca'},'Você me tirou o sono, Ardan. Eu fiquei com a fome.','raizes petalas cacada'),
+P('Fundição Magnética','A Rainha derrete armas antigas para armar um exército que não sente calor.',[218,12,40,26],'esteira','',['Capataz Rebite','robo','elmo','martelo',28,205],'Aqui ninguém descansa. A ordem foi sua, lembra?','prensa cruz anda'),
+P('Rio de Escória','O que a fundição não quer desce por aqui, ainda vivo.',[12,55,28,38],'lava esteira','estopim',['Bessemer','fera','chamas','nada',8,42],'Eles me jogaram no rio. Eu voltei com a cor dele.','onda investida cacada'),
+P('Oficina das Bobinas','O ar tem gosto de ferro. Os aprendizes nunca chegaram a sair.',[230,45,34,55],'bobina esteira','casco',['Doutor Faísca','mago','antena','cajado',230,55],'O coração para em meio segundo. Já medi.','xis chuva mira'),
+P('Cemitério de Autômatos','Foram desligados em fila. Alguns ainda tentam ficar de pé.',[85,18,32,8],'barril escuro','ninhada',['O Desmanche','robo','chifres','garras',85,10],'Peças. Preciso. De peças.','carga prensa cerco'),
+P('A Grande Prensa','Uma máquina do tamanho de um castelo, feita para esmagar castelos.',[28,40,32,190],'esteira barril','',{key:'colosso'},'PEÇA FORA DO PADRÃO. INICIAR PRENSAGEM.','prensa cruz anda carga petalas'),
+P('Porto Afundado','A cidade desceu numa noite. As luzes ficaram acesas.',[205,75,32,165],'corrente','',['Capitão Âncora','armadura','elmo','ancora',208,40],'Afundei com o meu navio. Falta afundar o culpado.','prensa mira anda'),
+P('Recife Elétrico','O coral cresceu por cima dos barcos e dos marinheiros.',[335,55,38,185],'corrente bobina','',['A Moreia','fera','antena','nada',185,335],'Fique parado. É mais rápido.','investida xis raizes'),
+P('Navio Fantasma','A tripulação segue remando. O navio está de cabeça para baixo.',[35,35,30,175],'corrente escuro','casco',['Almirante Craca','armadura','coroa','espada',172,42],'Eu escrevi ao rei pedindo socorro. Três vezes.','cruz cerco onda'),
+P('Fossa Vulcânica','A água ferve e congela no mesmo lugar. Nada fica inteiro aqui.',[255,45,24,15],'lava corrente','estopim',['O Afogado','geleia','chamas','garras',352,30],'Aqui embaixo a magia apaga. Tudo apaga.','espiral chuva petalas'),
+P('Templo das Marés','A lua mandava aqui, até a Rainha tomar também a lua.',[185,70,30,48],'corrente portal','',{key:'leviata'},'Já apaguei vulcões. Você é um fósforo.','onda anel raizes investida'),
+P('Deserto dos Relógios','Cada grão de areia é um segundo que alguém perdeu.',[36,62,46,190],'ampulheta','',['Escriba de Areia','mago','capuz','livro',38,190],'O seu nome já está escrito. Só falta a data.','mira faixas anda'),
+P('Pêndulo Partido','O pêndulo se soltou e continua descendo.',[18,50,38,50],'ampulheta vento','pressa',['O Carrasco','totem','chifres','foice',18,50],'A hora chegou. Eu nunca me atraso.','onda cruz prensa'),
+P('Tumba de Engrenagens','Um rei mandou enterrar o tempo junto com ele. Dá para ouvir as batidas à noite.',[52,45,30,285],'ampulheta portao','casco',['Faraó Corrente','totem','coroa','cajado',48,285],'Eu também achei que mandava no tempo. Ajoelhe-se.','diagonal raizes cerco'),
 P('Oásis Parado','Aqui o meio-dia dura para sempre. A sede também.',[175,45,38,30],'flor ampulheta','cura',['Esfinge de Latão','fera','coroa','garras',34,175],'O que queima de manhã e some à noite? Você, hoje.','cacada xadrez espiral'),
-P('Meia-Noite Eterna','O último relógio do mundo está a um segundo do fim, faz um século.',[245,50,24,45],'ampulheta escuro','',{key:'cronarca'},'Já vi esta luta. Várias vezes. Você nunca gosta do final.','faixas mira espiral onda'),
-P('Cidade Neon','Aqui a noite é um produto por assinatura.',[262,65,26,322],'portao','',['DJ Curto-Circuito','robo','antena','garras',322,185],'Aumenta o som! Ele abafa o barulho da queda.','xadrez espiral anda'),
-P('Metrô Fantasma','O trem passa a cada três minutos. As estações, não.',[200,30,26,60],'esteira portao','pressa',['Maquinista Zero','armadura','cartola','foice',200,60],'Próxima parada: nenhuma.','investida prensa faixas'),
-P('Mercado de Dados','Vendem-se memórias usadas. Algumas são suas.',[170,50,24,310],'portal bobina','vidro',['Vendedor Pirata','geleia','cartola','livro',165,310],'Pela sua chama, dou três senhas e um susto.','diagonal chuva mira'),
-P('Arranha-Céu Partido','Metade do prédio caiu. A outra metade está pensando no assunto.',[220,50,36,12],'vento laser','',['Gárgula 9000','cristal','chifres','garras',220,12],'Vi reinos caírem daqui. A vista é linda.','xis onda raizes'),
-P('Núcleo do Sistema','Todas as portas da cidade obedecem a uma só voz, e ela não gosta de calor.',[125,55,20,130],'laser portao','casco',{key:'mainframe'},'TEMPERATURA ANORMAL. REMOVENDO USUÁRIO: VOCÊ.','xadrez faixas cruz espiral'),
-P('Estação Abandonada','O último astronauta deixou um bilhete: não regue as plantas.',[230,25,36,170],'laser vento','',['Zelador Cósmico','robo','halo','martelo',200,48],'Acabei de limpar aqui. ACABEI.','prensa chuva anda'),
-P('Cinturão de Asteroides','Pedras velhas com memória boa e pontaria melhor ainda.',[20,30,32,270],'meteoro vento','estopim',['Titã de Pedra','cristal','elmo','martelo',22,270],'Pequeno. Quente. Quebra.','chuva cruz cerco'),
-P('Jardim Lunar','As flores daqui só abrem quando alguém para de respirar.',[240,30,48,300],'flor meteoro','cura',['Lebre Lunar','fera','halo','foice',255,320],'Pulo eu, pula você, e só um cai de pé.','investida espiral cerco'),
-P('Ponte Solar','Um fio de luz entre o sol e o trono. Não olhe para baixo. Nem para cima.',[42,75,38,8],'lava laser','pressa',['General Eclipse','armadura','halo','espada',40,268],'Eu apago sóis. Você eu sopro.','raizes faixas mira'),
-P('Trono Orbital','O salão do trono foi arrancado do castelo e posto em órbita, longe de qualquer fogo.',[294,70,30,50],'laser meteoro','casco',{key:'rainha'},'Subiu até aqui para se apagar? Que gentileza a sua.','faixas cacada xadrez anel espiral anda')];
-PHASES.forEach((p,i)=>{p.key=p.boss.key||'v'+i;p.spec=p.boss.key?null:p.boss;p.final=!!p.boss.key;p.pool=[...REALMS[Math.floor(i/5)].pool,...(i>4&&i%5?[REALMS[Math.floor(i/5)-1].pool[i%3]]:[])];p.c=hex(p.pal[3],100,60)});
+P('Meia-Noite Eterna','O último relógio do mundo está a um segundo do fim, faz um século.',[245,50,24,45],'ampulheta escuro','',{key:'cronarca'},'Já vi esta luta muitas vezes. Você nunca gosta do final.','faixas mira espiral onda'),
+P('Cidade sem Noite','Aqui ninguém apaga a luz. Ninguém dorme há doze anos.',[262,65,26,322],'portao','',['O Sineiro','robo','antena','garras',322,185],'Eles gritam a noite toda. Eu só aumento o volume.','xadrez espiral anda'),
+P('Metrô Fantasma','O trem ainda passa. Quem embarca não desce.',[200,30,26,60],'esteira portao','pressa',['O Maquinista','armadura','capuz','foice',200,60],'Fim da linha, majestade.','investida prensa faixas'),
+P('Mercado de Memórias','Vendem-se lembranças usadas. Algumas são suas.',[170,50,24,310],'portal bobina','vidro',['O Penhorista','geleia','capuz','livro',165,310],'Tenho aqui a voz da sua mãe. Quanto vale?','diagonal chuva mira'),
+P('Torre Partida','Metade do prédio caiu com gente dentro. A outra metade espera.',[220,50,36,12],'vento laser','',['A Gárgula','cristal','chifres','garras',220,12],'Vi reinos caírem daqui. O seu fez pouco barulho.','xis onda raizes'),
+P('Núcleo da Cidade','Todas as portas obedecem a uma só voz, e ela não gosta de calor.',[125,55,20,130],'laser portao','casco',{key:'mainframe'},'TEMPERATURA ANORMAL. REMOVENDO A FONTE.','xadrez faixas cruz espiral'),
+P('Estação Abandonada','O último homem a sair daqui trancou a porta pelo lado de fora.',[230,25,36,170],'laser vento','',['O Zelador','robo','halo','martelo',200,48],'Eles me deixaram para trás. Eu mantive tudo em ordem.','prensa chuva anda'),
+P('Cinturão de Pedra','Pedaços de um castelo mais antigo que o seu, girando no escuro.',[20,30,32,270],'meteoro vento','estopim',['Titã de Pedra','cristal','elmo','martelo',22,270],'Pequeno. Quente. Quebra.','chuva cruz cerco'),
+P('Jardim Lunar','As flores daqui só abrem quando alguém para de respirar.',[240,30,48,300],'flor meteoro','cura',['A Lebre','fera','halo','foice',255,320],'Corra. Eu gosto quando correm.','investida espiral cerco'),
+P('Ponte Solar','Um fio de luz entre o sol e o trono. Não há corrimão.',[42,75,38,8],'lava laser','pressa',['General Eclipse','armadura','halo','espada',40,268],'Servi ao seu pai. A você, eu enterro.','raizes faixas mira'),
+P('Trono Orbital','O salão do trono foi arrancado do castelo e posto em órbita, longe de qualquer fogo.',[294,70,30,50],'laser meteoro','casco',{key:'rainha'},'Subiu até aqui para se apagar?','faixas cacada xadrez anel espiral anda')];
+PHASES.forEach((p,i)=>{p.key=p.boss.key||'v'+i;p.spec=p.boss.key?null:p.boss;p.final=!!p.boss.key;p.pool=[...REALMS[Math.floor(i/5)].pool,...(i>4&&i%5?[REALMS[Math.floor(i/5)-1].pool[i%3]]:[])];p.c=hex(p.pal[3],48,56)});
 const ph=()=>Math.max(0,Math.min(39,Math.floor(((G?G.room:1)-1)/4))), realm=()=>Math.floor(ph()/5), PH=()=>PHASES[ph()], tec=k=>PH().tech.includes(k), mut=k=>PH().mut===k;
 /* vida dos vilões por fase; efeitos automáticos e cenário acompanham o avanço */
 PHASES.forEach((p,i)=>{if(p.spec)FOES[p.key]={n:p.spec[0],s:2,boss:1};Object.assign(FOES[p.key],{hp:Math.round((17+i*4.2+i*i*.2)*(p.key==='reflexo'?.85:p.final?1.15:1)),g:18+i})});
@@ -234,15 +235,15 @@ const kit=i=>i?{pts:Math.round(Math.sqrt(4+9*i)-2),cards:Math.min(34,Math.round(
 /* encontros: um aliado por reino (0 a 7) e dois comuns */
 const save1=(c,f)=>()=>{G.gold-=c;f();G.res++;G.saved[realm()]=1;meta.npc[REALMS[realm()].npc]=1};
 const EVENTS=[
- ['Concha, a cozinheira','Ela serviu no seu castelo e está presa no gelo.',['Libertar','Custa 120 moedas. Uma faisquinha luta com você até o fim.',()=>G.gold>=120,save1(120,()=>{G.crias++})],['Pedir ajuda','Ela dá 160 moedas e fica.',()=>true,()=>{G.gold+=160}]],
+ ['Concha, a cozinheira','Cozinhou para o seu pai e para você. Está acorrentada ao fogão frio.',['Libertar','Custa 120 moedas. Um espírito de fogo luta com você até o fim.',()=>G.gold>=120,save1(120,()=>{G.crias++})],['Pedir ajuda','Ela dá 160 moedas e fica.',()=>true,()=>{G.gold+=160}]],
  ['Lume, a vidraceira','Ela lapida lentes que mostram o golpe antes da hora.',['Libertar','Custa 160 moedas. Você ganha um amuleto.',()=>G.gold>=160,save1(160,()=>{const o=Object.keys(RELICS).filter(k=>!rl(k));if(o.length)G.rel.push(pick(o))})],['Pedir ajuda','Ela dá 2 escudos para a próxima sala.',()=>true,()=>{G.bonus=2}]],
- ['Musgo, o jardineiro','Um robô antigo que ainda rega as plantas que tentam comê-lo.',['Libertar','Custa 200 moedas. +40 de vida máxima e cura 80.',()=>G.gold>=200,save1(200,()=>{G.max+=2;curar(4)})],['Pedir ajuda','Ele guarda 2 brasas de vida com você.',()=>true,()=>{G.tok=Math.min(3,G.tok+2)}]],
- ['Pinça, o ferreiro','Seu antigo ferreiro conserta esteiras para os guardas.',['Libertar','Custa 240 moedas. Sua arma sobe um nível e ganha +1 em Força.',()=>G.gold>=240,save1(240,()=>{G.up=Math.min(3,G.up+1);G.at.for++})],['Pedir ajuda','Ele dá 240 moedas.',()=>true,()=>{G.gold+=240}]],
- ['Boia, a mergulhadora','Ela desce todo dia para apagar as luzes da cidade. Ninguém mais lembra por quê.',['Libertar','Custa 260 moedas. Uma torre de fole por sala, até o fim.',()=>G.gold>=260,save1(260,()=>{G.torres++})],['Pedir ajuda','Ela dá 2 escudos para a próxima sala.',()=>true,()=>{G.bonus=2}]],
- ['Corda, a relojoeira','Ela dá corda no sol. Hoje esqueceu, e ninguém percebeu.',['Libertar','Custa 260 moedas. +2 em Reflexo.',()=>G.gold>=260,save1(260,()=>{G.at.agi+=2})],['Pedir ajuda','Ela volta seu relógio e cura 80.',()=>true,()=>{curar(4)}]],
- ['Pixel, a entregadora','Conhece todos os atalhos da cidade, menos o da saída.',['Libertar','Custa 280 moedas. 2 pontos de atributo no fim da próxima sala.',()=>G.gold>=280,save1(280,()=>{G.pts+=2})],['Pedir ajuda','Ela dá 280 moedas.',()=>true,()=>{G.gold+=280}]],
- ['Órbita, a navegadora','Ela pilotava o castelo antes de a Rainha trocar as chaves.',['Libertar','Custa 280 moedas. Todos os seus poderes sobem um nível.',()=>G.gold>=280,save1(280,()=>G.pow.forEach(p=>{p.l=Math.min(NMAX,p.l+1)}))],['Pedir ajuda','Ela recarrega toda a sua brasa.',()=>true,()=>{G.en=enMax()}]],
- ['Altar de cinza','A pedra pede vida em troca de poder.',['Oferecer 40 de vida','Escolha uma carta.',()=>G.hp>2,()=>{G.hp-=2;ofertar(pick(FS))}],['Ir embora','Nada acontece.',()=>true,()=>{}]],
+ ['Musgo, o jardineiro','Cuidou do seu jardim por trinta anos. As raízes já subiram pelas pernas dele.',['Libertar','Custa 200 moedas. +40 de vida máxima e cura 80.',()=>G.gold>=200,save1(200,()=>{G.max+=2;curar(4)})],['Pedir ajuda','Ele guarda 2 poções de vida com você.',()=>true,()=>{G.tok=Math.min(3,G.tok+2)}]],
+ ['Pinça, o ferreiro','Forjou a sua coroa. Agora trabalha sob o chicote dos guardas.',['Libertar','Custa 240 moedas. Sua arma sobe um nível e ganha +1 em Força.',()=>G.gold>=240,save1(240,()=>{G.up=Math.min(3,G.up+1);G.at.for++})],['Pedir ajuda','Ele dá 240 moedas.',()=>true,()=>{G.gold+=240}]],
+ ['Boia, a mergulhadora','Ela desce todo dia para buscar os corpos da cidade afundada.',['Libertar','Custa 260 moedas. Uma torre de fole por sala, até o fim.',()=>G.gold>=260,save1(260,()=>{G.torres++})],['Pedir ajuda','Ela dá 2 escudos para a próxima sala.',()=>true,()=>{G.bonus=2}]],
+ ['Corda, a relojoeira','Ela conta os segundos em voz alta desde que os relógios pararam.',['Libertar','Custa 260 moedas. +2 em Reflexo.',()=>G.gold>=260,save1(260,()=>{G.at.agi+=2})],['Pedir ajuda','Ela volta seu relógio e cura 80.',()=>true,()=>{curar(4)}]],
+ ['Lina, a entregadora','Conhece todos os becos da cidade. Nenhum leva para fora.',['Libertar','Custa 280 moedas. 2 pontos de atributo no fim da próxima sala.',()=>G.gold>=280,save1(280,()=>{G.pts+=2})],['Pedir ajuda','Ela dá 280 moedas.',()=>true,()=>{G.gold+=280}]],
+ ['Órbita, a navegadora','Ela pilotava o castelo antes de a Rainha trocar as chaves.',['Libertar','Custa 280 moedas. Todos os seus poderes sobem um nível.',()=>G.gold>=280,save1(280,()=>G.pow.forEach(p=>{p.l=Math.min(NMAX,p.l+1)}))],['Pedir ajuda','Ela recarrega toda a sua mana.',()=>true,()=>{G.en=enMax()}]],
+ ['Altar de ametista','A pedra pede vida em troca de poder.',['Oferecer 40 de vida','Escolha uma carta.',()=>G.hp>2,()=>{G.hp-=2;ofertar(pick(FS))}],['Ir embora','Nada acontece.',()=>true,()=>{}]],
  ['Dados na penumbra','Dois guardas apostam moedas roubadas do seu cofre.',['Apostar 100','Metade das vezes volta 300.',()=>G.gold>=100,()=>{G.gold-=100;const w=R(2);if(w)G.gold+=300;aviso(w?'Você ganhou a aposta!':'Você perdeu a aposta.')}],['Ir embora','Nada acontece.',()=>true,()=>{}]]];
 
 /* campeões */

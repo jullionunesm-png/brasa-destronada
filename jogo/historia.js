@@ -1,22 +1,44 @@
-/* Brasa destronada: HISTÓRIA PRINCIPAL. Este arquivo é o lugar dela.
+/* Coroa Partida: HISTÓRIA PRINCIPAL. O rei Ardan cancelou o inverno, a Rainha Geada tomou o trono, e ele sobe os oito reinos para devolver o que tirou.
    Cada fala é ['quem','texto']. Quem pode ser: 'heroi', 'rainha', 'narrador', um amigo (concha, lume, musgo, pinca, boia, corda, pixel, orbita),
    um andarilho (fuligem, bilhete, tico, ferrugem, brasilda, girino, sininho, nilo) ou 'vilao' (o vilão da fase em que a cena passa).
    Lista vazia não mostra nada. O passo a passo está em HISTORIA.md. */
 const HISTORIA={
- abertura:[],                       /* na primeira partida, antes da fase 1 */
- reinos:[...Array(8)].map(()=>({entrada:[],fim:[]})), /* entrada: ao chegar no reino; fim: depois do último vilão dele */
- fases:{},                          /* por número da fase: 12:{antes:[],depois:[]}; "antes" é antes do vilão */
- final:[]                           /* depois da Rainha Geada, antes da tela de vitória */
+ abertura:[['narrador','Oito reinos viviam da mesma magia, guardada na ametista da coroa do rei Ardan.'],['narrador','Numa noite sem lua, a Rainha Geada entrou no castelo. Nenhum guarda levantou a lança.'],['rainha','Você teve todos os dias do ano, Ardan. Agora eu fico com os que sobraram.'],['narrador','Ela arrancou o salão do trono do chão, mandou para o céu e jogou o rei da torre mais alta.'],['heroi','A coroa partiu na queda. A pedra trincou, mas ainda responde.'],['heroi','Oito reinos até o trono. Vou a pé, se precisar.']],
+ reinos:[
+  {entrada:[['heroi','A minha cozinha. Eles mataram quem não quis servir.'],['narrador','As passagens estão fechadas com gelo. Ele só derrete quando não sobra ninguém de pé.']],fim:[['heroi','O sino era do meu batizado. Ela pôs para tocar contra mim.'],['narrador','Do outro lado do portão gelado, mil espelhos viram a cabeça ao mesmo tempo.']]},
+  {entrada:[['heroi','Palácio dos Espelhos. Eu mandei cobrir todos no ano em que o inverno não veio.'],['rainha','Descobri um por um. Você devia olhar.']],fim:[['heroi','Ele lutava igual a mim. Até no jeito de não escutar.'],['narrador','A mata cresceu por cima da estrada. Ela não dorme há doze anos.']]},
+  {entrada:[['heroi','Isto era um pomar. Perdia as folhas no outono e dormia até a primavera.'],['narrador','Sem inverno, a mata nunca mais dormiu. Quem não dorme fica com fome.']],fim:[['heroi','Ela não era má. Estava acordada fazia tempo demais.'],['heroi','E quem tirou o sono dela fui eu.']]},
+  {entrada:[['heroi','As fornalhas que faziam o meu verão. Elas nunca pararam.'],['rainha','Você chamava isto de progresso. Eu só troquei o que elas forjam.']],fim:[['heroi','A Grande Prensa tem o meu selo na base. Fui eu que assinei.'],['narrador','A água de degelo desce pela canaleta até uma cidade que já foi porto.']]},
+  {entrada:[['heroi','O porto afundou no ano em que derreti a neve das montanhas.'],['heroi','Chegaram três cartas. Eu não abri nenhuma.']],fim:[['heroi','O Leviatã guardava as cartas. Agora eu li as três.'],['heroi','Eram do povo da neve. Pediam ajuda. Pediam por favor.']]},
+  {entrada:[['narrador','No deserto, todos os relógios pararam no dia em que o rei cancelou o inverno.'],['heroi','Sem as estações, o tempo não tem onde se segurar.']],fim:[['heroi','O Cronarca me mostrou aquele dia de novo. Eu assinei sorrindo.'],['heroi','Não posso voltar atrás. Mas ainda posso ir em frente.']]},
+  {entrada:[['heroi','Uma cidade que nunca apaga a luz. Eu achava bonito.'],['rainha','Aqui do alto, Ardan, a sua cidade parece uma febre.']],fim:[['heroi','A Voz obedecia ao rei. Por isso não queria me ouvir.'],['narrador','Lá em cima, o salão do trono passa na frente da lua.']]},
+  {entrada:[['heroi','O meu trono, boiando no escuro. Lá em cima não há magia nenhuma.'],['heroi','Trago a coroa, a pedra e um papel assinado. Vou precisar dos três.']],fim:[]}],
+ fases:{
+  1:{depois:[['heroi','Granizo trabalhou doze anos nesta cozinha. Eu nunca soube o nome dele.']]},
+  4:{antes:[['vilao','Majestade. O senhor me deixou aceso doze anos sem uma folga.'],['heroi','Eu sei, Cinzarrão. Descanse.']]},
+  9:{antes:[['vilao','O público pagou para ver a queda do rei. Eles esperam há doze anos.'],['heroi','Então vão esperar mais.']]},
+  10:{antes:[['vilao','Eu sou você na noite em que não abriu a porta.'],['heroi','Então eu sei onde você erra.']]},
+  15:{antes:[['vilao','Doze anos sem fechar os olhos. Você sabe o que isso faz com uma mãe?']]},
+  18:{depois:[['heroi','Pinça me pediu uma noite de descanso. Eu disse "semana que vem" por doze anos.']]},
+  20:{antes:[['vilao','SELO REAL RECONHECIDO. ORDEM ANTIGA: PRENSAR TUDO QUE FOR FRIO.'],['heroi','Ordem nova: desligue.'],['vilao','ORDEM RECUSADA.']]},
+  25:{antes:[['vilao','Você derreteu o teto do mundo sobre a minha casa.'],['heroi','Derreti. Vim pedir passagem, não perdão.']]},
+  28:{depois:[['heroi','Outro rei que quis mandar no tempo. Está enterrado com todos os relógios.']]},
+  30:{antes:[['vilao','Já vi você vencer e já vi você cair. Só nunca vi você devolver.'],['heroi','Então preste atenção.']]},
+  33:{depois:[['heroi','Ele vendia uma lembrança minha. Eu a deixei no chão.']]},
+  35:{antes:[['vilao','VOZ DO REI DETECTADA. ÚLTIMO COMANDO: NUNCA DEIXAR ESFRIAR.'],['heroi','Esse comando estava errado.']]},
+  39:{antes:[['vilao','Só o sol e a Rainha passam por aqui.'],['heroi','Eu já fui os dois.']]},
+  40:{antes:[['rainha','Subiu até aqui para se apagar?'],['heroi','Subi para devolver uma coisa. Três meses por ano. Está assinado.'],['rainha','Você teve doze anos para achar esse papel.'],['heroi','Eu sei. Lute comigo e depois leia.']]}},
+ final:[['narrador','A Rainha Geada caiu de joelhos ao pé do trono. O rei não ergueu a arma.'],['heroi','Dezembro, janeiro e fevereiro. A neve volta para as montanhas, e o seu povo volta com ela.'],['rainha','E o resto do ano?'],['heroi','O resto a gente divide com quem planta, com quem forja e com quem dorme.'],['rainha','Você demorou, Ardan.'],['narrador','Naquela noite o salão do trono voltou para o chão. E, pela primeira vez em doze anos, nevou no castelo.'],['heroi','Está frio. Alguém acenda o fogão. Só o fogão.']]
 };
 /* ---- tocador de cenas: serve para qualquer lista de falas ---- */
 const vistaH=k=>{meta.viu=meta.viu||{};if(meta.viu[k])return true;meta.viu[k]=1;save();return false};
 /* mostra as falas e depois chama fim(); devolve falso se não há nada para mostrar */
 function cenaH(L,fim){if(!L||!L.length){return false}G.cena={L,i:0,fim,de:G.scr};G.scr='cena';return true}
-const quemH=q=>q==='vilao'?PH().key:q==='heroi'?G.cls:q;
-const nomeH=q=>q==='narrador'?'':q==='heroi'?CLASSES[G.cls].h:q==='vilao'?FOES[PH().key].n:q==='rainha'?FOES.rainha.n:NOMES[q]||q;
+const quemH=q=>q==='vilao'?PH().key:q==='heroi'||q==='rei'?'ardan':q;
+const nomeH=q=>q==='narrador'?'':q==='heroi'||q==='rei'?'Ardan':CLASSES[q]?CLASSES[q].h:q==='vilao'?FOES[PH().key].n:q==='rainha'?FOES.rainha.n:NOMES[q]||q;
 const TELA_CENA=()=>{const c=G.cena,[q,t]=c.L[c.i];return`<div class="cenah ${q==='narrador'?'narra':''}">${q==='narrador'?'':`<img src="${portrait(quemH(q))}" alt="">`}<div class="bal">${nomeH(q)?`<b>${nomeH(q)}</b>`:''}<p>${t}</p><div class="doisB">${bt('cena','1',c.i<c.L.length-1?'Continuar':'Seguir','','class="ir"')}${c.L.length>1?bt('cena','0','Pular cena'):''}</div></div></div>`};
 function avancaCena(v){const c=G.cena;if(v==='1'&&c.i<c.L.length-1){c.i++;return}G.cena=null;G.scr=c.de==='cena'?null:c.de||null;c.fim&&c.fim()}
 /* chamadas do jogo */
 function cenaEntrada(){const i=ph();if(G.room%4!==1&&!ehChefe(G.room))return;const H_=HISTORIA,L=[],p=(k,l)=>{if(l&&l.length&&!vistaH(k))L.push(...l)};
- if(G.room===1)p('abertura',H_.abertura);if((G.room-1)%20===0)p('r'+realm(),H_.reinos[realm()].entrada);if(ehChefe(G.room))p('a'+(i+1),H_.fases[i+1]?.antes);if(L.length)cenaH(L)}
-function cenaFim(fim){const i=ph(),L=[],p=(k,l)=>{if(l&&l.length&&!vistaH(k))L.push(...l)};p('d'+(i+1),HISTORIA.fases[i+1]?.depois);if(G.room%20===0)p('f'+realm(),HISTORIA.reinos[realm()].fim);if(G.room>=ROOMS)p('final',HISTORIA.final);return L.length?cenaH(L,fim):false}
+ if(G.room===1)p('abertura',H_.abertura);if((G.room-1)%20===0)p('r'+realm(),H_.reinos[realm()].entrada);if(ehChefe(G.room))p('va'+(i+1),VIL[i]?.a);if(L.length)cenaH(L)}
+function cenaFim(fim){const i=ph(),L=[],p=(k,l)=>{if(l&&l.length&&!vistaH(k))L.push(...l)};p('vd'+(i+1),VIL[i]?.d);if(G.room>=ROOMS)p('final',HISTORIA.final);return L.length?cenaH(L,fim):false}

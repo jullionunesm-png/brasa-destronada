@@ -1,4 +1,4 @@
-/* Brasa destronada: itens. Tipos, atributos, sorteio, mochila, armas novas e a arte de cada peça (no inventário, no chão e vestida no herói).
+/* Coroa Partida: itens. Tipos, atributos, sorteio, mochila, armas novas e a arte de cada peça (no inventário, no chão e vestida no herói).
    Um item é {id, s: parte, t: tipo, r: raridade 0 a 4, f: fase em que caiu, a: [[atributo, valor], ...]}. Ficam em meta.bag (mochila) e meta.eq (vestidos). */
 const BAG=40;
 const SLOT={arma:'Arma',escudo:'Escudo',elmo:'Elmo',peito:'Peitoral',luvas:'Luvas',botas:'Botas',anel:'Anel'};
@@ -8,7 +8,7 @@ Object.assign(WEAPONS,{
  montante:{n:'Montante',d:'Espadão lento, de alcance enorme. Atordoa quem acerta.',c:'#8d8d9c'},
  sabre:{n:'Sabre',d:'Cortes rápidos que fazem sangrar.',c:'#8d8d9c'},
  machado:{n:'Machado',d:'Golpes pesados. Bate 35% mais forte em quem tem pouca vida.',c:'#8d8d9c'},
- foice:{n:'Foice',d:'Arcos muito largos. Cada acerto enche mais brasa.',c:'#8d8d9c'},
+ foice:{n:'Foice',d:'Arcos muito largos. Cada acerto enche mais mana.',c:'#8d8d9c'},
  arco:{n:'Arco',d:'Flechas rápidas de longe. O terceiro tiro solta três.',c:'#7a4a1e'},
  besta:{n:'Besta',d:'Virote lento e muito forte, que atravessa a fila.',c:'#7a4a1e'},
  cajado:{n:'Cajado',d:'Esferas que perseguem o alvo. A terceira explode.',c:'#7a4a1e'}});
@@ -24,32 +24,32 @@ Object.assign(ARMAS,{
  cajado:[{d:.32,h:.1,t:1,m:.85,e:2,v:0,V:11,vi:1.1,rb:.22,c:'#b98aff',des:'orbita',tg:1,fu:0},{d:.32,h:.1,t:1,m:.85,e:2,v:0,V:11,vi:1.1,rb:.22,c:'#b98aff',des:'orbita',tg:1,fu:0},{d:.46,h:.16,t:1,m:1.5,e:6,v:-2,V:11,vi:1.1,rb:.32,c:'#e0a0ff',des:'orbita',tg:1,fu:0,boom:1.5,f:1}]});
 /* ================= TIPOS E ATRIBUTOS ================= */
 const TIPOS={arma:Object.fromEntries(Object.entries(WEAPONS).map(([k,w])=>[k,w.n])),
- escudo:{broquel:'Broquel',torre:'Escudo-torre',brasao:'Escudo de brasão'},elmo:{tampa:'Elmo de tampa',chifres:'Elmo de chifres',coroa:'Coroa de ferro'},
- peito:{placa:'Placa de bigorna',escamas:'Cota de escamas',cinta:'Couraça de cintas'},luvas:{manopla:'Manoplas',garra:'Luvas de garra'},botas:{greva:'Grevas',alada:'Botas aladas'},anel:{sinete:'Sinete',argola:'Argola',olho:'Anel do olho'}};
+ escudo:{broquel:'Broquel',torre:'Escudo-torre',brasao:'Escudo de brasão'},elmo:{tampa:'Elmo fechado',chifres:'Elmo de chifres',coroa:'Coroa de ferro'},
+ peito:{placa:'Couraça de placas',escamas:'Cota de escamas',cinta:'Couraça de cintas'},luvas:{manopla:'Manoplas',garra:'Luvas de garra'},botas:{greva:'Grevas',alada:'Botas aladas'},anel:{sinete:'Sinete',argola:'Argola',olho:'Anel do olho'}};
 /* n nome no resumo, t texto, s complemento do nome, b valor base, F cresce com a fase, u valores fixos por raridade, i ícone, c cor */
 const ATR={
- fogo:{n:'Dano de fogo',t:v=>`+${v} de dano de fogo`,s:'do fogaréu',b:10,F:1,i:'aliado',c:'#ff8a3a'},
+ fogo:{n:'Dano de fogo',t:v=>`+${v} de dano de fogo`,s:'das chamas',b:10,F:1,i:'aliado',c:'#ff8a3a'},
  gelo:{n:'Dano de gelo',t:v=>`+${v} de dano de gelo, e às vezes congela`,s:'da geada',b:9,F:1,i:'gelo',c:'#7fe0ff'},
  raio:{n:'Dano de raio',t:v=>`+${v} de dano de raio, que salta para outro`,s:'do trovão',b:9,F:1,i:'raio',c:'#ffd21f'},
  veneno:{n:'Dano de veneno',t:v=>`+${v} de dano de veneno, e envenena`,s:'do brejo',b:8,F:1,i:'veneno',c:'#a6ff3a'},
  forca:{n:'Dano com arma',t:v=>`+${v}% de dano com arma`,s:'da bigorna',b:6,i:'espada',c:'#ffd98a'},
  poder:{n:'Dano dos poderes',t:v=>`+${v}% de dano dos poderes`,s:'da centelha',b:6,i:'santuario',c:'#c79bff'},
  critico:{n:'Chance crítica',t:v=>`+${v}% de chance crítica`,s:'do olho certeiro',b:3,i:'alvo',c:'#ffe27a'},
- velo:{n:'Velocidade de ataque',t:v=>`+${v}% de velocidade de ataque`,s:'da pressa',b:4,i:'tempo',c:'#9ae8ff'},
+ velo:{n:'Velocidade de ataque',t:v=>`+${v}% de velocidade de ataque`,s:'da fúria',b:4,i:'tempo',c:'#9ae8ff'},
  contra:{n:'Contra-ataque',t:v=>`+${v}% de dano no contra-ataque`,s:'do revide',b:8,i:'lasca',c:'#2ff3ff'},
  vida:{n:'Vida',t:v=>`+${v} de vida`,s:'do coração',b:31,F:1,i:'fonte',c:'#ff6a80'},
  defesa:{n:'Defesa',t:v=>`${v}% menos dano sofrido`,s:'da muralha',b:3,i:'crosta',c:'#ffb070'},
  escudo:{n:'Escudos por sala',t:v=>`+${v} escudo${v>1?'s':''} no começo de cada sala`,s:'do guardião',u:[1,1,1,2,2],m:1,i:'crosta',c:'#9ae8ff'},
  espinhos:{n:'Espinhos',t:v=>`Quem fere você leva ${v} de dano`,s:'do ouriço',b:40,F:1,i:'lasca',c:'#ffc46a'},
  roubo:{n:'Vida por derrota',t:v=>`+${v} de vida por inimigo derrotado`,s:'da sanguessuga',b:1.5,i:'sangue',c:'#ff2e5f'},
- brasa:{n:'Brasa por derrota',t:v=>`+${v} de brasa por inimigo derrotado`,s:'da fornalha',b:35,F:1,i:'aliado',c:'#ffb01f'},
- brasamax:{n:'Brasa máxima',t:v=>`+${v} de brasa máxima`,s:'do vulcão',b:110,F:1,i:'aliado',c:'#ffb01f'},
+ brasa:{n:'Mana por derrota',t:v=>`+${v} de mana por inimigo derrotado`,s:'da ametista',b:35,F:1,i:'mana',c:'#a878ff'},
+ brasamax:{n:'Mana máxima',t:v=>`+${v} de mana máxima`,s:'do arcano',b:110,F:1,i:'mana',c:'#a878ff'},
  corre:{n:'Velocidade de corrida',t:v=>`+${v}% de velocidade de corrida`,s:'do vento',b:3,i:'bota',c:'#2fe08a'},
  stamina:{n:'Stamina',t:v=>`+${v} de stamina`,s:'do fôlego',u:[1,1,1,2,2],m:1,i:'bota',c:'#b8f06a'},
  sorte:{n:'Sorte',t:v=>`+${v}% de sorte`,s:'do trevo',b:6,i:'mais',c:'#7dffb0'},
  moedas:{n:'Moedas',t:v=>`+${v}% de moedas`,s:'do cobrador',b:10,i:'loja',c:'#ffd84a'}};
 const ATR_S={arma:['fogo','gelo','raio','veneno','forca','critico','velo','contra'],escudo:['defesa','vida','escudo','espinhos','contra'],elmo:['vida','poder','brasamax','critico','sorte'],peito:['vida','defesa','espinhos','roubo'],luvas:['velo','critico','forca','fogo','gelo','raio','veneno'],botas:['corre','stamina','defesa','moedas'],anel:['poder','brasa','sorte','moedas','roubo','fogo','critico']};
-const LENDA={arma:['Última Fornalha','Aurora Partida','Dente do Vulcão','Promessa de Cinza','Sol de Bolso'],escudo:['Porta do Castelo','Teimosia','Meio-Dia de Ferro'],elmo:['Tampa do Mundo','Juízo Quente','Noite de Coroa'],peito:['Casca do Dragão Velho','Coração de Caldeira','Parede Viva'],luvas:['Mãos do Ferreiro Morto','Cinco Relâmpagos'],botas:['Passo de Brasa','Rastro do Cometa'],anel:['Promessa da Rainha','Olho do Inverno','Aliança Queimada']};
+const LENDA={arma:['Última Fornalha','Aurora Partida','Dente do Vulcão','Promessa de Ametista','Sol de Bolso'],escudo:['Porta do Castelo','Teimosia','Meio-Dia de Ferro'],elmo:['Elmo do Último Muro','Juízo Quente','Noite de Coroa'],peito:['Casca do Dragão Velho','Coração de Caldeira','Parede Viva'],luvas:['Mãos do Ferreiro Morto','Cinco Relâmpagos'],botas:['Passo Arcano','Rastro do Cometa'],anel:['Promessa da Rainha','Olho do Inverno','Aliança Queimada']};
 const FORCA_R=[1,1.6,2.4,3.4,3.6], VENDA=[25,70,180,450,1200];
 const faseItem=()=>G&&G.room?ph():0;
 function novoAtr(s,r,f,fora=[]){const L=ATR_S[s].filter(k=>!fora.includes(k)&&r>=(ATR[k].m||0)),k=pick(L),o=ATR[k];let v=o.u?o.u[r]:o.b*FORCA_R[r]*(o.F?1+.022*f:1)*rnd(.88,1.12);if(!o.u)v=v>=100?Math.round(v/10)*10:v>=40?Math.round(v/5)*5:Math.max(1,Math.round(v));return[k,v]}
@@ -59,15 +59,16 @@ function novoItem({s,t,r,min=0,sorte=0,f=faseItem()}={}){s=s||pick(['arma','arma
  const n=r===4?rolaPeso([2,3,4],i=>[0,0,50,33,17][i]):s==='arma'&&r===0&&R(2)?0:1,a=[];for(let i=0;i<n;i++)a.push(novoAtr(s,r,f,a.map(x=>x[0])));
  return{id:Date.now().toString(36)+(uid++).toString(36)+R(1296).toString(36),s,t,r,f,a,nv:1}}
 const INICIAL={id:'inicial',s:'arma',t:'poker',r:0,f:0,a:[]};
-const nomeItem=it=>{if(it.r===4){const L=LENDA[it.s];let h=0;for(const c of it.id)h=(h*31+c.charCodeAt(0))%997;return L[h%L.length]}return TIPOS[it.s][it.t]+(it.a[0]?' '+ATR[it.a[0][0]].s:'')};
+const nomeItem=it=>{if(it.u!==undefined&&UNI[it.u])return UNI[it.u].n;if(it.r===4){const L=LENDA[it.s];let h=0;for(const c of it.id)h=(h*31+c.charCodeAt(0))%997;return L[h%L.length]}return TIPOS[it.s][it.t]+(it.a[0]?' '+ATR[it.a[0][0]].s:'')};
 const valor=it=>Math.round(VENDA[it.r]*(1+.02*it.f)*(1+.15*Math.max(0,it.a.length-1))*(meta.own.m_vende?1.25:1)/10)*10, preco=it=>Math.round(VENDA[it.r]*(1+.02*it.f)*10/50)*50;
 /* ================= VESTIR, GUARDAR E VENDER ================= */
 const EQ={};
 const eq=k=>EQ[k]||0, vestido=s=>meta.eq[s]||(s==='arma'?INICIAL:null), armaRar=()=>RW[vestido('arma').r]||1, danoTela=()=>danoArma()*DD;
-const vesteChave=()=>Object.keys(SLOT).filter(s=>s!=='arma'&&s!=='anel').map(s=>{const i=meta.eq[s];return i?i.t+i.r:'-'}).join()
+const vesteChave=()=>Object.keys(SLOT).filter(s=>s!=='arma'&&s!=='anel').map(s=>{const i=meta.eq[s];return i?i.t+i.r+(i.u??''):'-'}).join()
 /* soma os atributos vestidos e passa para o herói; a vida sobe ou desce na mesma proporção */
-function aplicaEq(){for(const k in EQ)delete EQ[k];for(const s in SLOT){const i=meta.eq[s];if(i)for(const[k,v]of i.a)EQ[k]=(EQ[k]||0)+v}
+function aplicaEq(){for(const k in EQ)delete EQ[k];for(const s in SLOT){const i=meta.eq[s];if(i)for(const[k,v]of i.a)EQ[k]=(EQ[k]||0)+v}EQ.vida=(EQ.vida||0)+5*Object.keys(meta.mem||{}).length;for(const[k,v]of Object.entries(CLASSES[G.cls]?.eq||{}))EQ[k]=(EQ[k]||0)+v;
  if(typeof AMIGOS!=='undefined')for(const a in AMIGOS)if(capDe(a)>2){const[,k,v]=AMIGOS[a].dom;EQ[k]=(EQ[k]||0)+v} /* dons dos amigos */
+ if(typeof UNI!=='undefined')EQU=Object.values(meta.eq).filter(i=>i&&i.u!==undefined).map(i=>UNI[i.u]).filter(Boolean);
  if(!G)return;G.w=vestido('arma').t;const v=eq('vida')/VV,q=G.hp/G.max;if(v!==G.eqV){G.max+=v-(G.eqV||0);G.eqV=v;G.hp=Math.max(.1,G.max*Math.min(1,q))}G.en=Math.min(G.en,enMax());if(G.p&&G.p.sta>staMax())G.p.sta=staMax();
  if(typeof cacheS!=='undefined'){for(const k of[...cacheS.keys()])if(k[0]==='W'||k[0]==='H'&&!k.includes(vesteChave()))cacheS.delete(k);if(G.p&&G.map.length)acende()}}
 let achados=[];
@@ -85,16 +86,16 @@ function vende(id){const i=meta.bag.findIndex(x=>x.id===id);if(i<0)return 0;cons
 function vendeRar(r){let v=0;for(const it of[...meta.bag])if(it.r===r)v+=vende(it.id);return v}
 /* ================= O QUE O INIMIGO SOLTA ================= */
 function dropa(e){const b=boss(e);if(e.kid)return;const n=[];
- if(b){const esp=meta.own.m_item&&!G.esp;G.esp=1;n.push(novoItem({min:esp?2:1,sorte:.35}));if(R(2))n.push(novoItem({min:0,sorte:.35}))}
+ if(b){const esp=meta.own.m_item&&!G.esp;G.esp=1;const U=dropaUnico(e);if(U)n.push(U);n.push(novoItem({min:esp?2:1,sorte:.35}));if(R(2))n.push(novoItem({min:0,sorte:.35}))}
  else if(e.el){if(R(100)<60)n.push(novoItem({sorte:.3}))}
  else{G.seca=(G.seca||0)+1;if(R(1000)<45+G.seca*12||!meta.viuItem&&G.kills>=3)n.push(novoItem())}
  if(!b&&n.length)G.seca=0;
- for(const it of n)depois(b?1.2:0,()=>{G.itens.push({k:'eq',it,x:clamp(e.x,1.4,W-1.4),y:clamp(e.y,1.6,H-1.5),z:.4,vx:rnd(-3,3),vy:rnd(-2,3),vz:7,t:0});if(it.r>1){toca(it.r>3?'viva':'level');onda(e.x,e.y,1.5+it.r*.5,RAR[it.r].c,.6)}if(it.r>2)faixa={t:RAR[it.r].n.toUpperCase(),s:nomeItem(it),a:0,d:1.6,f:1}})}
+ for(const it of n)depois(b?1.2:0,()=>{G.itens.push({k:'eq',it,x:clamp(e.x,1.4,W-1.4),y:clamp(e.y,1.6,H-1.5),z:.4,vx:rnd(-3,3),vy:rnd(-2,3),vz:7,t:0});if(it.r>1){toca(it.r>3?'viva':'level');onda(e.x,e.y,1.5+it.r*.5,RAR[it.r].c,.6)}if(it.r>2)faixa={t:it.u!==undefined?'ITEM ÚNICO':RAR[it.r].n.toUpperCase(),s:nomeItem(it),a:0,d:1.6,f:1}})}
 /* elementos da arma: entram junto de cada golpe, na proporção do golpe */
 function elementos(e,m,ang){for(const[k,src]of[['fogo','fogo'],['gelo','gelo'],['raio','raio'],['veneno','veneno']]){const v=eq(k);if(!v||e.hp<=0)continue;const d=v/DD*m;ferirInimigo(e,d,undefined,src,{dot:1,exato:1});
  if(k==='fogo')queima(e,1);if(k==='veneno')envenena(e,2);if(k==='gelo'&&(G.gN=(G.gN||0)+1)>=9){G.gN=0;congela(e,.8)}
  if(k==='raio'){const o=porPerto(e).find(o=>o!==e&&dist(o,e)<3.2);if(o){efeito({k:'elo',x:e.x,y:e.y,X:o.x,Y:o.y,d:.25});ferirInimigo(o,d*.6,undefined,'raio',{dot:1,exato:1})}}}}
-/* quem tinha comprado armas na oficina antiga recebe as cinzas de volta */
+/* quem tinha comprado armas na oficina antiga recebe as runas de volta */
 if(!meta.itv){meta.itv=1;meta.bag=meta.bag||[];meta.eq=meta.eq||{};meta.moedas=meta.moedas||0;for(const[k,c]of Object.entries({tongs:6,needle:6,sledge:12,sling:12,bolt:20,bellows:20}))if(meta.own[k]){meta.ash+=c;delete meta.own[k]}delete meta.w;save()}
 /* ================= ARTE ================= */
 /* a claro, b meio, c escuro, t enfeite, j joia */
@@ -135,7 +136,7 @@ const NOVAS_=['espada','montante','sabre','machado','foice','arco','besta','caja
 function desArma(it){mat=MAT[it.r];WP[it.t]();if(!NOVAS_.includes(it.t))tinge(it.r,.42)}
 /* imagem de um item sozinho, 128 de lado */
 const icones=new Map();
-function icone(it){const k=it.s+it.t+it.r;let c=icones.get(k);if(c)return c;c=document.createElement('canvas');c.width=c.height=128;const o=g,oc=C,sb=semBrilho;g=c.getContext('2d');semBrilho=true;g.translate(64,64);mat=MAT[it.r];
+function icone(it){const k=it.s+it.t+it.r+(it.u??'');let c=icones.get(k);if(c)return c;if(temV()&&(c=iconeV(it))){icones.set(k,c);return c}c=document.createElement('canvas');c.width=c.height=128;const o=g,oc=C,sb=semBrilho;g=c.getContext('2d');semBrilho=true;g.translate(64,64);mat=MAT[it.r];
  if(it.s==='arma'){g.rotate(.7);g.scale(1.12,1.12);desArma(it)}else if(it.s==='escudo'){g.scale(1.42,1.42);PECA.escudo(it.t)}else if(it.s==='anel'){g.scale(1.3,1.3);g.translate(0,-2);PECA.anel(it.t)}
  else if(it.s==='elmo'){g.scale(1.12,1.12);g.translate(-50,-6);PECA.elmo(it.t)}else if(it.s==='luvas'||it.s==='botas'){const L=it.s==='luvas',e=L?1.85:2,junta=L?31:9;/* aproxima o par */for(const k of[-1,1]){g.save();g.beginPath();g.rect(k<0?-64:0,-64,64,128);g.clip();g.scale(e,e);g.translate(-50-k*junta,L?-54:-81);PECA[it.s](it.t);g.restore()}}
  else{g.scale(1.3,1.3);g.translate(-50,-62);PECA.peito(it.t,1)}
@@ -152,7 +153,7 @@ Object.assign(BP,{
  virote(b,r){g.globalAlpha=.6;poly([[-r*7,0],[0,-r*.7],[r*2,0],[0,r*.7]],b.c);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.fillStyle='#5a4a55';g.fillRect(-r*2,-r*.24,r*3.4,r*.48);poly([[r*1,-r*.7],[r*3,0],[r*1,r*.7]],'#fff')},
  orbita(b,r){glow(0,0,r*3,b.c,.8);g.globalCompositeOperation='source-over';el(0,0,r,r,rg(0,0,r,'#fff',b.c,'#4a1f9a'));g.globalCompositeOperation='lighter';g.strokeStyle='#ffffff';g.lineWidth=C*.025;g.globalAlpha=.8;for(const k of[0,1.6]){g.beginPath();g.ellipse(0,0,r*1.55,r*.55,k+tR*6,0,7);g.stroke()}}});
 /* item no chão: a cor do facho é a da raridade */
-function desItemChao(i){const c=RAR[i.it.r].c,r=i.it.r,x=i.x*C,y=(i.y-i.z)*C,b=mexe()?Math.sin(tR*3+i.x)*.05*C:0;g.save();g.globalAlpha=.45;el(x,i.y*C+C*.16,C*.26,C*.1,'#05011a');g.globalAlpha=1;
+function desItemChao(i){const c=RAR[i.it.r].c,r=i.it.r,x=i.x*C,y=(i.y-i.z)*C,b=mexe()?Math.sin(tR*3+i.x)*.05*C:0;g.save();g.globalAlpha=.45;el(x,i.y*C+C*.16,C*.26,C*.1,'#070609');g.globalAlpha=1;
  g.globalCompositeOperation='lighter';g.strokeStyle=c;g.lineWidth=C*.03;g.globalAlpha=.8;g.beginPath();g.ellipse(x,i.y*C+C*.14,C*(.34+.04*Math.sin(tR*4)),C*.17,0,0,7);g.stroke();
  if(r&&i.t>.35){const h=C*(1+r*.45),w=C*(.09+r*.025);g.globalAlpha=.75;g.fillStyle=lg(0,y-h,0,y+C*.15,c+'00',c);g.beginPath();g.moveTo(x-w*.4,y-h);g.lineTo(x+w*.4,y-h);g.lineTo(x+w,y+C*.12);g.lineTo(x-w,y+C*.12);g.fill();g.fillStyle=lg(0,y-h*.8,0,y+C*.15,'#ffffff00','#ffffff');g.globalAlpha=.6;g.fillRect(x-w*.2,y-h*.8,w*.4,h*.8+C*.12)}
  g.restore();const s=C*.82;g.drawImage(icone(i.it),x-s/2,y-s*.62+b,s,s);luz(i.x,i.y,1.2+r*.35,c,.7);

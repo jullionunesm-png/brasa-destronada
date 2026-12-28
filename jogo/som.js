@@ -1,4 +1,4 @@
-/* Brasa destronada: som e música sintetizados na hora, sem arquivos. */
+/* Coroa Partida: som e música sintetizados na hora, sem arquivos. */
 let ac=null,out=null,filtro=null,barS=null,barM=null,ruidoB=null;const ultS={};
 function acorda(){if(!ac)try{ac=new(window.AudioContext||window.webkitAudioContext)();const c=ac.createDynamicsCompressor();c.threshold.value=-16;c.ratio.value=5;filtro=ac.createBiquadFilter();filtro.type='lowpass';filtro.frequency.value=19000;out=ac.createGain();barS=ac.createGain();barM=ac.createGain();barS.connect(filtro);barM.connect(filtro);filtro.connect(out);out.connect(c);c.connect(ac.destination);
  ruidoB=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=ruidoB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;volumes()}catch{ac=null;return}if(ac.state==='suspended')ac.resume().catch(()=>{})}
