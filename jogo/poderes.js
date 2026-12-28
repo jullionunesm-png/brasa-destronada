@@ -46,7 +46,7 @@ function poder(i,ang){
   default:NOVOS[s.k]({s,l:s.l,p,q,L,ang,am,D,c,bala,descarga,perto})}}
 /* ================= ZONAS: o que fica no chão depois do poder ================= */
 function passoZonas(dt){
- const p=G.p;for(const z of zonas){z.t-=dt;z.tick-=dt;if(z.segue){z.x=p.x;z.y=p.y}const bate=z.tick<=0,em=(r,f)=>{for(const e of vivos())if(dist(e,z)<r+e.r*.5)f(e)};
+ const p=G.p;for(const z of zonas){if(z.vis){z.t-=dt;const q=z.segue&&pDe(z.de);if(q){z.x=q.x;z.y=q.y}continue}z.t-=dt;z.tick-=dt;if(z.segue){z.x=p.x;z.y=p.y}const bate=z.tick<=0,em=(r,f)=>{for(const e of vivos())if(dist(e,z)<r+e.r*.5)f(e)};
   if(z.k==='trilha'&&bate){z.tick=.4;const X=z.X-z.x,Y=z.Y-z.y,q=X*X+Y*Y||1;for(const e of vivos()){const u=clamp(((e.x-z.x)*X+(e.y-z.y)*Y)/q,0,1);if(Math.hypot(e.x-z.x-X*u,e.y-z.y-Y*u)<.45+e.r){ferirInimigo(e,z.d,undefined,'raio',{dot:1});e.sh=Math.max(e.sh,1.5)}}}
   if(z.k==='lava'&&bate){z.tick=.5;em(z.r,e=>{if(e.voa||e.ar>0)return;ferirInimigo(e,z.d,undefined,'fogo',{dot:1});queima(e,1)})}
   if(z.k==='fogo'&&bate){z.tick=.45;em(z.r,e=>{if(!(e.voa||e.ar>0))ferirInimigo(e,z.d,undefined,'fogo',{dot:1})})}
@@ -60,7 +60,7 @@ function passoZonas(dt){
   if(z.t<=0&&z.fim){const f=z.fim;z.fim=null;f(z)}}
  zonas=zonas.filter(z=>z.t>0);
  for(const b of G.balas){if(!b.heroi)continue;if(b.volta&&b.t>b.volta)retorna(b);
-  if(b.rastro&&(b.rT=(b.rT||0)-dt)<0){b.rT=.09;zona('fogo',b.x,b.y,2.2,{r:.8,d:b.rastro})}
+  if(b.vis)continue;if(b.rastro&&(b.rT=(b.rT||0)-dt)<0){b.rT=.09;zona('fogo',b.x,b.y,2.2,{r:.8,d:b.rastro})}
   if(b.estoura&&b.vida<.06){const d=b.estoura;b.estoura=0;efeito({k:'raios',x:b.x,y:b.y,c:'#ff8a2a',r:3.4,d:.5});explode(b.x,b.y,2.4,d,'#ff8a2a',{src:'fogo'});treme(.4)}}}
 /* ligações com o dano e a morte dos inimigos */
 function aoFerir(e,d){if(G.pausaMundo>0){const z=zonas.find(z=>z.k==='relogio'&&z.fim);if(z)z.acc.set(e,(z.acc.get(e)||0)+d)}}

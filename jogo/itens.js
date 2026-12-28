@@ -66,7 +66,7 @@ const EQ={};
 const eq=k=>EQ[k]||0, vestido=s=>meta.eq[s]||(s==='arma'?INICIAL:null), armaRar=()=>RW[vestido('arma').r]||1, danoTela=()=>danoArma()*DD;
 const vesteChave=()=>Object.keys(SLOT).filter(s=>s!=='arma'&&s!=='anel').map(s=>{const i=meta.eq[s];return i?i.t+i.r+(i.u??''):'-'}).join()
 /* soma os atributos vestidos e passa para o herói; a vida sobe ou desce na mesma proporção */
-function aplicaEq(){for(const k in EQ)delete EQ[k];for(const s in SLOT){const i=meta.eq[s];if(i)for(const[k,v]of i.a)EQ[k]=(EQ[k]||0)+v}EQ.vida=(EQ.vida||0)+5*Object.keys(meta.mem||{}).length;for(const[k,v]of Object.entries(CLASSES[G.cls]?.eq||{}))EQ[k]=(EQ[k]||0)+v;
+function aplicaEq(){for(const k in EQ)delete EQ[k];for(const s in SLOT){const i=meta.eq[s];if(i)for(const[k,v]of i.a)EQ[k]=(EQ[k]||0)+v}EQ.vida=(EQ.vida||0)+5*Object.keys(meta.mem||{}).length;for(const[k,v]of Object.entries(CLASSES[G.cls]?.eq||{}))EQ[k]=(EQ[k]||0)+v;if(typeof somaTal==='function')somaTal(EQ,G.cls);
  if(typeof AMIGOS!=='undefined')for(const a in AMIGOS)if(capDe(a)>2){const[,k,v]=AMIGOS[a].dom;EQ[k]=(EQ[k]||0)+v} /* dons dos amigos */
  if(typeof UNI!=='undefined')EQU=Object.values(meta.eq).filter(i=>i&&i.u!==undefined).map(i=>UNI[i.u]).filter(Boolean);
  if(!G)return;G.w=vestido('arma').t;const v=eq('vida')/VV,q=G.hp/G.max;if(v!==G.eqV){G.max+=v-(G.eqV||0);G.eqV=v;G.hp=Math.max(.1,G.max*Math.min(1,q))}G.en=Math.min(G.en,enMax());if(G.p&&G.p.sta>staMax())G.p.sta=staMax();

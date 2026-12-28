@@ -9,7 +9,7 @@ let mundo=null, calado=0;
 const sorteador=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 /* roda fn com sorteio fixo: a mesma semente dá sempre o mesmo lugar */
 function comSemente(s,fn){const o=Math.random;Math.random=sorteador(s);try{return fn()}finally{Math.random=o}}
-function geraMundo(s){return comSemente(s,()=>{const id={},pos=new Map(),k=(x,y)=>x+','+y;let x=0,y=0,d=1,h=1+R(3),v=0;
+function geraMundo(s){if(G&&G.masm)return geraMasm(s);return comSemente(s,()=>{const id={},pos=new Map(),k=(x,y)=>x+','+y;let x=0,y=0,d=1,h=1+R(3),v=0;
  const poeA=(a)=>{id[a.id]=a;pos.set(k(a.x,a.y),a);return a},liga=(a,b)=>{for(const q in DR)if(a.x+DR[q][0]===b.x&&a.y+DR[q][1]===b.y){a.l[q]=b.id;b.l[OPO[q]]=a.id}};
  let ant=null;for(let n=1;n<=ROOMS;n++){const a=poeA({id:n,n,x,y,l:{},tipo:n%4===0?'chefe':pick(FS)});if(ant)liga(ant,a);ant=a;if(h>0){x+=d;h--;if(!h)v=2}else{y--;if(!--v){d=pick([-1,1]);h=1+R(3)}}}
  /* desvios: cada fase tem um lugar de serviço e um de conteúdo; às vezes, um segredo atrás de uma parede rachada */
@@ -37,15 +37,15 @@ function achaSegredo(j,i){const a=AQ();for(const d in a.l){const b=mundo.id[a.l[
 /* monta o lugar: paredes, barris, objetivo e, se "antes", a primeira onda já parada esperando */
 function montaSala(type,antes){const a=AQ(),chefe=type==='chefe'&&ehChefe(G.room)&&PH().key,quieta=QUIETA.includes(type);
  comSemente(mundo.s^a.id*7919,()=>{let n=0;do arena(chefe,quieta);while(!conexa()&&++n<60);if(n>=60)arena(chefe,true);
-  if(!quieta){const q=tec('barril')?9:chefe?3:5;for(let i=0,k=0;i<q&&k<90;k++){const x=1+R(W-2),y=2+R(H-4);if(G.map[y][x]==='.'&&longe(x,y,3)&&!naBoca(x,y)){G.objs.push({id:uid++,x:x+.5,y:y+.5,vx:0,vy:0,hp:1});i++}}}});
+  if(!quieta){const q=tec('barril')?9:chefe?3:5;for(let i=0,k=0;i<q&&k<90;k++){const x=1+R(W-2),y=2+R(H-4);if(G.map[y][x]==='.'&&longe(x,y,3)&&!naBoca(x,y)){G.objs.push({id:uid++,n:i,x:x+.5,y:y+.5,vx:0,vy:0,hp:1});i++}}}});
  racha(a);const us=(G.usados||[]).includes(a.id);
  if(type==='secreta'&&!us)for(const x of[-5,0,5])G.map[VY0-1][W/2+x]='T';
  if(quieta&&type!=='secreta'&&type!=='acampamento')G.ponto={k:type,x:W/2,y:VYM-1,us:us?1:0};if(type==='acampamento')G.ponto={k:type,x:W/2,y:VYM,us:1};
  if(quieta&&type==='evento')G.ev=!G.saved[realm()]&&R(10)<8?realm():8+R(2);
  if(antes&&feita(a.id)){G.limpa=1;G.portas=saidas();if(!quieta)G.objs=G.objs.slice(0,2);return chefe}
- if(typeof antesDaSala==='function')antesDaSala(quieta||chefe||a.lado);
+ if(G.masm)G.gaiola=null;else if(typeof antesDaSala==='function')antesDaSala(quieta||chefe||a.lado);
  if(quieta){if(type==='acampamento')gente();return chefe}
- if(antes)G.espera=1;
+ if(antes)G.espera=1;if(soG())return chefe;/* os inimigos chegam de quem lidera */
  if(!chefe){G.ondas=type==='covil'?ondasCovil():ondasDe(G.room);const f=faixa;if(antes){faixa=null;armaObj();G.faixaA=faixa;faixa=f;if(G.ondas.length)soltaOnda();for(const e of G.foes){e.nasce=0;e.cd=rnd(.9,1.9)}}}
  return chefe}
 const ondasCovil=()=>{const p=PH().pool,n=2+Math.min(3,ph()/12|0);return[[...Array(n+1)].map(()=>pick(p)),[...Array(n)].map(()=>pick(p))]};
@@ -61,28 +61,29 @@ function rota(){const a=AQ(),q=[[a,null]],v=new Set([a.id]);while(q.length){cons
 /* saídas que interessam: a do caminho principal vem primeiro */
 function saidas(){const a=AQ(),r=rota(),L=[];for(const d in a.l){if(!vale(a,d))continue;const b=mundo.id[a.l[d]];if(d!==r&&feita(b.id))continue;const q={d,x:BOCA[d][0],y:BOCA[d][1],t:b.tipo,id:b.id,lado:b.lado?1:0};d===r?L.unshift(q):L.push(q)}return L}
 /* a área acabou: as barreiras caem */
-function abrePortas(){const nova=!feita(G.area);G.limpa=1;if(nova){G.feitas.push(G.area);if(!AQ().lado)npcSala()}const tinha=G.portas;G.portas=saidas();if(!tinha)toca('porta');guardaP()}
-const guardaP=()=>{if(typeof salvaPartida==='function'&&!naoSalva)salvaPartida(G.type)};
+function abrePortas(){if(emG()&&!GR.abre&&!QUIETA.includes(G.type)&&!feita(G.area)){prontoG();return}const nova=!feita(G.area);G.limpa=1;if(nova){G.feitas.push(G.area);if(!AQ().lado&&!G.masm)npcSala()}const tinha=G.portas;G.portas=saidas();if(!tinha)toca('porta');guardaP()}
+const guardaP=()=>{if(typeof salvaPartida==='function'&&!naoSalva&&!G.masm)salvaPartida(G.type)};
 function desloca(dx,dy){const p=G.p;for(const o of[p,cam,...bits,...G.itens,...G.allies]){o.x+=dx;o.y+=dy}for(const f of fx){if(f.x!==undefined){f.x+=dx;f.y+=dy}if(f.X!==undefined){f.X+=dx;f.Y+=dy}}}
 /* passa para a vizinha: quem sai fica guardado como está */
-function atravessa(d){const a=AQ(),b=mundo.id[a.l[d]];if(!b)return;prepara(b);a.est=tiraEst();G.allies=G.allies.filter(q=>!q.tw);a.est.golpes=[];a.est.balas=[];a.est.poças=[];poeEst(b.est);b.est=null;desloca(-DR[d][0]*PASX,-DR[d][1]*PASY);zonas=[];campo=null;G.t_laser=G.t_meteoro=G.t_vento=undefined;G.vento=null;
+let a0A=-1;/* andar de onde se veio */
+function atravessa(d){const a=AQ(),b=mundo.id[a.l[d]];if(!b)return;a0A=a.andar;prepara(b);a.est=tiraEst();G.allies=G.allies.filter(q=>!q.tw);a.est.golpes=[];a.est.balas=[];a.est.poças=[];poeEst(b.est);b.est=null;desloca(-DR[d][0]*PASX,-DR[d][1]*PASY);zonas=[];campo=null;G.t_laser=G.t_meteoro=G.t_vento=undefined;G.vento=null;
  if(typeof trocouArea==='function')trocouArea(a,b);chega(b)}
 function chega(b){const nova=!feita(b.id);if(nova&&!b.lado&&G.tfF!==ph()&&(G.room-1)%4===0){G.tf=0;G.tfF=ph()}
- if(nova&&!b.lado&&(b.n-1)%4===0)faixa=faixaFase();
- if(QUIETA.includes(G.type)){if(nova){faixa={t:LUGARES[G.type][0],s:LUGARES[G.type][1],a:0,d:2.4};conta('lugar')}abrePortas()}else if(!nova)G.portas=saidas();else guardaP()}
+ if(G.masm){if(nova&&!b.lado&&a0A!==b.andar)faixa=faixaMasm(b)}else if(nova&&!b.lado&&(b.n-1)%4===0)faixa=faixaFase();
+ if(QUIETA.includes(G.type)){if(nova){if(!G.masm||b.lado)faixa={t:LUGARES[G.type][0],s:LUGARES[G.type][1],a:0,d:2.4};conta('lugar')}abrePortas()}else if(!nova)G.portas=saidas();else guardaP()}
 const faixaFase=()=>({t:PH().n,s:PH().lore,h:REALMS[realm()].n+' · Fase '+(ph()+1),a:0,d:3.6});
 const LUGARES={loja:['Loja','Alguém ainda vende, mesmo em guerra.'],fonte:['Fonte de magia','Chegue perto da fonte para se curar.'],forja:['Forja','O carvão continua quente.'],evento:['Encontro','Tem alguém aqui.'],santuario:['Santuário','Um poder espera por dono.'],secreta:['Sala secreta','Só um dos três baús pode ser aberto.'],memoria:['Memória do rei','Este lugar lembra de você.'],acampamento:['Acampamento','Gente do seu reino se esconde aqui.'],covil:['Covil','Campeões guardam um tesouro.'],chefe:['Vilão','']};
 /* a luta começa quando o herói está mesmo dentro */
 function comeca(){const p=G.p,fora=p.x<1.5||p.x>W-1.5||p.y<1.8||p.y>H-1.6;G.espera=0;G.t0=0;G.dor=0;if(fora){p.x=clamp(p.x,1.7,W-1.7);p.y=clamp(p.y,2,H-1.9);onda(p.x,p.y,1.6,corH(),.4)}
  aoEntrar();const chefe=G.type==='chefe'&&PH().key;if(chefe)chamaVilao(chefe);else{if(G.faixaA)faixa=G.faixaA;for(const e of G.foes){if(e.k!=='selo')texto(e.x,e.y-e.esc-.2,'!','#ffd34d',1.3);e.cd=Math.max(e.cd,.7)}}
- toca('nasce');if(!G.quente)cenaEntrada()}
-function chamaVilao(k){nascer(k,W/2,5,0);const b=G.foes[G.foes.length-1];b.nasce=2.2;armaMec();meta.vil=meta.vil||{};meta.vil[ph()]=1;faixa={t:FOES[k].n,s:PH().q,b:1,a:0,d:2.6};toca('boss')}
+ toca('nasce');if(!G.quente&&!G.masm)cenaEntrada()}
+function chamaVilao(k){nascer(k,W/2,5,0);const b=G.foes[G.foes.length-1];if(b)b.nasce=2.2;armaMec();meta.vil=meta.vil||{};meta.vil[ph()]=1;faixa={t:FOES[k].n,s:PH().q,b:1,a:0,d:2.6};toca('boss')}
 /* escudo e torres de quem está entrando numa luta */
 function aoEntrar(){if(!feita(G.area))uni('sala');G.shield=has('escudo')+eq('escudo')+(aff('crosta')?1:0)+G.bonus;G.bonus=0;G.allies=G.allies.filter(a=>!a.tw);while(G.allies.length<Math.min(3,G.crias))G.allies.push(aliada());
  for(let i=0;i<Math.min(3,G.torres+(aff('torre')?1:0));i++)G.allies.push(torre(W/2+[-5,5,0][i]+.5,VYM+[2,2,0][i]));for(const a of G.allies)if(a.tw&&G.map[a.y|0][a.x|0]!=='.')G.map[a.y|0][a.x|0]='.'}
 /* chamada a cada passo; devolve verdadeiro se trocou de área */
-function passoMundo(dt){const p=G.p;if(p.est==='morto')return false;const d=p.x<-3?'o':p.x>W+3?'l':p.y<-4?'n':p.y>H+2?'s':null;if(d){atravessa(d);return true}
- if(G.espera){for(const e of G.foes)if(e.k!=='selo'&&dist(e,p)<11){const a=angDe(e,p);e.f=[Math.cos(a),Math.sin(a)]}if(p.x>1.9&&p.x<W-1.9&&p.y>2.3&&p.y<H-2||G.foes.some(e=>e.hp<e.max))comeca()}
+function passoMundo(dt){const p=G.p;if(emG()&&G.espera&&hostG()&&dentroG())comecaG();if(p.est==='morto')return false;const d=p.x<-3?'o':p.x>W+3?'l':p.y<-4?'n':p.y>H+2?'s':null;if(d){if(emG()){cruzaG(d);return hostG()}atravessa(d);return true}
+ if(G.espera){for(const e of G.foes)if(e.k!=='selo'&&dist(e,p)<11){const a=angDe(e,p);e.f=[Math.cos(a),Math.sin(a)]}if(!emG()&&(p.x>1.9&&p.x<W-1.9&&p.y>2.3&&p.y<H-2||G.foes.some(e=>e.hp<e.max)))comeca()}
  return false}
 /* aparece direto numa área: começo da partida, partida guardada e testes */
 function entrar(type,id){lento={f:1,t:0};parada=0;for(const k in fila)fila[k]=0;if(G.itens)recolhe();
@@ -92,9 +93,9 @@ function entrar(type,id){lento={f:1,t:0};parada=0;for(const k in fila)fila[k]=0;
  const volta=feita(id),chefe=montaSala(type,volta);aoEntrar();
  if(volta||QUIETA.includes(type)){abrePortas()}
  else if(chefe)chamaVilao(chefe);
- else{faixa=(G.room-1)%4===0&&!a.lado?faixaFase():null;G.prox=faixa?1.6:.7;armaObj()}
+ else{faixa=G.masm?faixaMasm(a):(G.room-1)%4===0&&!a.lado?faixaFase():null;G.prox=faixa?1.6:.7;armaObj()}
  if(!volta)guardaP();if(typeof mudouSala==='function')mudouSala();
- if(G.pts>0&&G.quente)G.scr='level';else if(!G.quente&&!volta)cenaEntrada()}
+ if(G.pts>0&&G.quente)G.scr='level';else if(!G.quente&&!volta&&!G.masm)cenaEntrada();if(G.masm&&!volta)faixa=faixaMasm(a)}
 /* ================= PONTOS DE PARADA ================= */
 const FALA_P={loja:'Abrir a loja',forja:'Usar a forja',santuario:'Tocar no santuário',evento:'Falar',memoria:'Lembrar'};
 function passoPonto(dt){const o=G.ponto,p=G.p;if(!o||p.est==='morto')return;const d=dist(o,p);if(d<.95){const a=angDe(o,p);anda(p,Math.cos(a)*(.95-d),Math.sin(a)*(.95-d))}

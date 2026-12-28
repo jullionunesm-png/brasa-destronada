@@ -97,3 +97,7 @@ body{overscroll-behavior:none;-webkit-touch-callout:none}button{touch-action:man
 @media (orientation:landscape){.toque .cenah .bu{height:88dvh;width:105dvh;bottom:12dvh}}
 @media (orientation:portrait){.toque .cenah .bu{height:min(50dvh,95vw);width:min(40dvh,76vw);bottom:24dvh}.toque .cenah .e{left:-12vw}.toque .cenah .d{right:-12vw}.toque .cenah::after{height:44dvh;background:linear-gradient(#0b0a1200,#0b0a12 40%)}}
 @media (orientation:portrait){.toque #hud:has(#chefe.on) #mini{display:none}}
+/* v18: o menu ganhou itens; deitado, vira duas colunas para caber sem rolar */
+.toque #ov.menu .painel.menu{align-content:safe center}
+@media (orientation:landscape){.toque .painel.menu .lista{grid-template-columns:auto auto;justify-content:start;column-gap:22px}.toque .painel.menu .lista button{min-width:200px}}
+.toque .masD .lista button,.toque .linhaG button{min-height:44px}.toque .campo input{min-height:46px}

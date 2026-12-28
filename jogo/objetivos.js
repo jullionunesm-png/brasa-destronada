@@ -33,7 +33,7 @@ const combate=()=>!QUIETA.includes(G.type)&&G.type!=='chefe', salaN=()=>(G.room-
 function livrePerto(x,y,folga=.42){for(let r=0;r<7;r+=.5)for(let i=0;i<(r?12:1);i++){const X=clamp(Math.floor(x+Math.cos(i*.5236)*r),2,W-3)+.5,Y=clamp(Math.floor(y+Math.sin(i*.5236)*r),2,H-3)+.5;if('.i'.includes(tile(X,Y))&&!soli(X-folga,Y-folga)&&!soli(X+folga,Y+folga)&&!soli(X-folga,Y+folga)&&!soli(X+folga,Y-folga))return{x:X,y:Y}}return{x,y}}
 const CANTOS=[[6.5,4.5],[W-6.5,4.5],[6.5,H-4.5],[W-6.5,H-4.5]];
 function armaObj(){
- G.sup=null;G.t0=0;G.dor=0;if(!combate()){G.obj=null;return}
+ G.sup=null;G.t0=0;G.dor=0;if(G.masm){G.obj=null;if(G.type==='covil'&&!faixa)faixa={t:'Covil',s:LUGARES.covil[1],a:0,d:2.4};return}if(!combate()){G.obj=null;return}
  const k=G.gaiola?'resgatar':G.type==='covil'?'limpar':objsF(ph())[salaN()],o=G.obj={k,t:0,cd:1.6,ok:0},i=ph();
  if(k==='limpar'||k==='tempestade')o.ok=1;
  if(k==='resistir'){o.T=o.falta=24+Math.min(16,i*.5);G.ondas=[G.ondas[0]]}
@@ -72,7 +72,7 @@ function passoObj(dt){
 /* para onde ir agora: seta na tela, dica e robô de teste */
 function destinos(){const o=G.obj;if(!o||G.limpa||G.espera)return[];if(o.k==='acender')return o.pts.filter(b=>!b.on);if(o.k==='levar'){return o.pts.some(b=>b.na)?[o.altar]:o.pts.filter(b=>!b.fim)}if(o.k==='tempestade')return dist(o,G.p)>o.r-.4?[o]:[];if(o.k==='destruir')return G.foes.filter(e=>e.k==='selo');if(o.k==='cacar')return o.m&&o.m.hp>0?[o.m]:[];if(o.k==='resgatar')return!G.foes.length&&!G.ondas.length?[o]:[];return[]}
 /* linha do objetivo no alto da tela: [ícone, texto, barra de 0 a 1 ou nada] */
-function linhaObj(){const o=G.obj;if(!o||G.limpa||G.espera)return null;const D=OBJ[o.k],r=G.foes.length+G.ondas.flat().length;
+function linhaObj(){if(G.masm&&!G.limpa&&!G.espera&&combate()){const n=G.foes.length+(soG()?GR.falta|0:G.ondas.flat().length);return n?linhaMasm(n):null}const o=G.obj;if(!o||G.limpa||G.espera)return null;const D=OBJ[o.k],r=G.foes.length+G.ondas.flat().length;
  if(o.k==='limpar')return sup('relampago')?['tempo',`Derrote todos. ${Math.max(0,Math.ceil(40-G.t0))} s para o prêmio`,clamp(1-G.t0/40,0,1)]:[D.i,`Derrote todos: ${r}`];
  if(o.k==='resistir')return[D.i,`Resista ${Math.max(0,Math.ceil(o.falta))} s`,clamp(1-o.falta/o.T,0,1)];
  if(o.k==='cacar')return[D.i,o.m?`Derrube o marcado: ${FOES[o.m.k].n}`:'O alvo está chegando',o.m?clamp(o.m.hp/o.m.max,0,1):undefined];
@@ -101,5 +101,5 @@ function coisasObj(L){const o=G.obj;if(!o)return;
  if(o.k==='levar'){const a=o.altar,n=o.pts.filter(b=>b.fim).length;L.push([a.y,()=>{sombra(a.x,a.y,.6);poeS(altar_(),a.x,a.y+.15);if(n){flame(a.x*C,(a.y-.6)*C,C*(.3+.16*n),tR*1000,'arcano');luz(a.x,a.y,3+n,'#a878ff',.9)}}]);for(const b of o.pts)if(!b.fim)L.push([b.y+(b.na?.02:0),()=>{const h=b.na?1.05:.12+Math.sin(tR*3+b.x)*.05,x=b.x*C,y=(b.y-h)*C;if(!b.na)sombra(b.x,b.y,.24);glow(x,y,C*.8,'#8a4dff',.7);flame(x,y+C*.08,C*.34,tR*1000+b.y*70,'arcano');el(x,y,C*.2,C*.18,rg(x,y,C*.2,'#f4ecff','#9a62ff','#3c1a8a'));luz(b.x,b.y-h,2.4,'#a878ff',.9)}])}
  if(o.k==='resgatar'&&G.gaiola)L.push([o.y+.2,()=>{sombra(o.x,o.y,.7);if(!o.ok){const q=spNpc(G.gaiola,0);poeS(q,o.x,o.y+.05)}if(!o.ok)poeS(gaiola_(),o.x+(o.q>0&&mexe()?Math.sin(tR*50)*.03:0),o.y+.2);luz(o.x,o.y,2.4,'#ffe27a',.6)}])}
 /* setas em volta do herói para o que está longe, e marca sobre o alvo da caçada */
-function setasObj(){if(IN.toque)setasFora();const p=G.p,S=G.portas&&G.portas[0]?[G.portas[0]]:[];for(const d of[...destinos().slice(0,4),...S]){const q=dist(d,p),X=p.x*C,Y=(p.y-.3)*C;if(q<3.4)continue;const a=Math.atan2(d.y-p.y,d.x-p.x),r=C*(1.55+.08*Math.sin(tR*6));g.save();g.translate(X+Math.cos(a)*r,Y+Math.sin(a)*r);g.rotate(a);poly([[C*.28,0],[-C*.14,-C*.2],[-C*.05,0],[-C*.14,C*.2]],'#070609');poly([[C*.2,0],[-C*.09,-C*.13],[-C*.02,0],[-C*.09,C*.13]],'#ffd34d');g.restore()}
+function setasObj(){if(op.seta!==false)setasFora();const p=G.p,S=G.portas&&G.portas[0]?[G.portas[0]]:[];for(const d of[...destinos().slice(0,4),...S]){const q=dist(d,p),X=p.x*C,Y=(p.y-.3)*C;if(q<3.4)continue;const a=Math.atan2(d.y-p.y,d.x-p.x),r=C*(1.55+.08*Math.sin(tR*6));g.save();g.translate(X+Math.cos(a)*r,Y+Math.sin(a)*r);g.rotate(a);poly([[C*.28,0],[-C*.14,-C*.2],[-C*.05,0],[-C*.14,C*.2]],'#070609');poly([[C*.2,0],[-C*.09,-C*.13],[-C*.02,0],[-C*.09,C*.13]],'#ffd34d');g.restore()}
  const m=G.obj&&G.obj.m;if(m&&m.hp>0&&!m.some){const y=(m.y-m.esc*1.15-.35+Math.sin(tR*5)*.06)*C;pathIcon('alvo',m.x*C,y,C*.56,'#070609');pathIcon('alvo',m.x*C,y,C*.46,'#ffd34d')}}

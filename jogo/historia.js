@@ -45,6 +45,6 @@ const TELA_CENA=()=>{const c=G.cena,[q,t]=c.L[c.i],[e,d]=ladosH(c),f=quemH(q),n=
 function aqueceBustos(){if(!temV())return;const[w,h]=medB(),k=PH().key;if(k)forno.push(()=>aqueceF(chaveF('ardan',w,h,1)),()=>aqueceF(chaveF(k,w,h,-1)))}
 function avancaCena(v){const c=G.cena;if(v==='1'&&c.i<c.L.length-1){c.i++;return}G.cena=null;G.scr=c.de==='cena'?null:c.de||null;c.fim&&c.fim()}
 /* chamadas do jogo */
-function cenaEntrada(){const i=ph();if(G.room%4!==1&&!ehChefe(G.room))return;const H_=HISTORIA,L=[],p=(k,l)=>{if(l&&l.length&&!vistaH(k))L.push(...l)};
+function cenaEntrada(){if(G.masm)return;const i=ph();if(G.room%4!==1&&!ehChefe(G.room))return;const H_=HISTORIA,L=[],p=(k,l)=>{if(l&&l.length&&!vistaH(k))L.push(...l)};
  if(G.room===1)p('abertura',H_.abertura);if((G.room-1)%20===0)p('r'+realm(),H_.reinos[realm()].entrada);if(ehChefe(G.room))p('va'+(i+1),VIL[i]?.a);if(L.length)cenaH(L)}
-function cenaFim(fim){const i=ph(),L=[],p=(k,l)=>{if(l&&l.length&&!vistaH(k))L.push(...l)};p('vd'+(i+1),VIL[i]?.d);if(G.room>=ROOMS)p('final',HISTORIA.final);return L.length?cenaH(L,fim):false}
+function cenaFim(fim){if(G.masm)return false;const i=ph(),L=[],p=(k,l)=>{if(l&&l.length&&!vistaH(k))L.push(...l)};p('vd'+(i+1),VIL[i]?.d);if(G.room>=ROOMS)p('final',HISTORIA.final);return L.length?cenaH(L,fim):false}

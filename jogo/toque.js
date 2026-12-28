@@ -3,13 +3,13 @@
 const IC_T={atq:'M20 2l2 2-1 5-9 9 2 2-2 2-3-3-4 4-3-3 4-4-3-3 2-2 2 2 9-9z',contra:'M12 1l9 3v7c0 6-4 10-9 12-5-2-9-6-9-12V4zM12 5v14c3-1.500 5-4.500 5-8V7z',esquiva:'M3 4l7 8-7 8h5l7-8-7-8zM12 4l7 8-7 8h3.500l6.500-8-6.500-8z',eco:'M12 1l5 5-5 5-5-5zM5.500 11l4.500 4.500L5.500 20 1 15.500zM18.500 11l4.500 4.500-4.500 4.500-4.500-4.500z',falar:'M2 3h20v14H12l-6 6v-6H2z',pausa:'M5 3h5v18H5zM14 3h5v18h-5z',ficha:'M8 6V4a4 4 0 0 1 8 0v2h4l1 15H3L4 6zM10 6h4V4a2 2 0 0 0-4 0zM8 11v3h8v-3z'};
 const svgT=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${IC_T[k]}"/></svg>`;
 /* lugar de cada botão: ângulo e distância a partir do ataque, e diâmetro */
-const RODA={atq:[0,0,88],contra:[182,94,66],esquiva:[232,96,66],eco:[277,90,50],p0:[176,170,54],p1:[199,170,54],p2:[222,170,54],p3:[245,170,54],cura:[268,164,48]};
+const RODA={atq:[0,0,88],contra:[182,94,66],esquiva:[232,96,66],eco:[277,90,50],p0:[176,170,54],p1:[199,170,54],p2:[222,170,54],p3:[245,170,54],cura:[265,170,48],funcao:[282,143,54]};
 const lugarT=k=>{const[a,d,t]=RODA[k],r=a*Math.PI/180;return`--x:${Math.round(-Math.cos(r)*d+60)};--y:${Math.round(-Math.sin(r)*d+58)};--t:${t}`};
-const NOMES_T={atq:'Ataque',contra:'Escudo',esquiva:'Esquiva',eco:'Eco',p0:'poder 1',p1:'poder 2',p2:'poder 3',p3:'poder 4',cura:'Vida',ficha:'Mochila',mover:'Alavanca',pausa:'Pausa',pow:'os poderes'};
+const NOMES_T={atq:'Ataque',contra:'Escudo',esquiva:'Esquiva',eco:'Eco',p0:'poder 1',p1:'poder 2',p2:'poder 3',p3:'poder 4',cura:'Vida',funcao:'Personagem',ficha:'Mochila',mover:'Alavanca',pausa:'Pausa',pow:'os poderes'};
 const emPe=()=>innerHeight>innerWidth, curto=()=>Math.min(innerWidth,innerHeight)||390;
 let curtoAnt=0;const resToque=()=>{curtoAnt=curto();resAuto=Math.round(clamp(curtoAnt*2.2,720,1080))};
 $('toques').innerHTML=`<div id="alav"><i></i></div>`+['atq','contra','esquiva','eco'].map(k=>`<button data-t="${k}" tabindex="-1" style="${lugarT(k)}" aria-label="${NOMES_T[k]}"><i>${svgT(k)}</i><span></span></button>`).join('')+`<div id="cantoT"><button data-m="ficha" tabindex="-1" aria-label="Inventário">${svgT('ficha')}</button><button data-m="pausa" tabindex="-1" aria-label="Pausa">${svgT('pausa')}</button></div>`;
-{const s=document.createElement('style');s.textContent=['p0','p1','p2','p3','cura'].map((k,i)=>`.toque #poderes>div:nth-child(${i+1}){${lugarT(k)}}`).join('');document.head.append(s)}
+{const s=document.createElement('style');s.textContent=['p0','p1','p2','p3','cura','funcao'].map((k,i)=>`.toque #poderes>div:nth-child(${i+1}){${lugarT(k)}}`).join('');document.head.append(s)}
 /* ================= LIGAR E DESLIGAR ================= */
 const tamBotoes=()=>document.documentElement.style.setProperty('--b',(op.botoes||1)*clamp(curto()/390,.86,1.35)+'px');
 function usaToque(v){v=!!v;if(!!IN.toque===v)return;IN.toque=v;document.body.classList.toggle('toque',v);IN.mouse=false;soltaDedos();
@@ -21,7 +21,7 @@ const soltaDedos=()=>{for(const d of dedos.values()){solta(d.a);d.b?.classList.r
 function pintaAlav(){const A=$('alav'),r=RA*(op.botoes||1);A.classList.toggle('on',!!alav);if(!alav){A.style.left=A.style.top='';A.firstChild.style.transform='';return}A.style.left=alav.X+'px';A.style.top=alav.Y+'px';A.firstChild.style.transform=`translate(${alav.x*r}px,${alav.y*r}px)`}
 $('jogo').addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;if(telaAnt&&!IN.toque){/* troca a tela só depois do toque, senão o primeiro botão não responde */setTimeout(()=>usaToque(true),350);return}usaToque(true);if(telaAnt||e.target.closest('#cantoT'))return;
  const b=e.target.closest('#toques button,#poderes>div');
- if(b){let a=b.dataset.t;if(!a){a=['p0','p1','p2','p3','cura'][[...$('poderes').children].indexOf(b)];if(b.classList.contains('vazio'))return}
+ if(b){let a=b.dataset.t;if(!a){a=['p0','p1','p2','p3','cura','funcao'][[...$('poderes').children].indexOf(b)];if(b.classList.contains('vazio'))return}
   if(e.cancelable)e.preventDefault();b.classList.add('ap');dedos.set(e.pointerId,{a,b,x:e.clientX,y:e.clientY});aperta(a);return}
  if(!alav&&e.clientX<innerWidth*.6){alav={id:e.pointerId,X:e.clientX,Y:e.clientY,x:0,y:0};pintaAlav()}});
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){if(IN.toque&&Math.abs(e.movementX)+Math.abs(e.movementY)>2)usaToque(false);return}
@@ -49,7 +49,7 @@ const TELA_TOQUE=()=>{const L=(i,n,d,c='#dea132')=>`<div class="ctl" style="--c:
 const deita=()=>{if(IN.toque&&op.deita!==false)try{screen.orientation?.lock?.('landscape')?.catch(()=>{})}catch{}};
 let peAnt=emPe();addEventListener('resize',()=>{if(!IN.toque)return;tamBotoes();if(Math.abs(curto()-curtoAnt)>80){resToque();medir()}if(peAnt!==emPe()){peAnt=emPe();soltaDedos();if(telaAnt)ui(true)}});
 /* saiu do jogo (ligação, outra aba): pausa e cala o som */
-document.addEventListener('visibilitychange',()=>{if(document.hidden){soltaDedos();if(G&&!telaAnt&&!window.semPausa)abre('pausa');if(IN.toque)ac?.suspend?.().catch(()=>{})}else if(ac)ac.resume?.().catch(()=>{})});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){soltaDedos();if(G&&!telaAnt&&!window.semPausa&&!emG())abre('pausa');if(IN.toque)ac?.suspend?.().catch(()=>{})}else if(ac)ac.resume?.().catch(()=>{})});
 /* o iPhone só solta o som depois que o dedo levanta */
 addEventListener('pointerup',e=>{if(e.pointerType==='touch'&&ac&&ac.state!=='running')ac.resume().catch(()=>{})});
 /* alguns Android dizem que têm mouse: o nome do aparelho desempata */
