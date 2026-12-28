@@ -36,7 +36,13 @@ const vistaH=k=>{meta.viu=meta.viu||{};if(meta.viu[k])return true;meta.viu[k]=1;
 function cenaH(L,fim){if(!L||!L.length){return false}G.cena={L,i:0,fim,de:G.scr};G.scr='cena';return true}
 const quemH=q=>q==='vilao'?PH().key:q==='heroi'||q==='rei'?'ardan':q;
 const nomeH=q=>q==='narrador'?'':q==='heroi'||q==='rei'?'Ardan':CLASSES[q]?CLASSES[q].h:q==='vilao'?FOES[PH().key].n:q==='rainha'?FOES.rainha.n:NOMES[q]||q;
-const TELA_CENA=()=>{const c=G.cena,[q,t]=c.L[c.i];return`<div class="cenah ${q==='narrador'?'narra':''}">${q==='narrador'?'':`<img src="${portrait(quemH(q))}" alt="">`}<div class="bal">${nomeH(q)?`<b>${nomeH(q)}</b>`:''}<p>${t}</p><div class="doisB">${bt('cena','1',c.i<c.L.length-1?'Continuar':'Seguir','','class="ir"')}${c.L.length>1?bt('cena','0','Pular cena'):''}</div></div></div>`};
+/* os dois lados da conversa: Ardan à esquerda, quem fala com ele à direita. Quem está calado fica no escuro */
+const medB=()=>{const d=Math.min(2,devicePixelRatio||1),pe=innerHeight>innerWidth,h=Math.min(1500,Math.round((pe?Math.min(innerHeight*.5,innerWidth*.95):innerHeight*.8)*d));return[Math.round(h*(pe?.8:1.2)),h]};
+const ladosH=c=>{const L=c.L.map(l=>l[0]).filter(q=>q!=='narrador'),eu=q=>quemH(q)==='ardan',o=c.L.slice(0,c.i+1).map(l=>l[0]).filter(q=>q!=='narrador'&&!eu(q)).pop()||L.find(q=>!eu(q));return[L.some(eu)?'ardan':'',o?quemH(o):'']};
+const bustoH=(k,lado,cls)=>{const[w,h]=medB();return fotoR(k,w,h,lado,cls)};
+const TELA_CENA=()=>{const c=G.cena,[q,t]=c.L[c.i],[e,d]=ladosH(c),f=quemH(q),n=q==='narrador';return`<div class="cenah ${n?'narra':''} ${f==='ardan'?'le':'ld'}" style="--c:${n?'#c4c0ba':f==='ardan'?'#e3bb6a':corR(f)}">${e?bustoH(e,1,'bu e'+(f===e?'':' fora')):''}${d?bustoH(d,-1,'bu d'+(f===d?'':' fora')):''}<div class="bal">${nomeH(q)?`<b>${nomeH(q)}</b>`:''}<p>${t}</p><div class="doisB">${bt('cena','1',c.i<c.L.length-1?'Continuar':'Seguir','','class="ir"')}${c.L.length>1?bt('cena','0','Pular cena'):''}</div></div></div>`};
+/* prepara os retratos da conversa do vilão enquanto se anda até ele */
+function aqueceBustos(){if(!temV())return;const[w,h]=medB(),k=PH().key;if(k)forno.push(()=>aqueceF(chaveF('ardan',w,h,1)),()=>aqueceF(chaveF(k,w,h,-1)))}
 function avancaCena(v){const c=G.cena;if(v==='1'&&c.i<c.L.length-1){c.i++;return}G.cena=null;G.scr=c.de==='cena'?null:c.de||null;c.fim&&c.fim()}
 /* chamadas do jogo */
 function cenaEntrada(){const i=ph();if(G.room%4!==1&&!ehChefe(G.room))return;const H_=HISTORIA,L=[],p=(k,l)=>{if(l&&l.length&&!vistaH(k))L.push(...l)};

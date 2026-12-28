@@ -6,13 +6,14 @@ const clamp=(v,a,b)=>v<a?a:v>b?b:v, TAU=Math.PI*2, difAng=(a,b)=>{const d=((a-b)
 const W=22,H=13,DIRS=[[0,-1],[1,0],[0,1],[-1,0]];
 let G=null, uid=1, pausado=false, naoSalva=false;
 let meta={ash:0,own:{},cls:'ardan',skin:{},tem:{},moedas:0,bag:[],eq:{},npc:{},mem:{},wmax:0,start:0,mv:3,tut:0};
-const OP0={dif:1,som:.8,mus:.55,tremor:1,flash:1,res:1080,fx:true,pix:0,numeros:true,mira:true,maps:false,pag:true,cheia:true,contraste:false,vibra:true,deita:true,botoes:1};
+const OP0={dif:1,som:.8,mus:.55,tremor:1,flash:1,res:1440,fx:true,pix:0,numeros:true,mira:true,maps:false,pag:true,cheia:true,contraste:false,vibra:true,deita:true,botoes:1};
 let op={...OP0}, tune={ehp:100,edmg:1,all:false,jan:0};
 /* nome, texto, dano, janela, ritmo, corte final no dano, vida dos inimigos */
 const DIF=[['Brando','Menos dano e janela maior para o contra-ataque.',.6,.07,.8,.8,.88],['Normal','Como o jogo foi pensado.',1,0,1,.86,.92],['Infernal','Mais dano, inimigos mais rápidos, janela curta.',1.5,-.04,1.15,1,1]];
-try{const s=JSON.parse(localStorage.getItem('brasa1'));if(s){Object.assign(meta,s.meta);if(s.meta&&!s.meta.mv){meta.wmax=Math.min(4,meta.wmax||0)*5;meta.start=Math.min(4,meta.start||0)*5;meta.mv=2}if((s.meta?.mv||2)<3){/* v14: a panela virou um dos personagens, com as outras duas como roupa */const i=['trovejante','hemomante','ferreiro'].indexOf(meta.cls);if(i>=0){meta.skin={trovejante:i};meta.cls='ardan'}meta.mv=3}Object.assign(op,s.op);if((meta.pv|0)<16){meta.pv=16;op.pix=0}if(!s.op&&s.tune&&s.tune.maps)op.maps=true}}catch{}
+try{const s=JSON.parse(localStorage.getItem('brasa1'));if(s){Object.assign(meta,s.meta);if(s.meta&&!s.meta.mv){meta.wmax=Math.min(4,meta.wmax||0)*5;meta.start=Math.min(4,meta.start||0)*5;meta.mv=2}if((s.meta?.mv||2)<3){/* v14: a panela virou um dos personagens, com as outras duas como roupa */const i=['trovejante','hemomante','ferreiro'].indexOf(meta.cls);if(i>=0){meta.skin={trovejante:i};meta.cls='ardan'}meta.mv=3}Object.assign(op,s.op);if((meta.pv|0)<16){meta.pv=16;op.pix=0}
+if(meta.pv<17){meta.pv=17;op.res=Math.max(op.res,1440)}if(!s.op&&s.tune&&s.tune.maps)op.maps=true}}catch{}
 /* até a v11 o corte automático de resolução ficava salvo e deixava tudo embaçado para sempre: desfaz uma vez */
-if(!op.nit){op.res=Math.max(op.res,1080);op.nit=1}
+if(!op.nit){op.res=Math.max(op.res,1440);op.nit=1}
 const save=()=>{try{localStorage.setItem('brasa1',JSON.stringify({meta,op}))}catch{}};
 const has=c=>G.cards[c]||0, rl=k=>G.rel.includes(k);
 const ehChefe=n=>n>0&&n%4===0&&n<=ROOMS, boss=e=>!!FOES[e.k].boss;
