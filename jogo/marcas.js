@@ -115,7 +115,10 @@ const COMPO=[
  a=>[[3,4],[3,5],[3,7],[3,8],[4,3],[5,3+(a>1)],[7,3],[4,9],[7,9]].map(([x,y])=>[x+a%2,y])
 ];
 const EXTRA=[[],[[9,2]],[[2,2]],[[2,10]],[[9,10]],[[2,6]],[[7,2],[7,10]],[[2,2],[2,10]],[[6,2]],[[6,10]]];
-const plantaF=(i,j)=>{const u=((i%40)*3+j)*31%120,a=u%12,v=u/12|0,L=COMPO[a](v%4).concat(EXTRA[v]).filter(([x,y])=>x>1&&y>1&&x<W-2&&y<H-2);return L.flatMap(([x,y])=>[[x,y],v%3===1?[W-1-x,H-1-y]:[W-1-x,y]])};
+/* os desenhos têm 11 blocos de meia largura por 13 de altura. Na sala grande cada um ocupa um lado da metade (perto da parede ou perto do centro) e um motivo menor preenche o outro */
+const SX=W/2-11,SY=(H-13)/2;
+const MOTIVO=[[[0,3],[1,3],[0,H-4],[1,H-4]],[[0,4],[0,5],[1,H-5]],[[1,2],[0,VY0-2],[0,VY1+1],[1,H-3]],[[0,3],[1,4],[1,H-5],[0,H-4]],[[1,3],[1,4],[1,H-4],[1,H-5]],[[0,2],[1,VY0-2],[1,VY1+1],[0,H-3]],[[1,5],[0,H-4],[1,H-4]]];
+const plantaF=(i,j)=>{const u=((i%40)*3+j)*31%120,a=u%12,v=u/12|0,fora=(u+v)%2,L=COMPO[a](v%4).concat(EXTRA[v]).map(([x,y])=>[x+(fora?0:SX),y+SY]).concat(MOTIVO[(u+i)%7].map(([x,y])=>[x+(fora?W/2-4:2+(u%2)),y])).filter(([x,y])=>x>1&&y>1&&x<W/2&&y<H-2);return L.flatMap(([x,y])=>[[x,y],v%3===1?[W-1-x,H-1-y]:[W-1-x,y]])};
 /* arena de cada vilão: o miolo fica livre para a luta */
-const ARV=[[[3,3],[3,9]],[[2,4],[2,8]],[[4,2],[4,10]],[[3,6]],[[2,3],[3,10],[5,10]],[[5,2],[2,6],[5,10]],[[2,2],[3,2],[2,10],[3,10]],[[6,2],[6,10]],[[3,4],[3,8]],[[4,3],[2,9]]], ARX=[[],[[7,10]],[[7,2]],[[1,5],[1,7]]];
-const arenaV=i=>ARV[(i*3)%10].concat(ARX[(i/10|0)%4]);
+const ARV=[[[3,3],[3,9]],[[2,4],[2,8]],[[4,2],[4,10]],[[3,6]],[[2,3],[3,10],[5,10]],[[5,2],[2,6],[5,10]],[[2,2],[3,2],[2,10],[3,10]],[[6,2],[6,10]],[[3,4],[3,8]],[[4,3],[2,9]]], ARX=[[],[[7,10]],[[7,2]],[[1,3],[1,9]]];
+const arenaV=i=>ARV[(i*3)%10].concat(ARX[(i/10|0)%4]).map(([x,y])=>[x+1,y<5?y+1:y>7?y+H-14:y+SY]);

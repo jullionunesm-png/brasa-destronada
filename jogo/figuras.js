@@ -22,10 +22,10 @@ function maoV(H,E,A,m,g=1){const X=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[
  for(const k of[-1,1])if(Math.sign(s[0]*k)===-Math.sign(H[0]||1))curva([so([D,.02],[s,k*.035],[f,.01]),so([D,.05],[s,k*.05],[f,.03]),so([D,.075],[s,k*.045],[f,.045])],.0145*g,.0105*g,m,o)}
 /* corpo de gente. o: medidas e peças; devolve os pontos para quem quiser pendurar mais coisa */
 function corpoV(o,p){
- const L=(o.larg||1)*1.06,A=o.alt||1,G_=(o.gros||1)*1.1,m=o.m,mP=m.metalP||m.metal,mB=m.metalB||m.metal,mL=m.metalL||m.metal,a=p.a,an=a!=null,gp=GOLPE[p.t]||GOLPE.arma,ata=p.t&&p.t!=='arma',bob=an?-Math.abs(sinT(a))*.035+.01:p.r?-.008:0,yp=(.93+bob-(ata?.07:.02))*A;
+ const L=(o.larg||1)*1.06,A=o.alt||1,G_=(o.gros||1)*1.1,m=o.m,mP=m.metalP||m.metal,mB=m.metalB||m.metal,mL=m.metalL||m.metal,a=p.a,an=a!=null,gp=GOLPE[p.t]||GOLPE.arma,ata=p.t&&p.t!=='arma',bob=an?-Math.abs(sinT(a))*.035+.01:p.r?-.008:0,mais=ata&&gp[4]||{},yp=(.93+bob+(mais.y||0)-(ata?.07:.02))*A;
  let tw=ata?gp[2]:an?sinT(a)*.16:.1,inc=(ata?gp[3]:an?.14:.04)+(o.curvo||0);
  /* pernas */
- const pe=k=>{if(an){const s=sinT(a+(k>0?0:.5)),c=Math.cos((a+(k>0?0:.5))*6.2832);return[k*.095*L,.075+Math.max(0,c)*.17,s*.31]}if(ata)return[k*.15*L,.07,k>0?.26:-.24];return[k*.135*L,.07,k>0?.1:-.07]};
+ const pe=k=>{if(an){const s=sinT(a+(k>0?0:.5)),c=Math.cos((a+(k>0?0:.5))*6.2832);return[k*.095*L,.075+Math.max(0,c)*.17,s*.31]}if(mais.pe){const q=mais.pe[k>0?1:0];return[q[0]*L,q[1],q[2]]}if(ata)return[k*.15*L,.07,k>0?.26:-.24];return[k*.135*L,.07,k>0?.1:-.07]};
  const per=o.saia?null:1;
  for(const k of[-1,1]){const H=[k*.095*L,yp,0],P=pe(k),J=dobra(H,P,.45*A,.44*A,[k*.18,0,1]),g=G_;
   if(!o.semPernas){cap(H,J,.098*g,.07*g,m.perna,{k:.01});cap(J,P,.07*g,.05*g,m.bota,{k:.02});
@@ -56,7 +56,7 @@ function corpoV(o,p){
   if(o.extra)o.extra(m,p)});
  /* braços: ombros no espaço da raiz */
  const X=(M,q)=>[0,1,2].map(i=>M[i*4]*q[0]+M[i*4+1]*q[1]+M[i*4+2]*q[2]+M[i*4+3]),RT=mpos([0,yp,0],[inc,tw,0]);
- let md=gp[0].slice(),me=o.escudo?[.33,1.06,.3]:ata?[.32,1.02,-.1]:[.31,.93,.1];if(p.t==='contra')me=o.escudo?[.12,1.28,.45]:[.12,1.2,.42];if(o.duas){me=p.t==='arma'||!ata?null:null}
+ let md=gp[0].slice(),me=o.escudo?[.33,1.06,.3]:ata?[.32,1.02,-.1]:[.31,.93,.1];if(mais.me&&!o.escudo)me=mais.me.slice();if(p.t==='contra'||p.t==='rebate')me=o.escudo?[.12,1.28,.45]:[.12,1.2,.42];if(o.duas){me=p.t==='arma'||!ata?null:null}
  if(an&&!ata){const s=sinT(a);md=[-.33,.98,.12-s*.16];me=o.escudo?[.33,1.04,.26]:[.31,.95,.02+s*.22]}if(o.maos)[md,me]=o.maos(p,md,me);
  const dirA=o.dirA?o.dirA(p):an&&!ata?[-.3,.62,.72]:gp[1];if(o.duas&&!o.maos){const d=V3.n(dirA);me=md.map((v,i)=>v*A+d[i]*o.duas).map(v=>v/A)}
  md=[md[0]*L,md[1]*A,md[2]];if(me)me=[me[0]*L,me[1]*A,me[2]];

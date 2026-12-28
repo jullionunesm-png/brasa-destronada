@@ -21,7 +21,7 @@ const MEMORIAS=[
 const qualMem=()=>realm()*2+(ph()%5===4?1:0), memN=()=>Object.keys(meta.mem||{}).length;
 function lembra(){const i=qualMem(),[t,x]=MEMORIAS[i],nova=!meta.mem[i];if(nova){meta.mem[i]=1;aplicaEq();curar(1);conta('memoria');save()}toca('viva');onda(G.ponto.x,G.ponto.y,3,'#ead27c',.7);cenaH([['narrador',`<b>${t}.</b> ${x}`]],()=>{if(nova)aviso(`Memória ${memN()} de 16. +5 de vida máxima, para sempre.`)})}
 /* ---- acampamento: gente com missões, sempre ---- */
-function gente(){const L=ANDA.filter(m=>podeM(m)&&!tenho(m.id)&&!(G.mfeitas||[]).includes(m.id)),v=new Set();const P=[[7.2,7.4],[14.8,7.4]];
+function gente(){const L=ANDA.filter(m=>podeM(m)&&!tenho(m.id)&&!(G.mfeitas||[]).includes(m.id)),v=new Set();const P=[[W/2-3.8,VYM+1],[W/2+3.8,VYM+1]];
  const S=L.sort((a,b)=>(meta.mfez[a.id]||0)-(meta.mfez[b.id]||0)||Math.random()-.5);for(const m of S){if(v.size>1)break;if(v.has(m.npc))continue;const[x,y]=P[v.size];v.add(m.npc);G.npcs.push({k:m.npc,x,y,m:m.id});meta.viuNpc=1}}
 /* ---- covil vencido: baú com itens bons ---- */
 function premiaCovil(){conta('covil');usou();const X=W/2,Y=H/2,m=140+ph()*26;toca('viva');faiscas(X,Y,50,['#e8c86f','#fff'],8);onda(X,Y,3,'#e8c86f',.6);for(let i=0;i<2;i++)G.itens.push({k:'eq',it:novoItem({min:i?1:2,sorte:.4}),x:X+(i?-.7:.7),y:Y,z:.4,vx:i?-2:2,vy:1,vz:6,t:0});for(let i=0;i<10;i++)G.itens.push({k:'ouro',x:X,y:Y,z:.2,vx:rnd(-4,4),vy:rnd(-3,3),vz:6,t:0});G.gold+=m;G.ash+=8;meta.ash+=8;aviso(`Covil limpo: 2 itens, ${Nu(m)} moedas e 8 runas.`)}
@@ -36,7 +36,7 @@ const LUGA={
  caixote(){rr(12,42,60,48,3,lg(12,42,72,90,'#ac8358','#60422c'));for(const y of[50,68,84])rr(12,y,60,2,0,'#341f1688');pa('M16 46L68 86','#7d5b3d',6);el(84,82,13,9,rg(84,78,14,'#d9c5a3','#9b7e57','#513a25'));rr(79,68,10,8,3,'#9b7e57')}};
 const sprLu=k=>temO()&&LUGV[k]?assaV(`Y${k}|${C}`,C/100,()=>LUGV[k](MO()),{yaw:k==='barraca'?-.35:0}):assa(`Y${k}|${C}`,C*({barraca:2.1,loja:1.9,fonte:1.35,caixote:.95}[k]||1.6)/100,()=>{relogio=4000;LUGA[k]();relogio=null});
 function coisasPonto(L){const o=G.ponto;if(!o)return;const f=mexe()?Math.sin(tR*9)*.1:0,q=o.us&&!['acampamento','forja','loja'].includes(o.k);
- if(o.k==='acampamento'){for(const[x,y,k]of[[4.2,5,'barraca'],[17.8,5,'barraca'],[7.1,3.4,'caixote'],[15.4,3.5,'caixote']])L.push([y,()=>{sombra(x,y+.05,k==='barraca'?1:.45);poeS(sprLu(k),x,y+.1)}])}
+ if(o.k==='acampamento'){for(const[x,y,k]of[[W/2-6.8,VYM-1.4,'barraca'],[W/2+6.8,VYM-1.4,'barraca'],[W/2-3.9,VYM-3,'caixote'],[W/2+4.4,VYM-2.9,'caixote'],[W/2-9.5,VYM+3.4,'barraca'],[W/2+9.2,VYM+3.2,'caixote']])L.push([y,()=>{sombra(x,y+.05,k==='barraca'?1:.45);poeS(sprLu(k),x,y+.1)}])}
  L.push([o.y,()=>{const k=o.k==='acampamento'?'fonte':o.k,X=o.x*C,Y=o.y*C;if(k==='evento'){sombra(o.x,o.y,.34);poeS(spNpc(G.ev<8?REALMS[G.ev].npc:['nilo','fuligem'][G.ev-8]||'nilo',mexe()?Math.floor(tR*5)%4:0),o.x,o.y+.1);luz(o.x,o.y,2.2,'#eccc89',.6);return}
   sombra(o.x,o.y+.05,k==='loja'?.95:.7);if(k==='loja'){g.save();g.beginPath();g.rect(X-C,Y-C*2.4,C*2,C*1.72);g.clip();poeS(spNpc('girino',mexe()?Math.floor(tR*4)%4:0),o.x,o.y-.42);g.restore()}poeS(sprLu(k),o.x,o.y+.12);
   if(k==='loja')luz(o.x,o.y-.6,3,'#eccc89',.7);

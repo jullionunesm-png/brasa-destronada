@@ -136,13 +136,15 @@ const NOVAS_=['espada','montante','sabre','machado','foice','arco','besta','caja
 function desArma(it){mat=MAT[it.r];WP[it.t]();if(!NOVAS_.includes(it.t))tinge(it.r,.42)}
 /* imagem de um item sozinho, 128 de lado */
 const icones=new Map();
-function icone(it){const k=it.s+it.t+it.r+(it.u??'');let c=icones.get(k);if(c)return c;if(temV()&&(c=iconeV(it))){icones.set(k,c);return c}c=document.createElement('canvas');c.width=c.height=128;const o=g,oc=C,sb=semBrilho;g=c.getContext('2d');semBrilho=true;g.translate(64,64);mat=MAT[it.r];
+const kI=it=>it.s+'|'+it.t+'|'+it.r+'|'+(it.u??'');
+function icone(it){const k=kI(it);let c=icones.get(k);if(c)return c;if(temV()&&(c=iconeV(it))){icones.set(k,c);return c}c=document.createElement('canvas');c.width=c.height=128;const o=g,oc=C,sb=semBrilho;g=c.getContext('2d');semBrilho=true;g.translate(64,64);mat=MAT[it.r];
  if(it.s==='arma'){g.rotate(.7);g.scale(1.12,1.12);desArma(it)}else if(it.s==='escudo'){g.scale(1.42,1.42);PECA.escudo(it.t)}else if(it.s==='anel'){g.scale(1.3,1.3);g.translate(0,-2);PECA.anel(it.t)}
  else if(it.s==='elmo'){g.scale(1.12,1.12);g.translate(-50,-6);PECA.elmo(it.t)}else if(it.s==='luvas'||it.s==='botas'){const L=it.s==='luvas',e=L?1.85:2,junta=L?31:9;/* aproxima o par */for(const k of[-1,1]){g.save();g.beginPath();g.rect(k<0?-64:0,-64,64,128);g.clip();g.scale(e,e);g.translate(-50-k*junta,L?-54:-81);PECA[it.s](it.t);g.restore()}}
  else{g.scale(1.3,1.3);g.translate(-50,-62);PECA.peito(it.t,1)}
  g=o;C=oc;semBrilho=sb;
  const f=document.createElement('canvas');f.width=f.height=128;const x=f.getContext('2d');x.shadowColor='#0a0318';x.shadowBlur=5;for(let i=0;i<3;i++)x.drawImage(c,0,0);x.shadowBlur=0;x.drawImage(c,0,0);icones.set(k,f);return f}
-const urls=new Map(), urlItem=it=>{const k=it.s+it.t+it.r;let u=urls.get(k);if(!u)urls.set(k,u=icone(it).toDataURL());return u};
+/* imagem de item nas telas: o quadro entra vazio e o desenho chega em seguida (volume-telas.js), sem parar o jogo */
+const fotoI=it=>`<canvas data-i="${kI(it)}" width="1" height="1" aria-hidden="true"></canvas>`;
 /* partes vestidas: chamadas de dentro de hero(). z 0: atrás do corpo; 1: sobre o corpo; 2: sobre tudo */
 function veste(z,f,sd){const E=meta.eq,p=(s,...x)=>{const i=E[s];if(i){mat=MAT[i.r];PECA[s](i.t,...x)}},costas=f[1]<-.3&&Math.abs(f[0])<.5;
  const esc=()=>{const i=E.escudo;if(!i)return;g.save();g.translate(50-sd*45,66);g.scale(.74*(Math.abs(f[0])>.9?.8:1),.74);mat=MAT[i.r];PECA.escudo(i.t);g.restore()};
@@ -156,6 +158,6 @@ Object.assign(BP,{
 function desItemChao(i){const c=RAR[i.it.r].c,r=i.it.r,x=i.x*C,y=(i.y-i.z)*C,b=mexe()?Math.sin(tR*3+i.x)*.05*C:0;g.save();g.globalAlpha=.45;el(x,i.y*C+C*.16,C*.26,C*.1,'#070609');g.globalAlpha=1;
  g.globalCompositeOperation='lighter';g.strokeStyle=c;g.lineWidth=C*.03;g.globalAlpha=.8;g.beginPath();g.ellipse(x,i.y*C+C*.14,C*(.34+.04*Math.sin(tR*4)),C*.17,0,0,7);g.stroke();
  if(r&&i.t>.35){const h=C*(1+r*.45),w=C*(.09+r*.025);g.globalAlpha=.75;g.fillStyle=lg(0,y-h,0,y+C*.15,c+'00',c);g.beginPath();g.moveTo(x-w*.4,y-h);g.lineTo(x+w*.4,y-h);g.lineTo(x+w,y+C*.12);g.lineTo(x-w,y+C*.12);g.fill();g.fillStyle=lg(0,y-h*.8,0,y+C*.15,'#ffffff00','#ffffff');g.globalAlpha=.6;g.fillRect(x-w*.2,y-h*.8,w*.4,h*.8+C*.12)}
- g.restore();const s=C*.82;g.drawImage(icone(i.it),x-s/2,y-s*.62+b,s,s);luz(i.x,i.y,1.2+r*.35,c,.7);
+ g.restore();const s=C*.82,ic=icones.get(kI(i.it));if(ic)g.drawImage(ic,x-s/2,y-s*.62+b,s,s);else pedeI(i.it);luz(i.x,i.y,1.2+r*.35,c,.7);
  if(r>2&&mexe()&&Math.random()<.2)bits.push({x:i.x+rnd(-.3,.3),y:i.y,z:rnd(.1,.8),u:0,v:0,w:1.8,l:1,d:1.3,c,s:.05,q:1,r:0,leve:1});
  if(dist(i,G.p)<2.6){g.save();g.translate(x,y-s*.78);rotulo(nomeItem(i.it),c,.24);g.restore()}}

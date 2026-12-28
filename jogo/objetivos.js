@@ -31,7 +31,7 @@ const sup=k=>G.sup===k;
 const combate=()=>!QUIETA.includes(G.type)&&G.type!=='chefe', salaN=()=>(G.room-1)%4;
 /* chão livre mais perto de (x,y) */
 function livrePerto(x,y,folga=.42){for(let r=0;r<7;r+=.5)for(let i=0;i<(r?12:1);i++){const X=clamp(Math.floor(x+Math.cos(i*.5236)*r),2,W-3)+.5,Y=clamp(Math.floor(y+Math.sin(i*.5236)*r),2,H-3)+.5;if('.i'.includes(tile(X,Y))&&!soli(X-folga,Y-folga)&&!soli(X+folga,Y+folga)&&!soli(X-folga,Y+folga)&&!soli(X+folga,Y-folga))return{x:X,y:Y}}return{x,y}}
-const CANTOS=[[4.5,3.5],[17.5,3.5],[4.5,9.5],[17.5,9.5]];
+const CANTOS=[[6.5,4.5],[W-6.5,4.5],[6.5,H-4.5],[W-6.5,H-4.5]];
 function armaObj(){
  G.sup=null;G.t0=0;G.dor=0;if(!combate()){G.obj=null;return}
  const k=G.gaiola?'resgatar':G.type==='covil'?'limpar':objsF(ph())[salaN()],o=G.obj={k,t:0,cd:1.6,ok:0},i=ph();
@@ -40,9 +40,9 @@ function armaObj(){
  if(k==='cacar')G.ondas=[G.ondas[0],['*','*']];
  if(k==='destruir'){o.pts=shuf(CANTOS).slice(0,i>19?4:3).map(([x,y])=>livrePerto(x,y));o.tot=o.pts.length;for(const q of o.pts)nascer('selo',q.x,q.y,.8);G.ondas=[G.ondas[0]]}
  if(k==='acender'){o.pts=(i>9?CANTOS:shuf(CANTOS).slice(0,3)).map(([x,y])=>({...livrePerto(x,y),q:0,on:0}));G.ondas=[G.ondas[0]]}
- if(k==='levar'){o.altar=livrePerto(W/2,3.4);o.pts=shuf([[3.5,3.5],[W-3.5,3.5],[3.5,H-3.5],[W-3.5,H-3.5]]).slice(0,i>14?3:2).map(([x,y])=>({...livrePerto(x,y),na:0,fim:0}));G.ondas=[G.ondas[0]]}
+ if(k==='levar'){o.altar=livrePerto(W/2,3.4);o.pts=shuf([[6.5,4.5],[W-6.5,4.5],[6.5,H-4.5],[W-6.5,H-4.5]]).slice(0,i>14?3:2).map(([x,y])=>({...livrePerto(x,y),na:0,fim:0}));G.ondas=[G.ondas[0]]}
  if(k==='tempestade'){o.x=W/2;o.y=H/2+1;o.r=3.3;o.frio=0;o.a=rnd(0,6)}
- if(k==='resgatar'){o.x=W/2;o.y=4.5;o.q=0;for(let y=2;y<6;y++)for(let x=8;x<14;x++)if(G.map[y][x]!=='#'||y>2)G.map[y][x]='.'}
+ if(k==='resgatar'){o.x=W/2;o.y=4.5;o.q=0;for(let y=2;y<6;y++)for(let x=VX0-1;x<=VX1;x++)if(G.map[y][x]!=='#'||y>2)G.map[y][x]='.'}
  for(const q of[...(o.pts||[]),o.altar].filter(Boolean)){const c=G.map[q.y|0];if(c)c[q.x|0]='.'}
  if(G.room>3&&k!=='resgatar'&&G.type!=='covil'&&R(100)<26){const L=Object.keys(SURP).filter(s=>!(s==='relampago'&&k!=='limpar')&&!(s==='enxame'&&(k==='resistir'||k==='levar'))&&!(s==='gigantes'&&k!=='limpar'&&k!=='tempestade'));G.sup=pick(L);
   if(sup('enxame'))G.ondas=G.ondas.map(l=>l.flatMap(x=>x==='*'?[x]:[x,x]).slice(0,10));if(sup('gigantes'))G.ondas=G.ondas.map(l=>l.slice(0,Math.max(1,Math.ceil(l.length/2))))}

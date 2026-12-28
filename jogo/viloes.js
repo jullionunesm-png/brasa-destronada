@@ -16,7 +16,9 @@ function bateMec(x,y,r,ang,arc){const m=G.mec||G.mar;if(!m)return;for(const o of
 const bateO=o=>{o.h0=o.h0||o.hp;o.hp--;o.inv=.16;o.fl=.12;toca('metal');faiscas(o.x,o.y-.3,8,['#fff',o.c],5);if(o.hp<=0)quebraO(o)};
 /* golpe que pega a sala inteira, menos os lugares marcados: círculos {x,y,r}, faixas {x0,y0,x1,y1} ou polígonos {P} com salvo próprio */
 const noAbrigo=(s,p)=>s.r?dist(s,p)<s.r:s.P?false:p.x>s.x0&&p.x<s.x1&&p.y>s.y0&&p.y<s.y1;
-const sala=(e,marca,tel,o={})=>av(e,{forma:'sala',x:W/2,y:H/2,marca,salvo:p=>marca.some(s=>noAbrigo(s,p)),tel,dur:.16,cor:'rubro',eco:'area',mudo:1,solto:1,bate:()=>{treme(.4);toca('n');clarao=Math.max(clarao,.08)},...o});
+/* quanto falta andar até o abrigo mais perto: se não dá tempo, o golpe espera (e quem o lança também) */
+const faltaA=marca=>marca.reduce((m,s)=>s.P?0:Math.min(m,s.r?dist(s,G.p)-s.r*.6:Math.hypot(Math.max(0,s.x0+.5-G.p.x,G.p.x-s.x1+.5),Math.max(0,s.y0+.5-G.p.y,G.p.y-s.y1+.5))),99);
+const sala=(e,marca,tel,o={})=>{const a=Math.max(0,faltaA(marca)/4.4+.55-tel);e.atraso=(e.atraso||0)+a;return av(e,{forma:'sala',x:W/2,y:H/2,marca,salvo:p=>marca.some(s=>noAbrigo(s,p)),tel,dur:.16,cor:'rubro',eco:'area',mudo:1,solto:1,bate:()=>{treme(.4);toca('n');clarao=Math.max(clarao,.08)},...o,tel:tel+a})};
 const recebe=(m=.7)=>atingir({dano:harm(m),cor:'rubro',cenario:1});
 const cristalBala=(x,y,a,v,o={})=>bala({src:vilaoM(),x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,...o});
 const devolve=(o,m=1.6)=>{const e=vilaoM();if(!e)return;const a=angDe(o,e);G.balas.push({heroi:1,x:o.x,y:o.y,vx:Math.cos(a)*14,vy:Math.sin(a)*14,r:.3,dano:danoArma()*m,vida:2,c:'#ffe27a',poder:1,teleguia:e,emp:4})};
@@ -31,7 +33,7 @@ const MEC=[
 {n:'Garrafas de segredos',d:'As garrafas estouram em cacos depois de alguns segundos. Quebre antes, e os cacos voam nele.',k:['garrafa'],
  *a(e,f){encara(e);for(let q=0;q<3+f;q++){const[x,y]=vago(2,8);mo('garrafa',x,y,{hp:1,v:4.6,q:o=>devolve(o,2),f:o=>{for(let i=0;i<9;i++)cristalBala(o.x,o.y,i*TAU/9,5.5);faiscas(o.x,o.y,20,['#fff','#7fd0c0'],7);toca('brk')}});toca('dash');yield .22}yield .4;leque(e,4+f,.9,7);yield .5}},
 {n:'Calor da fornalha',d:'A sala esquenta sem parar. Pise no gelo para esfriar antes que a barra encha.',b:m=>barraQ('Calor',m.q,'#ff7a2a'),
- ch:s=>{for(const[x,y]of[[2,3],[17,3],[2,9],[17,9]])for(let a=0;a<3;a++)for(let b=0;b<2;b++)s('i',[[x+a,y+b]])},
+ ch:s=>{for(const[x,y]of[[4,4],[W-7,4],[4,H-5],[W-7,H-5]])for(let a=0;a<3;a++)for(let b=0;b<2;b++)s('i',[[x+a,y+b]])},
  p(m,e,dt){const g=tile(G.p.x,G.p.y)==='i';m.q=clamp(m.q+dt*(g?-.55:.05+.02*e.fase),0,1);if(g&&m.q>.05&&(m.vz-=dt)<0){m.vz=.12;faiscas(G.p.x,G.p.y,3,['#dff6ff','#9df4ff'],3)}if(m.q>=1){recebe();m.q=.55;texto(G.p.x,G.p.y-1.5,'QUENTE DEMAIS','#ff7a2a',1.2)}},
  *a(e,f,m){for(let q=0;q<1+f;q++){const a=encara(e);av(e,{forma:'arco',segue:1,ang:a,ab:1.5,r:5.2,tel:.8,m:.9,pega:()=>{m.q=Math.min(1,m.q+.2)}});yield .85;for(const d of[2,3.4,4.8])G.poças.push({k:'fogo',x:clamp(e.x+Math.cos(a)*d,1.5,W-1.5),y:clamp(e.y+Math.sin(a)*d,1.5,H-1.5),r:.75,t:4,tick:.4,c:'#ff7a2a'});yield .45}}},
 {n:'Três badaladas',d:'Os anéis vermelhos têm uma abertura: passe por ela. O último é dourado e pode ser aparado.',
@@ -75,7 +77,7 @@ const MEC=[
 {n:'Vestir sucata',d:'Ele anda até a sucata para virar couraça e se curar. Quebre os montes antes dele chegar.',k:['sucata'],
  *a(e,f){for(let i=0;i<3;i++){const[x,y]=vago(2,9,G.p,3);mo('sucata',x,y,{hp:1,v:14,c:'#c98a4a',q:()=>{G.gold+=15+ph();postura(e,24)}})}yield .5;for(let n=0;n<3;n++){const L=coisasDe('sucata').sort((a,b)=>dist(a,e)-dist(b,e)),o=L[0];if(!o){zonzo(e,1.8,'SEM PEÇAS');return}let ch=0;e.mov=dt=>{const a=angDe(e,o);anda(e,Math.cos(a)*(3.6+f*.5)*dt,Math.sin(a)*(3.6+f*.5)*dt,1);if(dist(e,o)<.7)ch=1};for(let t=0;t<3&&!ch&&!o.fim;t+=.06)yield .06;e.mov=null;if(ch&&!o.fim){o.fim=1;e.cs=Math.min(4,e.cs+2);e.hp=Math.min(e.max,e.hp+e.max*.015);toca('metal');texto(e.x,e.y-e.r*2-1,'VESTIU','#c98a4a',1.2);yield .4}}poeLivre(e);yield .3}},
 {n:'As placas',d:'As paredes fecham dos dois lados. Fique no centro, apare o golpe dourado e a máquina trava.',
- *a(e,f){const n=4,T=(W/2-2.4)/n;for(let k=0;k<n;k++)for(const s of[0,1])av(e,{forma:'linha',x:s?W-(k+.5)*T:(k+.5)*T,y:0,ang:Math.PI/2,L:H,w:T*.98,tel:.8+k*.28,dur:.3,cor:'rubro',mudo:k%2,solto:1,m:1.2});yield 2;av(e,{forma:'linha',x:W/2,y:0,ang:Math.PI/2,L:H,w:4.8,tel:.65,dur:.16,m:1.2,eco:'area'});yield .85;zonzo(e,2.2,'TRAVOU')}},
+ *a(e,f){const n=5,T=(W/2-2.4)/n;for(let k=0;k<n;k++)for(const s of[0,1])av(e,{forma:'linha',x:s?W-(k+.5)*T:(k+.5)*T,y:0,ang:Math.PI/2,L:H,w:T*.98,tel:.8+k*.45,dur:.3,cor:'rubro',mudo:k%2,solto:1,m:1.2});yield 3;av(e,{forma:'linha',x:W/2,y:0,ang:Math.PI/2,L:H,w:4.8,tel:.65,dur:.16,m:1.2,eco:'area'});yield .85;zonzo(e,2.2,'TRAVOU')}},
 /* ----- Cidade Afundada ----- */
 {n:'Âncora',d:'Ele prende você a uma âncora. Quebre a âncora para se soltar.',k:['ancora'],
  *a(e,f){mo('ancora',G.p.x,G.p.y,{hp:3,v:8,c:'#8ab0c8',ps:1,mv:o=>{const p=G.p,d=dist(p,o);if(d>2.9){const a=angDe(o,p);p.x=o.x+Math.cos(a)*2.9;p.y=o.y+Math.sin(a)*2.9}},q:()=>zonzo(e,1.8,'SOLTOU')});toca('metal');treme(.3);yield .6;yield*duelo(e);if(f&&coisasDe('ancora').length)yield*PAD.cacada(e,0)}},
@@ -87,7 +89,7 @@ const MEC=[
  p(m,e,dt){m.q=clamp(m.q+dt*(.032+.01*e.fase),0,1);if((m.vz-=dt)<0){m.vz=3.6;const[x,y]=vago(2,9);mo('ar',x,y,{tq:1,v:8,r:.6,c:'#bfeeff',q:()=>{m.q=Math.max(0,m.q-.35)}})}if(m.q>=1&&!((m.s=(m.s||0)-dt)>0)){m.s=1.5;recebe(.6);texto(G.p.x,G.p.y-1.5,'SEM AR','#7fd8ff',1.2)}},
  *a(e,f,m){texto(e.x,e.y-e.r*2-1,'INSPIROU','#7fd8ff',1.2);toca('sombra');e.mov=dt=>{const p=G.p;if(p.est!=='esq'&&dist(p,e)>1.6){const a=angDe(p,e);anda(p,Math.cos(a)*2.7*dt,Math.sin(a)*2.7*dt)}m.q=Math.min(1,m.q+.07*dt)};yield 1.7;e.mov=null;for(let q=0;q<1+f;q++){av(e,{forma:'anel',tel:q?.3:.5,v:6.5,R:13,dur:2.6,eco:'area'});yield .75}yield .4}},
 {n:'Maré cheia',d:'Uma onda atravessa a sala de lado a lado. Passe pela brecha.',
- *a(e,f){for(let q=0;q<1+(f>0)+(f>1);q++){const s=q%2?-1:1,c=clamp(G.p.y+pick([-3,3]),2.4,H-2.4),b=1.25,v=6.4+f*.6;for(const[y,L]of[[0,c-b],[c+b,H-c-b]])av(e,{forma:'linha',x:s>0?.6:W-.6,y,ang:Math.PI/2,L,w:1.3,tel:1.15,dur:(W-1)/v,vx:s*v,cor:'rubro',fixo:1,solto:1,m:1.2,c:'#3a9ad8',mudo:1});toca('boss');yield 2.5}yield .8}},
+ *a(e,f){for(let q=0;q<1+(f>0)+(f>1);q++){const s=q%2?-1:1,c=clamp(G.p.y+pick([-3,3]),2.4,H-2.4),b=1.25,v=7.6+f*.7;for(const[y,L]of[[0,c-b],[c+b,H-c-b]])av(e,{forma:'linha',x:s>0?.6:W-.6,y,ang:Math.PI/2,L,w:1.3,tel:1.15,dur:(W-1)/v,vx:s*v,cor:'rubro',fixo:1,solto:1,m:1.2,c:'#3a9ad8',mudo:1});toca('boss');yield 2.5}yield .8}},
 /* ----- Deserto do Tempo ----- */
 {n:'Escrever o seu nome',d:'As letras explodem quando a frase termina. Pise nelas para apagar.',
  *a(e,f){const L=shuf([...'ARDAN']);for(let i=0;i<4+(f>0);i++){const[x,y]=vago(1.6,7,G.p,1.8);mo('letra',x,y,{tq:1,v:4.6,l:L[i],c:'#ffcf6a',f:o=>golpe({src:e,x:o.x,y:o.y,r:1.9,tel:.55,cor:'rubro',exp:1,solto:1}),q:()=>{if(!coisasDe('letra').length)zonzo(e,1.7,'APAGADO')}});yield .14}leque(e,3+f,.7,6.5);yield 1.6;leque(e,3+f,.7,6.5);yield .6}},
@@ -97,7 +99,7 @@ const MEC=[
 {n:'Ponteiros',d:'Dois ponteiros giram a partir dele. Ande no mesmo sentido, sem parar.',
  *a(e,f){let t0=.5;e.mov=dt=>{const a=angDe(e,{x:W/2,y:H/2});if(dist(e,{x:W/2,y:H/2})>.2)anda(e,Math.cos(a)*9*dt,Math.sin(a)*9*dt,1)};yield t0;e.mov=null;const a=mira(e)+1.2,s=pick([-1,1]);for(const k of f>1?[0,2.094,4.189]:[0,Math.PI])av(e,{forma:'linha',ang:a+k,L:13,w:.6,tel:1,dur:4+f*.6,gr:s*(.85+f*.1),cor:'rubro',fixo:1,mudo:1});yield 2;for(let q=0;q<3;q++){roda(e,6,4.5);yield .9}yield .5}},
 {n:'A pergunta',d:'Leia a pergunta e fique em cima da resposta certa quando o tempo acabar.',
- *a(e,f,m){const[t,L]=pick(PERG.filter(p=>p[0]!==m.ja)),o=shuf([0,1,2]),X=[4.5,W/2,W-4.5],y=7,c=o.indexOf(0),tel=[5.5,4.8,4.2][f];m.ja=t;m.per={t,L:o.map((k,i)=>({x:X[i],y,l:L[k]})),d:tel*rt(e),t0:m.t};sala(e,[{x:X[c],y,r:1.6}],tel,{oculto:1,m:1.2,bate:()=>{treme(.4);toca('n');m.per=null;if(dist(G.p,{x:X[c],y})<1.6)zonzo(e,3,'RESPOSTA CERTA');else texto(G.p.x,G.p.y-1.6,'ERA: '+L[0].toUpperCase(),'#ff5f7a',1.2)}});yield tel+.3},
+ *a(e,f,m){const[t,L]=pick(PERG.filter(p=>p[0]!==m.ja)),o=shuf([0,1,2]),X=[W/2-6.5,W/2,W/2+6.5],y=VYM+.5,c=o.indexOf(0),tel=[5.5,4.8,4.2][f];m.ja=t;m.per={t,L:o.map((k,i)=>({x:X[i],y,l:L[k]})),d:tel*rt(e),t0:m.t};sala(e,[{x:X[c],y,r:1.6}],tel,{oculto:1,m:1.2,bate:()=>{treme(.4);toca('n');m.per=null;if(dist(G.p,{x:X[c],y})<1.6)zonzo(e,3,'RESPOSTA CERTA');else texto(G.p.x,G.p.y-1.6,'ERA: '+L[0].toUpperCase(),'#ff5f7a',1.2)}});yield tel+.3},
  z(m){const o=m.per;if(!o)return;for(const r of o.L){const X=r.x*C,Y=r.y*C,d=dist(G.p,r)<1.6;g.globalAlpha=d?.5:.26;g.fillStyle='#e3bb6a';g.beginPath();g.ellipse(X,Y,1.6*C,1.6*C,0,0,7);g.fill();g.globalAlpha=1;g.lineWidth=C*.07;g.strokeStyle=d?'#fff':'#e3bb6a';g.stroke();rotuloM(r.x,r.y,r.l,'#fff',.5,1)}}},
 {n:'Três segundos atrás',d:'Ele bate onde você estava há três segundos. Não volte pelo mesmo caminho.',
  p(m,e,dt){m.h=m.h||[];if((m.vz-=dt)<0){m.vz=.1;m.h.push({x:G.p.x,y:G.p.y,a:G.p.ang});if(m.h.length>30)m.h.shift()}},
@@ -137,7 +139,7 @@ const MEC=[
 {n:'Inverno sem casa',d:'O frio sobe sem parar. Acenda os cristais para se aquecer, e fique perto de um quando a nevasca vier.',k:['lumen'],b:m=>barraQ('Frio',m.q,'#9df4ff'),
  i(m){m.ap=[]},
  p(m,e,dt){m.q=clamp(m.q+dt*(.026+.009*e.fase),0,1);if(m.q>=1){recebe();m.q=.5;texto(G.p.x,G.p.y-1.5,'CONGELANDO','#9df4ff',1.2)}
-  if(!m.ps){m.ps=[[4,3.4],[W-4,3.4],[4,H-3.4],[W-4,H-3.4]];m.ps=m.ps.map(([x,y])=>{const q=livrePerto(x,y,.8);return[q.x,q.y]});m.ps.forEach(P=>m.ap.push({P,t:0}))}for(const s of m.ap)if((s.t-=dt)<=0&&!s.o){s.o=mo('lumen',s.P[0],s.P[1],{hp:1,c:'#a878ff',q:()=>{m.q=Math.max(0,m.q-.45);curar(.2,1);s.o=null;s.t=9;texto(s.P[0],s.P[1]-1,'CALOR','#c9aaff',1.1)}})}},
+  if(!m.ps){m.ps=[[W/2-8,4],[W/2+8,4],[W/2-8,H-4],[W/2+8,H-4]];m.ps=m.ps.map(([x,y])=>{const q=livrePerto(x,y,.8);return[q.x,q.y]});m.ps.forEach(P=>m.ap.push({P,t:0}))}for(const s of m.ap)if((s.t-=dt)<=0&&!s.o){s.o=mo('lumen',s.P[0],s.P[1],{hp:1,c:'#a878ff',q:()=>{m.q=Math.max(0,m.q-.45);curar(.2,1);s.o=null;s.t=9;texto(s.P[0],s.P[1]-1,'CALOR','#c9aaff',1.1)}})}},
  *a(e,f,m){const L=shuf([...m.ps||[]]).slice(0,f>1?2:3).map(([x,y])=>({x,y,r:1.7}));if(!L.length)return;sala(e,L,2.4);toca('boss');texto(e.x,e.y-e.r*2-1,'NEVASCA','#dff6ff',1.4);yield 2.7;roda(e,12+f*2,5.4);yield .5}}
 ];
 const setTimeout0=f=>depois(.01,f);
