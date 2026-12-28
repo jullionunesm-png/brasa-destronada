@@ -1,7 +1,7 @@
 // Service worker do Coroa Partida: deixa o jogo abrir sem internet depois da primeira vez.
 // Estratégia: rede primeiro (pega a versão nova quando há internet) e cópia guardada se a rede falhar.
 // Para forçar todo mundo a pegar uma versão nova, mude CACHE.
-const CACHE = 'brasa-v15';
+const CACHE = 'brasa-v15.1';
 
 self.addEventListener('install', () => self.skipWaiting());
 
@@ -18,7 +18,7 @@ self.addEventListener('fetch', (e) => {
   // só guarda arquivos do próprio site; o resto segue direto
   if (e.request.method !== 'GET' || u.origin !== self.location.origin) return;
   e.respondWith(
-    fetch(e.request)
+    fetch(e.request.url, { cache: 'no-cache' }) // sempre confere com o servidor, para não misturar versões
       .then((r) => {
         if (r.ok) {
           const copia = r.clone();

@@ -420,14 +420,14 @@ void main(){vec2 gp=vec2(px*as,px)/max(pz,1.),u=pz>1.?(floor(v*gp)+.5)/gp:v,v0=u
  vec2 h=(v-H.xy)*A;float q=exp(-dot(h*vec2(1.6,1.),h*vec2(1.6,1.))*150.)*H.z;u.x+=(sin(v.y*170.-t*9.)*.0011)*(q+calor*.55*smoothstep(.9,.1,v.y));
  vec2 c=v-.5;float a=ab*.0032;
  float nl=log2(max(pz,1.));vec3 s=vec3(textureLod(T,u+c*a,nl).r,textureLod(T,u,nl).g,textureLod(T,u-c*a,nl).b);
- vec3 vz=(textureLod(T,u+vec2(0.,vz1),nl).rgb+textureLod(T,u-vec2(0.,vz1),nl).rgb+textureLod(T,u+vec2(vz1/as,0.),nl).rgb+textureLod(T,u-vec2(vz1/as,0.),nl).rgb)*.25;vec3 nz=s-vz;s+=nz*.3*smoothstep(.01,.05,length(nz));
+ vec3 vz=(textureLod(T,u+vec2(0.,vz1),nl).rgb+textureLod(T,u-vec2(0.,vz1),nl).rgb+textureLod(T,u+vec2(vz1/as,0.),nl).rgb+textureLod(T,u-vec2(vz1/as,0.),nl).rgb)*.25;vec3 nz=s-vz;s+=nz*.34*smoothstep(.01,.05,length(nz));
  vec2 lv=(H.xy-u)*A;float ld=length(lv);vec2 e1=vec2(1.8/px/as,1.8/px),gr=vec2(lm(u+vec2(e1.x,0.))-lm(u-vec2(e1.x,0.)),lm(u+vec2(0.,e1.y))-lm(u-vec2(0.,e1.y)));gr*=smoothstep(.008,.04,length(gr));float rel=-dot(gr,lv/max(ld,.02))*H.z*exp(-ld*2.4)*smoothstep(.03,.14,ld);s*=1.+clamp(rel*2.2,-.38,.6);s+=vec3(.78,.62,1.)*max(rel,0.)*.16;
  /* cada luz da cena bate no relevo: a borda virada para ela acende na cor dela */
  for(int i=0;i<10;i++){if(Q[i].w<=0.)break;vec2 z=(Q[i].xy-u)*A;float l=length(z),f=1.-smoothstep(0.,Q[i].z,l);if(f<=0.)continue;float k=-dot(gr,z/max(l,.02))*f*f*Q[i].w;s*=1.+clamp(k*1.7,-.28,.34);s+=QC[i]*max(k,0.)*.42;}
  vec3 b=max(lod(u,2.)-.8,0.)*.5+max(lod(u,3.)-.74,0.)*.5+max(lod(u,4.)-.68,0.)*.4;
  s+=b*mix(vec3(1.),cor*1.5,.3)*.55+luz*cor*.16;s=max(s,0.);s=min(s,.82)+.18*(1.-exp(-max(s-.82,0.)/.18));
- float y=dot(s,vec3(.3,.59,.11));s=mix(vec3(y),s,1.17);s=clamp(s,0.,1.);s=mix(s,s*s*(3.-2.*s),.42);s+=(cor-.5)*.045*(1.-y);
- s*=1.-smoothstep(.4,.95,length(c*vec2(1.05,1.1)))*.34;
+ float y=dot(s,vec3(.3,.59,.11));/* cor viva: levanta os tons médios sem clarear o preto e satura mais o que está apagado, para o vermelho e o ouro não estourarem */ float mx=max(s.r,max(s.g,s.b)),st=(mx-min(s.r,min(s.g,s.b)))/max(mx,.001);s=mix(vec3(y),s,1.24+.6*(1.-st));s=clamp(s,0.,1.);s=pow(s,vec3(.74));s=mix(s,s*s*(3.-2.*s),.5);s+=(cor-.5)*.045*(1.-y);
+ s*=1.-smoothstep(.4,.95,length(c*vec2(1.05,1.1)))*.26;
  s+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233))+t)*43758.5)-.5)*.008*step(pz,1.);
  /* textura de pixel: grão fino e cor em degraus curtos, com pontilhado leve só na passagem de um tom para o outro */
  if(pz>1.){float L=28.;s=floor(s*L+.5+by(floor(v*gp))*.62)/L;}o=vec4(s,1.);}`;
