@@ -11,7 +11,7 @@ let curtoAnt=0;const resToque=()=>{curtoAnt=curto();resAuto=Math.round(clamp(cur
 $('toques').innerHTML=`<div id="alav"><i></i></div>`+['atq','contra','esquiva','eco'].map(k=>`<button data-t="${k}" tabindex="-1" style="${lugarT(k)}" aria-label="${NOMES_T[k]}"><i>${svgT(k)}</i><span></span></button>`).join('')+`<div id="cantoT"><button data-m="ficha" tabindex="-1" aria-label="Inventário">${svgT('ficha')}</button><button data-m="pausa" tabindex="-1" aria-label="Pausa">${svgT('pausa')}</button></div>`;
 {const s=document.createElement('style');s.textContent=['p0','p1','p2','p3','cura','funcao'].map((k,i)=>`.toque #poderes>div:nth-child(${i+1}){${lugarT(k)}}`).join('');document.head.append(s)}
 /* ================= LIGAR E DESLIGAR ================= */
-const tamBotoes=()=>document.documentElement.style.setProperty('--b',(op.botoes||1)*clamp(curto()/390,.86,1.35)+'px');
+const tamBotoes=()=>{document.documentElement.style.setProperty('--b',(op.botoes||1)*clamp(curto()/390,.86,1.35)+'px');document.body.dataset.tmini=op.mini};
 function usaToque(v){v=!!v;if(!!IN.toque===v)return;IN.toque=v;document.body.classList.toggle('toque',v);IN.mouse=false;soltaDedos();
  /* tela pequena não precisa de tantos pontos: 2,2 por ponto de CSS já fica nítido */
  if(v)resToque();else resAuto=9999;tamBotoes();if(typeof quadro==='function'&&G){medir();if(telaAnt)ui(true)}}
@@ -19,7 +19,7 @@ function usaToque(v){v=!!v;if(!!IN.toque===v)return;IN.toque=v;document.body.cla
 const dedos=new Map();let alav=null;const RA=54;
 const soltaDedos=()=>{for(const d of dedos.values()){solta(d.a);d.b?.classList.remove('ap')}dedos.clear();alav=null;pintaAlav()};
 function pintaAlav(){const A=$('alav'),r=RA*(op.botoes||1);A.classList.toggle('on',!!alav);if(!alav){A.style.left=A.style.top='';A.firstChild.style.transform='';return}A.style.left=alav.X+'px';A.style.top=alav.Y+'px';A.firstChild.style.transform=`translate(${alav.x*r}px,${alav.y*r}px)`}
-$('jogo').addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;if(telaAnt&&!IN.toque){/* troca a tela só depois do toque, senão o primeiro botão não responde */setTimeout(()=>usaToque(true),350);return}usaToque(true);if(telaAnt||e.target.closest('#cantoT'))return;
+$('jogo').addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;if(telaAnt&&!IN.toque){/* troca a tela só depois do toque, senão o primeiro botão não responde */setTimeout(()=>usaToque(true),350);return}usaToque(true);if(telaAnt||e.target.closest('#cantoT,#mini'))return;
  const b=e.target.closest('#toques button,#poderes>div');
  if(b){let a=b.dataset.t;if(!a){a=['p0','p1','p2','p3','cura','funcao'][[...$('poderes').children].indexOf(b)];if(b.classList.contains('vazio'))return}
   if(e.cancelable)e.preventDefault();b.classList.add('ap');dedos.set(e.pointerId,{a,b,x:e.clientX,y:e.clientY});aperta(a);return}
@@ -29,6 +29,8 @@ addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){if(IN.toque&&Math
  const d=dedos.get(e.pointerId);if(d&&d.a==='atq'){const x=e.clientX-d.x,y=e.clientY-d.y,m=Math.hypot(x,y);d.m=m>30?[x/m,y/m]:null}});
 for(const k of['pointerup','pointercancel'])addEventListener(k,e=>{if(alav&&e.pointerId===alav.id){alav=null;pintaAlav()}const d=dedos.get(e.pointerId);if(d){dedos.delete(e.pointerId);d.b.classList.remove('ap');if(![...dedos.values()].some(q=>q.a===d.a))solta(d.a)}});
 $('cantoT').addEventListener('click',e=>{const m=e.target.closest('button')?.dataset.m;if(!m||telaAnt)return;if(m==='pausa')alterna();else{volta='';sel='';abre('inv')}});
+/* tocar na miniatura abre o mapa inteiro */
+$('mini').addEventListener('click',()=>{if(IN.toque&&!telaAnt){volta='';abre('mundo')}});
 /* por quadro, depois do controle: passa a alavanca e o arrasto do ataque para a entrada */
 let trAnt=0,vibT=0;
 function lerToque(){if(!IN.toque)return;if(telaAnt&&(dedos.size||alav))soltaDedos();
