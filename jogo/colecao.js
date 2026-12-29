@@ -1,12 +1,13 @@
 /* Coleção de poderes: o que a pessoa já aprendeu (meta.pod, para sempre) e os quatro que ela leva para a fase (meta.build).
    Poder se compra com moedas, vem um a cada nível do herói, raramente de baú, e cada vilão entrega o dele. */
-const PODER0=['relampago','dragao'], PRECO_P=[500,850,1500,2600,4500], CHANCE_B=12;
+/* preço para comprar, por raridade (valores do usuário); fusão épica é a exceção, 8.000. Fortalecer segue a tabela antiga (PRECO_N) */
+const PODER0=['relampago','dragao'], PRECO_P=[3000,5000,6500,9000,12000], PRECO_FE=8000, PRECO_N=[500,850,1500,2600,4500], CHANCE_B=12;
 /* bônus de nível que a fase dá: acompanha a vida dos inimigos */
 const bonusF=f=>f>26?2:f>13?1:0;
 const temCol=k=>(meta.pod&&meta.pod[k])|0, nivelIni=(k,f=ph())=>Math.min(NMAX,Math.max(1,temCol(k))+bonusF(f));
 /* desconto da melhoria Dom antigo */
 const descP=()=>meta.own.m_card?.85:1;
-const precoP=k=>Math.round(PRECO_P[POW[k].r]*(POW[k].de?1.25:1)*descP()/10)*10, precoN=k=>Math.round(PRECO_P[POW[k].r]*(.35+.25*temCol(k))*descP()/10)*10;
+const precoP=k=>Math.round((POW[k].de&&POW[k].r===2?PRECO_FE:PRECO_P[POW[k].r])*descP()/10)*10, precoN=k=>Math.round(PRECO_N[POW[k].r]*(.35+.25*temCol(k))*descP()/10)*10;
 /* dá para comprar? vilão só entrega vencido; fusão pede os dois ingredientes na coleção */
 const faltaP=k=>POW[k].ch!==undefined?'chefe':POW[k].de&&!POW[k].de.every(temCol)?'par':meta.moedas<precoP(k)?'moedas':'';
 /* save antigo: ganha os dois do começo e o poder de cada vilão que já venceu. Os dois últimos vilões são novos, precisam ser vencidos */
