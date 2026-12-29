@@ -3,7 +3,7 @@
    Regra das conversas: ele diz quem é, o que o decreto do verão eterno fez com ele e por que barra o caminho. Ardan responde ao que foi dito.
    L parágrafo da história (tela Vilões)   A conversa antes da luta   D conversa depois da luta
    1 fala quando ele entra em fúria (66% da vida)   2 fala na última fase da luta (33%)   T o que ele diz quando você cai
-   Depois da letra vem quem fala: v o vilão, a Ardan, n o narrador, l Lúcifer, r a Rainha Geada. */
+   Depois da letra vem quem fala: v o vilão, a Ardan, n o narrador, l Lúcifer, r a Rainha Geada, t Lúcifer e g Geada juntos no trono (fase 40). */
 const VIL_T=`
 # 1
 C Magarefe da cozinha real
@@ -42,13 +42,13 @@ D a|E é nele que eu fico. Abra a despensa e chame as mil famílias.
 D v|Ordem aceita. Era a única que eu estava esperando.
 T v|Uma boca a menos. A comida continua guardada para quem merece.
 # 3
-C Guardião da adega e dos segredos
-L O barão Vidrasco cuidava da adega e das conversas. Toda visita bebia, toda visita falava, e ele guardava o que ouvia numa garrafa vazia com data no rótulo. Havia prateleiras de traições, dívidas e promessas de casamento.
-L A garrafa mais funda era do próprio rei. Na noite em que assinou o fim do inverno, Ardan desceu sozinho, bebeu e disse que estava com medo. Vidrasco tampou a frase e nunca contou.
-L O gelo estourou os barris e entrou no sangue dele. O barão virou cristal da cabeça aos pés, cheio de vozes dos outros. Quando se mexe, dá para ouvir gente cochichando.
-A v|Boa noite, majestade. Barão Vidrasco. Eu servia o vinho e engarrafava tudo o que os convidados deixavam escapar.
+C Guardiã da adega e dos segredos
+L A baronesa Vidrasca cuidava da adega e das conversas. Toda visita bebia, toda visita falava, e ela guardava o que ouvia numa garrafa vazia com data no rótulo. Havia prateleiras de traições, dívidas e promessas de casamento.
+L A garrafa mais funda era do próprio rei. Na noite em que assinou o fim do inverno, Ardan desceu sozinho, bebeu e disse que estava com medo. Vidrasca tampou a frase e nunca contou.
+L O gelo estourou os barris e entrou no sangue dela. A baronesa virou cristal da cabeça aos pés, cheio de vozes dos outros. Quando se mexe, dá para ouvir gente cochichando.
+A v|Boa noite, majestade. Baronesa Vidrasca. Eu servia o vinho e engarrafava tudo o que os convidados deixavam escapar.
 A a|Você espionava os meus convidados.
-A v|Eu guardava. Nunca vendi um segredo. Mas o gelo estourou os barris, entrou no meu sangue, e agora sou feito de cristal e das vozes dos outros.
+A v|Eu guardava. Nunca vendi um segredo. Mas o gelo estourou os barris, entrou no meu sangue, e agora sou feita de cristal e das vozes dos outros.
 A a|Um desses segredos é meu.
 A v|É. Na noite em que cancelou o inverno, o senhor desceu aqui sozinho e disse: "Estou com medo de perder tudo".
 A a|Eu disse. E assinei assim mesmo.
@@ -151,11 +151,11 @@ D a|Os seus aprendizes estão bem. Vou reabrir o ateliê, com três meses de fol
 D v|Se passar pelo teatro, não sente na plateia. Quem senta não levanta.
 T v|Mais um fôlego para terminar a encomenda.
 # 9
-C Dono do teatro de marionetes
-L O Titereiro começou fazendo graça para crianças na praça. Seus bonecos imitavam o rei com tanto jeito que a corte o contratou. Durante anos encenou peças em que Ardan sempre vencia o Inverno, um boneco branco e bobo.
+C Dona do teatro de marionetes
+L A Titereira começou fazendo graça para crianças na praça. Seus bonecos imitavam o rei com tanto jeito que a corte a contratou. Durante anos encenou peças em que Ardan sempre vencia o Inverno, um boneco branco e bobo.
 L Na estreia do decreto, a plateia aplaudiu de pé e não sentou mais. A luz do teatro era magia de verão, que não acaba. Quem estava lá dentro envelheceu nas cadeiras, com as mãos batendo.
-L Ele amarrou os mortos para que a peça continuasse. Convenceu a si mesmo de que o público só vai embora no último ato, e o último ato é a queda do rei.
-A v|Senhoras e senhores, o rei Ardan em pessoa! Eu sou o Titereiro. Durante anos encenei peças em que o senhor sempre derrotava o inverno.
+L Ela amarrou os mortos para que a peça continuasse. Convenceu a si mesma de que o público só vai embora no último ato, e o último ato é a queda do rei.
+A v|Senhoras e senhores, o rei Ardan em pessoa! Eu sou a Titereira. Durante anos encenei peças em que o senhor sempre derrotava o inverno.
 A a|Eu encomendava essas peças. Elas faziam o povo rir de Geada.
 A v|E como riam! Na estreia do decreto acendi luz de verão no teatro inteiro, a que nunca se apaga. O público aplaudiu e nunca mais levantou.
 A a|Eles morreram nas cadeiras. Você amarrou fios neles.
@@ -202,14 +202,14 @@ A v|Mentira! Você só quer que eu suba. Pois eu ataco por baixo, e a sua cova j
 2 v|Mais fundo! A água tem que estar mais fundo!|a|Não tem água, barão. Fui eu que sequei.
 D v|A roseira... Era verdade? De que cor?
 D a|Branca. Com o inverno volta a chuva, e o jardim volta a ser seu. Sem brincadeira desta vez.
-D v|Então ande logo. O Coronel já deve ter ouvido o barulho.
+D v|Então ande logo. A Coronel já deve ter ouvido o barulho.
 T v|Sete palmos, bem medidos. Trabalho sério, majestade.
 # 12
-C Comandante do Vigésimo de Jardineiros
-L O coronel comandou o Vigésimo de Jardineiros, um regimento criado para proteger as estufas reais dos ladrões de fruta. Era motivo de piada nos quartéis. Ele passava revista nos canteiros às seis da manhã, de luvas brancas.
-L O aquecimento das estufas nunca foi desligado. Os homens começaram a cair de calor, um por dia, sempre em posição de sentido. O coronel escreveu nove pedidos de rendição ao verão e enterrou cada soldado com honras no próprio canteiro.
-L Na primavera seguinte, brotaram. O coronel contou as fileiras, viu que ninguém faltava e chorou de orgulho. Desde então planta a tropa em vez de treiná-la.
-A v|Sentido! Coronel dos Jardineiros, comandante do Vigésimo. O senhor está pisando nos meus homens.
+C Comandante dos Jardineiros
+L A coronel Roseira comandou o Vigésimo de Jardineiros, um regimento criado para proteger as estufas reais dos ladrões de fruta. Era motivo de piada nos quartéis. Ela passava revista nos canteiros às seis da manhã, de luvas brancas.
+L O aquecimento das estufas nunca foi desligado. Os homens começaram a cair de calor, um por dia, sempre em posição de sentido. A coronel escreveu nove pedidos de rendição ao verão e enterrou cada soldado com honras no próprio canteiro.
+L Na primavera seguinte, brotaram. A coronel contou as fileiras, viu que ninguém faltava e chorou de orgulho. Desde então planta a tropa em vez de treiná-la.
+A v|Sentido! Coronel Roseira, comandante do Vigésimo. O senhor está pisando nos meus homens.
 A a|Nos seus homens? Aqui só tem canteiro.
 A v|Exato. Cuidávamos das estufas reais. O senhor mandou deixar o aquecimento ligado para sempre, e eles caíram de calor, um por dia, em posição de sentido.
 A a|Você me escreveu pedindo para desligar.
@@ -404,10 +404,10 @@ D v|Diga a ela que eu lembro da voz.
 T v|Quieto. Finalmente, tudo quieto.
 # 23
 C Comandante da frota naufragada
-L O almirante Craca escrevia bem. Quando o nível do mar começou a subir, mandou ao rei uma carta educada, com números. A segunda foi menos educada. A terceira tinha só o desenho de uma criança em cima de um telhado.
+L A almiranta Craca escrevia bem. Quando o nível do mar começou a subir, mandou ao rei uma carta educada, com números. A segunda foi menos educada. A terceira tinha só o desenho de uma criança em cima de um telhado.
 L Sem resposta, levou a frota até onde achou que ficava o castelo e deu ordem de fogo contra a tempestade. O navio virou com os canhões carregados. A tripulação não quis abandonar os remos.
-L As cracas subiram pelo uniforme e fecharam os botões. Ele navega de cabeça para baixo e dispara a bordada toda noite, na mesma hora em que a terceira carta deveria ter chegado.
-A v|Ardan. Almirante Craca. Eu lhe escrevi três cartas quando o mar começou a subir. Quero ouvir da sua boca: elas chegaram?
+L As cracas subiram pelo uniforme e fecharam os botões. Ela navega de cabeça para baixo e dispara a bordada toda noite, na mesma hora em que a terceira carta deveria ter chegado.
+A v|Ardan. Almiranta Craca. Eu lhe escrevi três cartas quando o mar começou a subir. Quero ouvir da sua boca: elas chegaram?
 A a|Chegaram. As três.
 A v|Na primeira eu mandei números. Na segunda eu implorei por barcos. Na terceira mandei o desenho de uma criança em cima de um telhado.
 A a|Eu não abri nenhuma. Estava no meio de um baile.
@@ -446,7 +446,7 @@ L A Rainha tomou a lua e prometeu devolvê-la se ele guardasse o templo. O Levia
 A v|Pequeno rei. Eu sou o Leviatã. Quando a lua puxa, sou eu que levo o mar e o trago de volta.
 A a|E eu derreti o gelo das montanhas em cima da sua casa.
 A v|Você derreteu o teto do mundo. O mar cresceu, as cidades caíram nele, e a maré perdeu o caminho. Guardo tudo o que afundou. Inclusive três cartas com o seu nome.
-A a|Do almirante?
+A a|Da almiranta?
 A v|Não. Estas vieram do povo da neve. Pediam abrigo no castelo. Pediam por favor.
 A a|Eu não sabia que eles tinham escrito antes de bater na porta.
 A v|Agora sabe. Vou ver se você aguenta ler. Primeiro, aguente a maré.
@@ -475,11 +475,11 @@ D a|Escreva só o que aconteceu, até as partes em que eu fui covarde.
 D v|Vai dar um livro grosso. Mas esse a areia não apaga.
 T v|"E assim terminou o rei Ardan." Ponto final.
 # 27
-C Carrasco do Pêndulo
-L O Carrasco nunca matou ninguém. Era o homem que cuidava do Pêndulo e avisava a hora da execução. Se o pêndulo parasse antes da hora marcada, o preso estava livre. Ele sabia onde passar óleo e onde não passar. Em trinta anos, salvou quarenta e quatro.
+C Carrasca do Pêndulo
+L A Carrasca nunca matou ninguém. Era a mulher que cuidava do Pêndulo e avisava a hora da execução. Se o pêndulo parasse antes da hora marcada, o preso estava livre. Ela sabia onde passar óleo e onde não passar. Em trinta anos, salvou quarenta e quatro.
 L Quando o tempo quebrou, o Pêndulo se soltou e desceu. Já não para em hora nenhuma. Os quarenta e quatro foram achados pela lâmina no mesmo dia, cada um na sua casa.
-L Ele pegou a foice, porque alguém precisava ser culpado. Agora anuncia a sentença em voz alta e dá ao réu um tempo justo. Torce, sem dizer, para que o réu consiga.
-A v|Réu Ardan. Eu sou o Carrasco do Pêndulo. Cumpro sentenças neste deserto. A sua chegou assinada pela Rainha.
+L Ela pegou a foice, porque alguém precisava ser culpado. Agora anuncia a sentença em voz alta e dá ao réu um tempo justo. Torce, sem dizer, para que o réu consiga.
+A v|Réu Ardan. Eu sou a Carrasca do Pêndulo. Cumpro sentenças neste deserto. A sua chegou assinada pela Rainha.
 A a|Qual é a acusação?
 A v|Cancelar o inverno. Pena de morte. Mas a lei dá ao condenado um tempo para se defender: enquanto o pêndulo balança, você pode lutar.
 A a|Me contaram que quarenta e quatro condenados saíram vivos daqui, porque alguém punha óleo no pêndulo para ele demorar mais.
@@ -583,11 +583,11 @@ D a|Em dezembro sai um trem para as montanhas. Trezentos lugares, por conta do r
 D v|Vou reservar o vagão dos trenós.
 T v|Temos lugar no terceiro vagão. Boa viagem.
 # 33
-C Comprador de lembranças
-L O Penhorista comprava lembranças de quem precisava de dinheiro. No começo eram coisas pequenas, como o cheiro de uma casa ou a letra de uma música. Anotava tudo e devolvia pelo mesmo preço a quem voltasse.
-L Quando a cidade parou de dormir, as pessoas pararam de lembrar direito. Vendiam o que restava para pagar mais uma noite acesa. A loja encheu. Ele começou a provar as peças e descobriu que preferia as dos outros às suas.
+C Compradora de lembranças
+L A Penhorista comprava lembranças de quem precisava de dinheiro. No começo eram coisas pequenas, como o cheiro de uma casa ou a letra de uma música. Anotava tudo e devolvia pelo mesmo preço a quem voltasse.
+L Quando a cidade parou de dormir, as pessoas pararam de lembrar direito. Vendiam o que restava para pagar mais uma noite acesa. A loja encheu. Ela começou a provar as peças e descobriu que preferia as dos outros às suas.
 L Hoje não sabe quais são dele. Tem na vitrine a voz da mãe de Ardan, vendida por uma criada no sétimo ano. É a peça que escuta quando fecha a loja.
-A v|Pode entrar, a loja nunca fecha. Eu sou o Penhorista. Compro lembranças. O cheiro de uma casa, uma música, o rosto de alguém.
+A v|Pode entrar, a loja nunca fecha. Eu sou a Penhorista. Compro lembranças. O cheiro de uma casa, uma música, o rosto de alguém.
 A a|Quem venderia uma coisa dessas?
 A v|Quem precisa pagar a conta de luz numa cidade que não pode apagar a luz. O decreto é seu, majestade. Os fregueses são meus.
 A a|Você tem alguma coisa minha na vitrine.
@@ -597,8 +597,8 @@ A v|Sem elas eu não sou ninguém! Fico com a sua força como garantia, e vamos 
 1 v|Pisou no círculo dourado, a sua força é minha!|a|Quebro a ficha e pego de volta.
 2 v|A voz dela não! Eu não lembro da minha mãe!|a|Pode ouvir a minha. Só não precisa prender ninguém.
 D v|Estão todas indo embora... Alguma dessas era minha?
-D a|Aquela, no canto. Um menino num balcão, devolvendo troco certo. É você.
-D v|Eu era honesto. Olhe só. Obrigado, freguês.
+D a|Aquela, no canto. Uma menina num balcão, devolvendo troco certo. É você.
+D v|Eu era honesta. Olhe só. Obrigado, freguês.
 T v|Prazo vencido. A força do rei agora é da casa.
 # 34
 C Última gárgula da torre
@@ -714,15 +714,17 @@ T v|Ninguém passou. Ninguém passou. Por que ele não levanta?
 C O anjo que caiu
 L Lúcifer carregava a primeira estrela da manhã. Quis um trono acima de todos os outros e caiu do céu durante nove dias. A auréola partiu em cinco pedaços e nunca mais fechou. Ficou com a espada, porque ninguém teve coragem de pedir de volta.
 L Há doze anos ele ocupou a última cadeira do conselho de Ardan. Disse ao rei que o inverno era a única coisa que não obedecia a ele e segurou a pena enquanto o decreto era assinado. Na mesma noite desceu ao portão e respondeu ao povo da neve, com voz de guarda, que o rei estava dormindo.
-L Depois achou Geada nas montanhas e ensinou como se arranca um salão do chão. Ela pensava que era vingança. Era uma escada: o trono sobe um pouco por noite, e lá no alto está a porta por onde ele caiu. Quando Geada entendeu e mandou parar, ele a prendeu no gelo dela mesma.
-A v|Sente-se, rei. Ah, não dá. A cadeira está ocupada.
-A a|Onde está Geada?
-A v|Atrás de você, no gelo. Ela mandou parar o trono ontem, quando descobriu para onde ele ia. Vocês dois são lentos.
-A r|Ardan... a voz no portão era a dele. "O rei está dormindo." Foi ele que disse.
-A a|Eu estava acordado e não abri. Essa parte é minha. O resto eu vim cobrar.
-A v|Cobrar o quê? Eu disse a você que o inverno não obedecia. Disse a ela que um trono se arranca. Quem assinou foi a sua mão, e quem arrancou foi a dela.
-A a|E este papel também foi a minha mão que assinou. Três meses por ano, para o povo da neve. O trono volta para o chão hoje.
-A v|Faltam duzentos degraus para a minha porta. Você vai me atrasar cinco minutos. Levante a arma, Ardan: vou ensinar a você como se cai.
+L Depois achou Geada nas montanhas e ensinou como se arranca um salão do chão. Ela pensava que era vingança. Era uma escada: o trono sobe um pouco por noite, e lá no alto está a porta por onde ele caiu. Enquanto ela acreditar nele, os dois dividem a mesma cadeira. No dia em que entender, ele já tem pronto um lugar no gelo dela mesma.
+A t|Sente-se, rei. Ah, não dá. A cadeira está ocupada.
+A g|Ocupada por dois. Você fechou o portão para o meu povo, Ardan. Ele me deu o seu trono.
+A a|Eu estava acordado naquela noite e não abri. Essa parte é minha. Mas quem respondeu no portão não fui eu.
+A g|Um guarda respondeu. "O rei está dormindo." Eu ouço essa voz há doze anos.
+A a|Então escute quem está falando no seu ouvido.
+A t|Que delicadeza, rei. Ela não precisava saber.
+A r|Era você. No portão, era você. Pare o trono agora, Lúcifer. O gelo deste castelo é meu!
+A v|Era. Faltam duzentos degraus para a minha porta, e já não preciso de você. Durma no seu próprio gelo.
+A a|Trago um papel com a minha assinatura. Três meses por ano, para o povo da neve. Solte Geada. O trono volta para o chão hoje.
+A v|Você vai me atrasar cinco minutos. Levante a arma, Ardan: vou ensinar a você como se cai.
 1 v|Eu caí nove dias sem gritar! Quanto tempo você aguenta?|a|Já caí uma vez da torre. Estou aqui.
 2 v|De joelhos! Todo rei ajoelha para a luz!|a|Só ajoelho para acender o fogão.
 D v|Este vento... eu conheço. São nove dias até o chão.
@@ -731,6 +733,6 @@ T v|De joelhos fica melhor em você. Suba de novo quando quiser cair de novo.
 `;
 /* vira tabela: VIL[i] = {l:[...], a:[[quem,texto]], d:[...], m:[[fala dele, resposta], ...], t} */
 const VIL=[];
-for(const b of VIL_T.split(/^# \d+$/m).slice(1)){const o={c:'',l:[],a:[],d:[],m:[],t:''},q={v:'vilao',a:'heroi',n:'narrador',l:'lucifer',r:'rainha'};
+for(const b of VIL_T.split(/^# \d+$/m).slice(1)){const o={c:'',l:[],a:[],d:[],m:[],t:''},q={v:'vilao',a:'heroi',n:'narrador',l:'lucifer',r:'rainha',t:'tronoL',g:'tronoR'};
  for(const s of b.trim().split('\n')){const k=s[0],t=s.slice(2).trim();if(k==='L')o.l.push(t);else if(k==='C')o.c=t;else if(k==='A'||k==='D'){const i=t.indexOf('|');o[k.toLowerCase()].push([q[t.slice(0,i)],t.slice(i+1)])}else if(k==='T')o.t=t.split('|')[1];else{const p=t.split('|');o.m[k-1]=[p[1],p[3]]}}
  VIL.push(o)}

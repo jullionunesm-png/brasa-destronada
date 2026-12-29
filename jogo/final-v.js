@@ -50,7 +50,7 @@ lucifer:p=>{const at=p.t&&p.t!=='arma',alto=at&&p.t.endsWith('0');return corpoV(
     asaL(m,k,[k*.1,.5,-.15],[.92,.62+ab],[1.62,1.18+ab*1.8],13,.66,[m.br,m.br2,m.br],0);
     asaL(m,k,[k*.1,.34,-.17],[.98,.2+ab*.7],[1.74,.36+ab*1.4],12,.56,[m.qu,m.qu2,m.qu],1);
     asaL(m,k,[k*.09,.18,-.16],[.72,-.16+ab*.4],[1.26,-.3+ab],8,.44,[m.osso,m.osso,m.osso],2)}},
-  maos:MAO2([-.46,1.0,.3],[.42,.98,.16],[.5,1.12,-.12]),dirA:DIRA([-.32,.95,.3]),arma:m=>{cap([0,-.2,0],[0,.14,0],.019,.021,m.couro);for(let i=0;i<4;i++)anel([0,-.15+i*.075,0],.022,.006,m.ouro);crist([0,-.27,0],.07,.03,m.est);for(let i=0;i<4;i++)osso([0,.18,0],[0,0,i*.7854],()=>crist([0,0,0],i%2?.1:.19,.026,i%2?m.est:m.ouro));eli([0,.18,0],[.042,.042,.036],m.est);lamin([0,.86,0],.66,.052,.013,m.lam,{p:.2});lamin([0,.74,0],.5,.017,.02,m.ouro,{p:.15});for(const k of[-1,1])osso([k*.05,.27,0],[0,0,k*-.55],()=>lamin([0,.09,0],.13,.022,.01,m.ouro,{p:.1}))}},p)}});
+  maos:MAO2([-.46,1.0,.3],[.42,.98,.16],p.t==='trono'?[.5,.72,.3]:[.5,1.12,-.12]),dirA:DIRA([-.32,.95,.3]),arma:m=>{cap([0,-.2,0],[0,.14,0],.019,.021,m.couro);for(let i=0;i<4;i++)anel([0,-.15+i*.075,0],.022,.006,m.ouro);crist([0,-.27,0],.07,.03,m.est);for(let i=0;i<4;i++)osso([0,.18,0],[0,0,i*.7854],()=>crist([0,0,0],i%2?.1:.19,.026,i%2?m.est:m.ouro));eli([0,.18,0],[.042,.042,.036],m.est);lamin([0,.86,0],.66,.052,.013,m.lam,{p:.2});lamin([0,.74,0],.5,.017,.02,m.ouro,{p:.15});for(const k of[-1,1])osso([k*.05,.27,0],[0,0,k*-.55],()=>lamin([0,.09,0],.13,.022,.01,m.ouro,{p:.1}))}},p)}});
 /* pata com garras */
 function pataC(m,F,q){osso(F,0,()=>{eli([0,-.015,.05*q],[.125*q,.08,.17*q],m.c,{k:.03});for(let i=-1.5;i<2;i++){eli([i*.058*q,-.03,.18*q],[.036*q,.045,.06*q],m.c,{k:.015});curva([[i*.06*q,-.02,.225*q],[i*.064*q,-.035,.29*q],[i*.064*q,-.075,.325*q]],.021*q,.004,m.un)}})}
 /* asa de anjo. O raiz, E cotovelo e P ponta em [x,y]; n penas; tp: 0 inteira, 1 queimada, 2 só osso */
@@ -58,3 +58,24 @@ function asaL(m,k,O,E,P,n,L,M,tp){const J=[k*E[0]*.62,E[1]+.12,-.34],T=[k*P[0]*.
  if(tp===2){eli(J,[.045,.045,.045],b);for(let i=0;i<n;i++){const u=.12+.88*i/(n-1),q=C_[Math.round(u*14)],a=-2.95+u*1.45,l=L*(.75+.5*u),d=[k*-Math.sin(a)*l,Math.cos(a)*l];curva([q,[q[0]+d[0]*.5,q[1]+d[1]*.5,q[2]-.05],[q[0]+d[0],q[1]+d[1],q[2]+.02]],.016,.003,b,{n:4});if(i%2)crist([q[0]+d[0]*.55,q[1]+d[1]*.55,q[2]-.05],.05,.012,m.fer)}return}
  for(let c=0;c<3;c++)for(let i=0;i<n-c;i++){const u=.08+.92*(i+c*.5)/(n-1),q=C_[Math.min(14,Math.round(u*14))],a=-2.98+u*(1.75-.12*c),l=L*[1,.62,.36][c]*(.7+.55*u)*(tp===1&&(i*7+c)%5===0?.6:1);osso([q[0],q[1],q[2]+.022*c-.004*(i%2)],[-.05,0,k*-(-a)],()=>lamin([0,l*.5,0],l*.56,(.062-.008*c)*(1+.25*u),.0085,M[(i+c)%3],{p:.55}));if(tp===1&&c===0&&i%3===1){const d=[k*-Math.sin(a)*l,Math.cos(a)*l];eli([q[0]+d[0],q[1]+d[1],q[2]],[.018,.026,.012],m.fer)}}}
 Object.assign(BUSTO,{cerbero:[1.72,1.85],lucifer:[1.98,1.55,.05]});
+/* Lúcifer no trono de Ardan, com a Rainha Geada sentada no colo: só aparece na conversa antes da última luta */
+GOLPE.trono=[[-.42,.82,.42],[0,-1,.08],-.05,-.1,{y:-.33,pe:[[-.24,.07,.62],[.2,.07,.6]]}];
+GOLPE.colo=[[-.2,.86,.42],[0,1,0],.5,-.04,{y:0,me:[.34,1.02,.34]}];
+FIG.trono=p=>{const m={pe:PD('#3a3450'),pe2:PD('#544a70'),ou:ACO('#e0b050',.2),al:mt('#6a1430','pano'),g:GL('#8ad4ff'),g2:GL('#d4f2ff'),am:LZ('#b060ff'),ne:mt('#f4faff','pelo'),sa:BR('#2a66b0','#d8f6ff',.8),luz:LZ('#c8faff')},D=.34;
+ /* degraus */
+ for(let i=0;i<2;i++){cxa([0,D*(.25+.5*i),.12-.12*i],[1.25-.2*i,D*.25,.95-.16*i],.02,i?m.pe2:m.pe);cxa([0,D*(.48+.5*i),1.06-.28*i],[1.25-.2*i,.014,.012],.004,m.ou)}
+ osso([0,D,0],0,()=>{
+  /* assento, braços e encosto */
+  cxa([0,.24,-.08],[.5,.24,.42],.03,m.pe);cxa([0,.5,-.06],[.44,.05,.4],.03,m.al);
+  for(const k of[-1,1]){cxa([k*.56,.4,-.06],[.09,.4,.4],.03,m.pe2);cxa([k*.56,.82,-.04],[.11,.035,.44],.02,m.ou);eli([k*.56,.84,.42],[.1,.085,.08],m.ou);crist([k*.56,.84,.5],.05,.035,m.am);cap([k*.56,.1,-.5],[k*.56,2.3,-.62],.1,.075,m.pe,{k:.02});for(const y of[.9,1.5,2.1])anel([k*.56,y,-.55-.03*y],.1,.02,m.ou);cone([k*.56,2.45,-.63],.2,.09,.01,.01,m.ou)}
+  cxa([0,1.25,-.56],[.5,1.0,.08],.03,m.pe2,{rot:[-.05,0,0]});cxa([0,1.25,-.48],[.4,.86,.03],.03,m.al,{rot:[-.05,0,0]});
+  for(let i=0;i<7;i++){const x=(i-3)*.16,h=.5-.09*Math.abs(i-3);lamin([x,2.2+h*.55,-.62],h,.075,.03,i%2?m.pe2:m.ou,{p:.3})}crist([0,2.42,-.56],.17,.085,m.am);
+  /* gelo de Geada tomando o trono */
+  for(let i=0;i<14;i++){const k=i%2?1:-1,q=i>>1;crist([k*(.66+.05*(q%3)),.12+q*.27,-.5+.07*(q%2)],.24+.06*(q%3),.06,q%2?m.g:m.g2,{rot:[-.15,0,k*(-.35-.12*(q%3))]})}
+  for(let i=0;i<9;i++)crist([(i-4)*.25,.02,.62+.1*(i%2)],.09+.03*(i%3),.035,i%2?m.g:m.g2,{rot:[.3*(i%2),0,(i-4)*-.09]});
+  osso([-.17,0,0],0,()=>FIG.lucifer({t:'trono'}));
+  /* Geada de lado, sobre a perna esquerda dele, com o vestido caindo até o degrau */
+  osso([.23,-.1,.26],[0,-.72,0],()=>{FIG.rainha({t:'colo'});const y=.985;
+   cap([0,y-.03,0],[0,y-.05,.4],.185,.15,m.sa,{k:.05});osso([0,y-.42,.47],[-.12,0,0],()=>pano([0,0,0],.4,.3,.17,m.sa,{e:.02}));eli([0,y-.05,.42],[.17,.11,.12],m.sa,{k:.05});
+   for(let i=0;i<13;i++){const g=i*.4833;eli([Math.sin(g)*.29,y-.8,.5+Math.cos(g)*.25],[.075,.04,.07],m.ne,{k:.03});if(i%2)crist([Math.sin(g)*.27,y-.68,.5+Math.cos(g)*.23],.12,.03,m.g2,{rot:[Math.cos(g)*-.3,0,Math.sin(g)*.3]})}})})};
+BUSTO.trono=[1.75,2.35,.08];

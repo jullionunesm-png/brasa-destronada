@@ -25,7 +25,7 @@ const HISTORIA={
   25:{antes:[['vilao','Você derreteu o teto do mundo sobre a minha casa.'],['heroi','Derreti. Vim pedir passagem, não perdão.']]},
   28:{depois:[['heroi','Outro rei que quis mandar no tempo. Está enterrado com todos os relógios.']]},
   30:{antes:[['vilao','Já vi você vencer e já vi você cair. Só nunca vi você devolver.'],['heroi','Então preste atenção.']]},
-  33:{depois:[['heroi','Ele vendia uma lembrança minha. Eu a deixei no chão.']]},
+  33:{depois:[['heroi','Ela vendia uma lembrança minha. Eu a deixei no chão.']]},
   35:{antes:[['vilao','VOZ DO REI DETECTADA. ÚLTIMO COMANDO: NUNCA DEIXAR ESFRIAR.'],['heroi','Esse comando estava errado.']]},
   39:{antes:[['lucifer','Cérbero, cuide dele.'],['vilao','Ninguém passa!']]},
   40:{antes:[['vilao','Sente-se, rei. Ah, não dá. A cadeira está ocupada.'],['heroi','Então levante.']]}},
@@ -35,16 +35,16 @@ const HISTORIA={
 const vistaH=k=>{meta.viu=meta.viu||{};if(meta.viu[k])return true;meta.viu[k]=1;save();return false};
 /* mostra as falas e depois chama fim(); devolve falso se não há nada para mostrar */
 function cenaH(L,fim){if(!L||!L.length){return false}G.cena={L,i:0,fim,de:G.scr};G.scr='cena';return true}
-const quemH=q=>q==='vilao'?PH().key:q==='heroi'||q==='rei'?'ardan':q;
-const nomeH=q=>q==='narrador'?'':q==='heroi'||q==='rei'?'Ardan':CLASSES[q]?CLASSES[q].h:q==='vilao'?FOES[PH().key].n:q==='rainha'||q==='lucifer'?FOES[q].n:NOMES[q]||q;
+const quemH=q=>q==='vilao'?PH().key:q==='heroi'||q==='rei'?'ardan':q==='tronoL'||q==='tronoR'?'trono':q;
+const nomeH=q=>q==='tronoL'?'Lúcifer':q==='tronoR'?'Rainha Geada':q==='narrador'?'':q==='heroi'||q==='rei'?'Ardan':CLASSES[q]?CLASSES[q].h:q==='vilao'?FOES[PH().key].n:q==='rainha'||q==='lucifer'?FOES[q].n:NOMES[q]||q;
 /* os dois lados da conversa: Ardan à esquerda, quem fala com ele à direita. Quem está calado fica no escuro */
 const medB=()=>{const d=Math.min(2,devicePixelRatio||1),pe=innerHeight>innerWidth,h=Math.min(1500,Math.round((pe?Math.min(innerHeight*.5,innerWidth*.95):innerHeight*.8)*d));return[Math.round(h*(pe?.8:1.2)),h]};
 const ladosH=c=>{const L=c.L.map(l=>l[0]).filter(q=>q!=='narrador'),eu=q=>quemH(q)==='ardan',o=c.L.slice(0,c.i+1).map(l=>l[0]).filter(q=>q!=='narrador'&&!eu(q)).pop()||L.find(q=>!eu(q));return[L.some(eu)?'ardan':'',o?quemH(o):'']};
 const bustoH=(k,lado,cls)=>{const[w,h]=medB();return fotoR(k,w,h,lado,cls)};
-const cargoH=q=>quemH(q)==='ardan'?'O rei sem trono':q==='vilao'?VIL[ph()].c:q==='rainha'?'Embaixadora do povo da neve':q==='lucifer'?'O anjo que caiu':'';
+const cargoH=q=>quemH(q)==='ardan'?'O rei sem trono':q==='vilao'?VIL[ph()].c:q==='rainha'||q==='tronoR'?'Embaixadora do povo da neve':q==='lucifer'||q==='tronoL'?'O anjo que caiu':'';
 const TELA_CENA=()=>{const c=G.cena,[q,t]=c.L[c.i],[e,d]=ladosH(c),f=quemH(q),n=q==='narrador';return`<div class="cenah ${n?'narra':''} ${f==='ardan'?'le':'ld'}" style="--c:${n?'#c4c0ba':f==='ardan'?'#e3bb6a':corR(f)}">${e?bustoH(e,1,'bu e'+(f===e?'':' fora')):''}${d?bustoH(d,-1,'bu d'+(f===d?'':' fora')):''}<div class="bal">${nomeH(q)?`<b>${nomeH(q)}${cargoH(q)?`<em>${cargoH(q)}</em>`:''}</b>`:''}<p>${t}</p><div class="doisB"><i class="passoC">${c.i+1} de ${c.L.length}</i>${bt('cena','1',c.i<c.L.length-1?'Continuar':'Seguir','','class="ir"')}${c.L.length>1?bt('cena','0','Pular cena'):''}</div></div></div>`};
 /* prepara os retratos da conversa do vilão enquanto se anda até ele */
-function aqueceBustos(){if(!temV())return;const[w,h]=medB(),k=PH().key;if(k)forno.push(()=>aqueceF(chaveF('ardan',w,h,1)),()=>aqueceF(chaveF(k,w,h,-1)));const o=ph()===38?'lucifer':ph()===39?'rainha':'';if(o)forno.push(()=>aqueceF(chaveF(o,w,h,-1)))}
+function aqueceBustos(){if(!temV())return;const[w,h]=medB(),k=PH().key;if(k)forno.push(()=>aqueceF(chaveF('ardan',w,h,1)),()=>aqueceF(chaveF(k,w,h,-1)));for(const o of ph()===38?['lucifer']:ph()===39?['trono','rainha']:[])forno.push(()=>aqueceF(chaveF(o,w,h,-1)))}
 function avancaCena(v){const c=G.cena;if(v==='1'&&c.i<c.L.length-1){c.i++;return}G.cena=null;G.scr=c.de==='cena'?null:c.de||null;c.fim&&c.fim()}
 /* chamadas do jogo */
 function cenaEntrada(){if(G.masm)return;const i=ph();if(G.room%4!==1&&!ehChefe(G.room))return;const H_=HISTORIA,L=[],p=(k,l)=>{if(l&&l.length&&!vistaH(k))L.push(...l)};

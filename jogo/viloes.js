@@ -22,7 +22,7 @@ const sala=(e,marca,tel,o={})=>{const a=Math.max(0,faltaA(marca)/4.4+.55-tel);e.
 const recebe=(m=.7)=>atingir({dano:harm(m)*CHD(),cor:'rubro',cenario:1});
 const cristalBala=(x,y,a,v,o={})=>bala({src:vilaoM(),x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,...o});
 const devolve=(o,m=1.6)=>{const e=vilaoM();if(!e)return;const a=angDe(o,e);G.balas.push({heroi:1,x:o.x,y:o.y,vx:Math.cos(a)*14,vy:Math.sin(a)*14,r:.3,dano:danoArma()*m,vida:2,c:'#ffe27a',poder:1,teleguia:e,emp:4})};
-const PERG=[['Quantos meses durava o inverno?',['Três','Seis','Doze']],['Quem mandou acabar com o inverno?',['O rei','A Rainha','A lua']],['O que rachou no dia do decreto?',['O sino','A ponte','O mar']],['Quantas cartas o almirante escreveu?',['Três','Uma','Dez']],['O que some quando alguém diz o nome dele?',['O silêncio','O rei','O frio']],['O que anda o dia todo e não tem pés?',['O tempo','A porta','A mesa']],['O que fica maior quanto mais se tira dele?',['O buraco','O pão','O trono']],['Quem ficou do lado de fora na noite do cerco?',['O povo da neve','A guarda','O barão']]];
+const PERG=[['Quantos meses durava o inverno?',['Três','Seis','Doze']],['Quem mandou acabar com o inverno?',['O rei','A Rainha','A lua']],['O que rachou no dia do decreto?',['O sino','A ponte','O mar']],['Quantas cartas a almiranta escreveu?',['Três','Uma','Dez']],['O que some quando alguém diz o nome dele?',['O silêncio','O rei','O frio']],['O que anda o dia todo e não tem pés?',['O tempo','A porta','A mesa']],['O que fica maior quanto mais se tira dele?',['O buraco','O pão','O trono']],['Quem ficou do lado de fora na noite do cerco?',['O povo da neve','A guarda','O barão']]];
 const barraQ=(l,q,c)=>[{l,q:clamp(q,0,1),c}];
 const MEC=[
 /* ----- Castelo ----- */
