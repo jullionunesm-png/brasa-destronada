@@ -3,7 +3,7 @@
    Regra das conversas: ele diz quem é, o que o decreto do verão eterno fez com ele e por que barra o caminho. Ardan responde ao que foi dito.
    L parágrafo da história (tela Vilões)   A conversa antes da luta   D conversa depois da luta
    1 fala quando ele entra em fúria (66% da vida)   2 fala na última fase da luta (33%)   T o que ele diz quando você cai
-   Depois da letra vem quem fala: v o vilão, a Ardan, n o narrador. */
+   Depois da letra vem quem fala: v o vilão, a Ardan, n o narrador, l Lúcifer, r a Rainha Geada. */
 const VIL_T=`
 # 1
 C Magarefe da cozinha real
@@ -688,44 +688,49 @@ A v|Gente lenta. A regra é fácil: se me pegar, você passa. Se cansar, vira fl
 2 v|Você não cansa! Que maravilha! Não pare!|a|Vou parar quando ganhar.
 D v|Você me pegou. Ninguém nunca tinha me pegado! Agora eu sou o quê?
 D a|Uma perdedora. É o que faz o jogo ter graça. Em dezembro a gente aposta o primeiro floco.
-D v|Aposto no telhado da sua cozinha! Ah, cuidado na ponte. O General não brinca.
+D v|Aposto no telhado da sua cozinha! Ah, cuidado na ponte. O cachorro tem três bocas, e nenhuma brinca.
 T v|Já cansou? Puxa. Que cor de flor você vai ser?
 # 39
-C Guarda da ponte do trono
-L O general serviu ao pai de Ardan por trinta campanhas. Ensinou o príncipe a montar, a cair e a levantar sem olhar para os lados. No dia da coroação, segurou a coroa até a hora certa e disse só uma coisa: ouça mais do que fala.
-L Foi o único que votou contra o decreto. Ardan o mandou guardar a Ponte Solar, um posto honroso e longe. O general passou doze anos entre um sol que não se punha e uma noite que não chegava. A armadura se partiu ao meio, metade luz, metade sombra.
-L Jurou lealdade à coroa, e a coroa agora está na cabeça da Rainha. Ele não pensa que isso é traição. Pensa que é o que o velho rei faria, se tivesse que castigar o próprio filho.
-A v|Alto, Ardan. Você sabe quem eu sou. Servi ao seu pai em trinta campanhas e segurei a sua coroa no dia da coroação.
-A a|General. O senhor me ensinou a montar, a cair e a levantar.
-A v|E a ouvir mais do que falar. Isso você não aprendeu. Fui o único do conselho que votou contra o decreto, e você me mandou vigiar esta ponte.
-A a|Para eu não ter que olhar para quem tinha razão.
-A v|Doze anos entre um sol que não se põe e uma noite que não chega. Olhe o que isso fez comigo: metade luz, metade sombra. Hoje a coroa é da Rainha, e eu sirvo à coroa.
-A a|Eu não vim tomar a coroa. Vim devolver o inverno. O senhor pode ler o papel.
-A v|Palavra sua eu já li. Quero ver se você mudou, e isso só se vê na luta. Em guarda, menino.
-1 v|De dia, use a lâmina! De noite, a magia! Foi a primeira lição!|a|Agora eu estou prestando atenção.
-2 v|Caiu, levanta! Sem olhar para os lados!|a|Estou de pé, general. Olhando para o senhor.
-D v|Você esperou eu terminar de falar antes de atacar. Nunca tinha feito isso.
-D a|Demorei doze anos. O senhor tinha razão sobre o decreto.
-D v|Então vá. Ela está sozinha lá em cima. Fale pouco e ouça tudo.
-T v|Você continua sem escutar. Levante e tente outra vez.
+C Cão do portão, três cabeças
+L Eram três filhotes do canil do castelo, irmãos da mesma ninhada. Ardan deu nome a eles aos sete anos: Fiel, Ronco e Migalha. Dormiam os três debaixo da cama dele.
+L Na noite do cerco os três ficaram do lado de fora, arranhando o portão, porque o rei mandou não abrir para ninguém. De manhã não havia cachorro nenhum, só as marcas das unhas na madeira.
+L Quem abriu outra porta para eles foi Lúcifer. Juntou os três num corpo só, pôs uma coleira de bronze em cada pescoço e deu uma ordem simples: ninguém passa. Fiel obedece, Ronco morde, e Migalha ainda procura o cheiro da cama.
+A l|Doze anos, Ardan, e você ainda sobe escada como se fosse o dono dela. Pode parar de procurar a Rainha. Quem segurou a pena no dia do decreto fui eu.
+A a|Você se sentava na última cadeira do conselho. Nunca perguntei o seu nome.
+A l|Lúcifer. Caí daqui de cima muito antes de existir castelo. Precisei do seu orgulho para acabar com o inverno e da raiva de Geada para tirar o trono do chão. Falta pouco para ele chegar à porta de onde me jogaram.
+A a|Desça aqui e repita isso de perto.
+A l|Não gasto as mãos com quem ainda não passou do portão. Cérbero, cuide dele. E não deixe nada que dê para enterrar.
+A v|Ninguém passa! Espera... esse cheiro eu conheço. Quieto, Migalha! Ninguém passa!
+A a|Migalha? Vocês são os três do canil. Eu ouvi vocês arranhando o portão naquela noite.
+A v|Ouviu e não abriu! Ele abriu. Ele manda morder, a gente morde. As três bocas!
+1 v|Fiel queima! Ronco uiva! Migalha, para de abanar o rabo!|a|Eu lembro do nome de cada um.
+2 v|A coleira aperta! Morde, morde, que para de doer!|a|Aguentem. Vou arrebentar as três coleiras.
+D v|A coleira quebrou. Agora você abre a porta?
+D a|Abro. Devia ter aberto naquela noite.
+D v|Então leva o nosso fogo. O de asas tem medo dele.
+D l|Que bonito. Suba logo, Ardan. Estou sentado no seu lugar.
+T v|Ninguém passou. Ninguém passou. Por que ele não levanta?
 # 40
-C Embaixadora do povo da neve
-L Geada era embaixadora do povo da neve. Conhecia o castelo desde menina e ensinou o príncipe Ardan a fazer um anjo no chão do pátio. Todo ano, em dezembro, descia das montanhas com o inverno nas mãos e o devolvia em março.
-L Doze anos atrás chegou ao portão com dezenove pessoas e o frio nas costas, e uma voz mandou dizer que o rei dormia. Na manhã seguinte o decreto estava pregado na madeira. Sem inverno, o povo dela derreteu devagar. Ela enterrou um por um no gelo que ainda conseguia fazer.
-L Levou onze anos para juntar força. Tomou o castelo numa noite sem lua e não feriu ninguém que se rendeu. Arrancou o trono do chão porque queria que Ardan soubesse como é ver a própria casa ficar longe. Está cansada. Queria que alguém batesse à porta.
-A v|Você subiu. Olhe bem para mim, Ardan. Sou Geada. Ensinei você a fazer anjo de neve no pátio, quando éramos crianças.
-A a|Eu lembro. E lembro da noite em que você bateu no meu portão.
-A v|Trouxe dezenove pessoas. Pedi abrigo. Uma voz respondeu que o rei estava dormindo, e no dia seguinte não existia mais inverno.
-A a|Eu estava acordado. Contei as vozes atrás da porta e não abri.
-A v|O meu povo é feito de neve. Sem inverno, eles derreteram na minha frente, um por um. Enterrei os dezenove. Depois tirei o trono do seu chão, para você saber o que é ficar sem casa.
-A a|Eu sei agora. Trouxe um papel assinado: dezembro, janeiro e fevereiro são seus. Para sempre.
-A v|Um papel seu matou todos eles. Não me peça para acreditar em outro. Se quer me devolver o inverno, aguente o meu primeiro.
-1 v|Este é o frio que eles sentiram no seu portão!|a|Os cristais ainda guardam calor. Vou de um em um.
-2 v|Eles tinham nome! Os dezenove tinham nome!|a|Diga todos. Vão ficar gravados no portão.
-T v|O rei está dormindo. Foi o que me disseram naquela noite.
+C O anjo que caiu
+L Lúcifer carregava a primeira estrela da manhã. Quis um trono acima de todos os outros e caiu do céu durante nove dias. A auréola partiu em cinco pedaços e nunca mais fechou. Ficou com a espada, porque ninguém teve coragem de pedir de volta.
+L Há doze anos ele ocupou a última cadeira do conselho de Ardan. Disse ao rei que o inverno era a única coisa que não obedecia a ele e segurou a pena enquanto o decreto era assinado. Na mesma noite desceu ao portão e respondeu ao povo da neve, com voz de guarda, que o rei estava dormindo.
+L Depois achou Geada nas montanhas e ensinou como se arranca um salão do chão. Ela pensava que era vingança. Era uma escada: o trono sobe um pouco por noite, e lá no alto está a porta por onde ele caiu. Quando Geada entendeu e mandou parar, ele a prendeu no gelo dela mesma.
+A v|Sente-se, rei. Ah, não dá. A cadeira está ocupada.
+A a|Onde está Geada?
+A v|Atrás de você, no gelo. Ela mandou parar o trono ontem, quando descobriu para onde ele ia. Vocês dois são lentos.
+A r|Ardan... a voz no portão era a dele. "O rei está dormindo." Foi ele que disse.
+A a|Eu estava acordado e não abri. Essa parte é minha. O resto eu vim cobrar.
+A v|Cobrar o quê? Eu disse a você que o inverno não obedecia. Disse a ela que um trono se arranca. Quem assinou foi a sua mão, e quem arrancou foi a dela.
+A a|E este papel também foi a minha mão que assinou. Três meses por ano, para o povo da neve. O trono volta para o chão hoje.
+A v|Faltam duzentos degraus para a minha porta. Você vai me atrasar cinco minutos. Levante a arma, Ardan: vou ensinar a você como se cai.
+1 v|Eu caí nove dias sem gritar! Quanto tempo você aguenta?|a|Já caí uma vez da torre. Estou aqui.
+2 v|De joelhos! Todo rei ajoelha para a luz!|a|Só ajoelho para acender o fogão.
+D v|Este vento... eu conheço. São nove dias até o chão.
+D a|Dá tempo de pensar. A mim bastou uma noite.
+T v|De joelhos fica melhor em você. Suba de novo quando quiser cair de novo.
 `;
 /* vira tabela: VIL[i] = {l:[...], a:[[quem,texto]], d:[...], m:[[fala dele, resposta], ...], t} */
 const VIL=[];
-for(const b of VIL_T.split(/^# \d+$/m).slice(1)){const o={c:'',l:[],a:[],d:[],m:[],t:''},q={v:'vilao',a:'heroi',n:'narrador'};
+for(const b of VIL_T.split(/^# \d+$/m).slice(1)){const o={c:'',l:[],a:[],d:[],m:[],t:''},q={v:'vilao',a:'heroi',n:'narrador',l:'lucifer',r:'rainha'};
  for(const s of b.trim().split('\n')){const k=s[0],t=s.slice(2).trim();if(k==='L')o.l.push(t);else if(k==='C')o.c=t;else if(k==='A'||k==='D'){const i=t.indexOf('|');o[k.toLowerCase()].push([q[t.slice(0,i)],t.slice(i+1)])}else if(k==='T')o.t=t.split('|')[1];else{const p=t.split('|');o.m[k-1]=[p[1],p[3]]}}
  VIL.push(o)}

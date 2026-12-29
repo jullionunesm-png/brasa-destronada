@@ -88,7 +88,7 @@ body{overscroll-behavior:none;-webkit-touch-callout:none}button{touch-action:man
 
 @media (orientation:landscape){.toque .logo{height:22vh}.toque .painel.menu{gap:8px}}@media (orientation:portrait){.toque .logo{margin:auto;object-position:50% 50%}}
 /* v15: tela dos vilões no celular */
-.toque .codex{grid-template-columns:190px minmax(0,1fr);gap:14px}.toque .vlista h3{font-size:12px}.toque .vlista em{font-size:11px}.toque .vfolha{font-size:14px;gap:9px}.toque .vfolha h2{font-size:23px}.toque .vfolha h3{font-size:16px}.toque .vfolha header{grid-template-columns:84px 1fr;gap:12px}.toque #mecH p{font-size:13px}.toque #mecH .per{font-size:16px}.toque .mq{width:200px;height:14px}.toque .mq span{font-size:11px}
+.toque .codex{grid-template-columns:190px minmax(0,1fr);gap:14px}.toque .vlista h3{font-size:12px}.toque .vlista em{font-size:11px}.toque .vfolha{font-size:14px;gap:9px}.toque .vfolha h2{font-size:23px}.toque .vfolha h3{font-size:16px}.toque .vfolha header{grid-template-columns:84px 1fr;gap:12px}.toque #mecH p{font-size:13px}.toque #mecH .per{font-size:16px}.toque .mq{width:200px;height:14px}.toque .mq3{gap:5px}.toque .mq3 .mq{width:96px}.toque .mq span{font-size:11px}
 @media (orientation:portrait){.toque .corpo.aba-viloes{overflow:auto}.toque .codex{display:block;height:auto}.toque .vlista{display:flex;gap:6px;overflow-x:auto;padding-bottom:12px;margin-bottom:12px}.toque .vlista h3{display:none}.toque .vlista>div{display:flex;gap:6px;flex:none}.toque .vlista button{width:58px;height:58px;flex:none}.toque .vfolha{overflow:visible;padding:0}}
 .toque .vlista>div{gap:4px}.toque .vlista button{min-width:0;border-width:1px}.toque .vlista :is(img,canvas){width:100%}.toque .codex{grid-template-columns:210px minmax(0,1fr)}
 
@@ -184,3 +184,13 @@ body{overscroll-behavior:none;-webkit-touch-callout:none}button{touch-action:man
 /* trocar poder com a tela deitada: o "ficar" sobe para o canto e a ficha ganha a altura toda */
 @media (orientation:landscape){.toque #ov .painel>[data-a=troca][data-v="-1"]{position:absolute;top:calc(6px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px));bottom:auto;box-shadow:none;width:auto;min-height:36px;padding:4px 14px;margin:0;z-index:3}}
 @media (orientation:portrait){.toque #hud:has(#chefe.on) #aviso{top:calc(var(--st_) + 172px)}}
+/* montar os poderes e poder ganho de vilão (v23) */
+.toque .corpo.aba-livro{align-content:start;justify-content:stretch}
+.toque .bldT{gap:8px}.toque .bldS{gap:6px}.toque .bldS>*{min-height:0;height:52px;border-radius:8px}
+.toque .bldE>span{inset:auto 0 0;padding:14px 7px 4px;grid-template-columns:1fr}.toque .bldE b{font-size:13px;line-height:1.05;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.toque .bldE small{display:none}.toque .bldV b{font-size:13px}.toque .bldV span{font-size:12px}
+.toque .bldN{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px;overscroll-behavior-x:contain}.toque .bldN::-webkit-scrollbar{display:none}.toque .bldN button{flex:none;min-height:44px;padding:4px 12px;white-space:nowrap}
+.toque .painel.podch{gap:8px;overflow:auto}.toque .pchT h2{font-size:26px}.toque .pchT{gap:5px}.toque .pchT .oq{font-size:14px}
+@media (orientation:landscape){.toque .bldG{grid-template-columns:repeat(4,1fr)}.toque .bldC b{font-size:14px}
+ .toque #ov.podch .painel{grid-template-columns:1fr auto;height:100dvh;align-content:center;padding-block:8px}.toque .painel.podch .pch{grid-column:1/-1;grid-template-columns:minmax(0,38%) 1fr;gap:14px}.toque .painel.podch .pchB{grid-column:1;gap:6px}.toque .pchB button{height:58px;position:relative}.toque .pchB img{position:absolute;inset:0;height:100%;aspect-ratio:auto;opacity:.45}.toque .pchB b{position:relative;font-size:13px;text-shadow:0 1px 3px #000}.toque .painel.podch>.ir{position:static;width:auto;min-height:58px;margin:0;padding:4px 14px}
+ .toque #ov .painel.troca .cabT p{max-width:52vw}}
+@media (orientation:portrait){.toque .bldS{grid-template-columns:1fr 1fr}.toque .bldG{grid-template-columns:1fr 1fr;gap:8px}.toque .bldC b{font-size:15px}.toque .painel.podch .pch{grid-template-columns:1fr;gap:10px}.toque .pchB{grid-template-columns:1fr 1fr;gap:8px}.toque .pchB button{grid-template-columns:72px 1fr;align-items:center;min-height:52px}.toque .pchB img{height:100%;aspect-ratio:auto}.toque .pchB b{font-size:13px}}

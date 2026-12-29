@@ -124,7 +124,7 @@ function comecaG(){const p=G.p;p.x=clamp(p.x,1.7,W-1.7);p.y=clamp(p.y,2,H-1.9);i
 function prontoG(){if(GR.pronto)return;GR.pronto=1;GR.J[GR.eu].pronto=1;manda(null,'pronto',G.area);if(GR.eu===0)confereG();else if(outrosG().length)aviso('Esperando os outros escolherem.')}
 /* quem lidera confere se a porta pode abrir e se ainda tem alguém de pé */
 function confereG(){if(GR.eu||!GR.on)return;if(!dePe().length){if(!GR.fim){GR.fim=1;depois(1.4,()=>{if(!GR||!GR.on)return;if(dePe().length){GR.fim=0;return}manda(null,'fim',0);acabaG(0)})}return}if(G.limpa&&!GR.abre&&G.type!=='chefe'&&vivosG().every(j=>j.pronto)){manda(null,'abre',0);abreG()}}
-function abreG(){if(GR.abre)return;GR.abre=1;if(G.scr&&!['shop','forge','event','shrine'].includes(G.scr)){const s=G.scr;if(s==='troca'&&G.troca)G.troca=null;if(s==='card'&&G.offer){const c=G.offer.find(c=>!cheio(c));if(c)take(c);aviso('O tempo acabou: a primeira carta foi escolhida.')}G.scr=null;ui()}abrePortas()}
+function abreG(){if(GR.abre)return;GR.abre=1;if(G.scr&&!['shop','forge','event','shrine'].includes(G.scr)){const s=G.scr;if(s==='troca'&&G.troca)G.troca=null;if(s==='card'&&G.offer){const c=G.offer.find(c=>!cheio(c));if(c)take(c);if(G.nvP){G.nvP=0;G.lvP--}G.foiP=0;aviso('O tempo acabou: a primeira carta foi escolhida.')}G.scr=null;ui()}abrePortas()}
 function acabaG(g){if(!G.masm||G.masm.fim)return;levanta(.5);fimMasm(g)}
 /* ================= CAIR E LEVANTAR ================= */
 function caiG(){aviso(outrosG().length?'Você caiu. Alguém do grupo pode levantar você.':'Você caiu.');poseG();if(GR.eu===0)confereG()}

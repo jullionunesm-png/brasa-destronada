@@ -104,4 +104,4 @@ function passoPonto(dt){const o=G.ponto,p=G.p;if(!o||p.est==='morto')return;cons
 const usou=()=>{if(!G.usados.includes(G.area))G.usados.push(G.area);guardaP()};
 function usaPonto(){const o=G.ponto;toca('ok');
  if(o.k==='loja'){if(!o.offer){o.offer=[...sorteiaPoder(null,1),...sorteiaCarta(2)];G.vitrine=[novoItem({min:0,sorte:.5}),novoItem({min:1,sorte:.5})]}G.offer=o.offer;G.scr='shop';return}
- o.us=1;usou();if(o.k==='forja')G.scr='forge';if(o.k==='evento')G.scr='event';if(o.k==='santuario'){G.offer=[...sorteiaFusao(20),...sorteiaPoder(null,3)];G.scr='shrine'}if(o.k==='memoria')lembra()}
+ o.us=1;usou();if(o.k==='forja')G.scr='forge';if(o.k==='evento')G.scr='event';if(o.k==='santuario'){G.offer=[...sorteiaFusao(100),...shuf(G.pow.filter(p=>p.l<NMAX&&temCol(p.k)<NMAX)).map(p=>'p:'+p.k)].slice(0,4);if(G.offer.length)G.scr='shrine';else{curar(3);G.gold+=300;aviso('Seus poderes já estão no máximo. O santuário curou você e deu 300 moedas.');abrePortas()}}if(o.k==='memoria')lembra()}
