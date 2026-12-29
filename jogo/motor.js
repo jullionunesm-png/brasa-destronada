@@ -62,7 +62,7 @@ function novaPartida(M){
 const okCarta=k=>k==='cura'?G.hp<G.max:has(k)<CARDS[k].max;
 /* uma carta pode ser atributo ('ataque'), poder ('p:relampago') ou fusão ('f:hidra') */
 const tipoC=k=>k[1]===':'?k[0]:'c', chaveC=k=>k[1]===':'?k.slice(2):k, temPow=k=>G.pow.find(p=>p.k===k);
-const okPoder=k=>{const q=temPow(k);return(!q||q.l<NMAX)&&temCol(k)<NMAX}, prontas=()=>FUSOES.filter(k=>!temPow(k)&&POW[k].de.every(temPow));
+const okPoder=k=>{const q=temPow(k);return(!q||q.l<NMAX)&&temCol(k)<NMAX}, prontas=()=>FUSOES.filter(k=>temCol(k)&&!temPow(k)&&POW[k].de.every(temPow));/* fusão só se compra: a partida só junta as que já são suas */
 /* fusões que um poder pode formar, com o par que falta */
 const pares=k=>FUSOES.filter(f=>POW[f].de.includes(k)).map(f=>({f,par:POW[f].de.find(x=>x!==k)}));
 /* poder novo com os 4 espaços cheios: a tela pergunta qual sai */
@@ -299,7 +299,7 @@ function soltarEco(ang){
 /* ---- o herói leva dano ---- */
 function ferir(n,src,h){
  if(longeG()){atingir({dano:n,src,...h});return}
- const p=G.p;if(!n||p.est==='morto'||p.inv>0||G.limpa)return;
+ const p=G.p;if(!n||p.est==='morto'||p.inv>0||G.limpa)return;if(G.type==='chefe')n*=chefeX().d;
  if(G.man>0){G.man--;p.inv=.6;texto(p.x,p.y-1.2,'MANTO','#b9a0ff');toca('sombra');return}
  if(G.shield>0){G.shield-=1;n=Math.max(0,n-1.25);p.inv=.6;texto(p.x,p.y-1.2,'ESCUDO','#9ae8ff');toca('brk');onda(p.x,p.y,1.4,'#9ae8ff');faiscas(p.x,p.y-.3,12,['#9ae8ff','#fff']);if(!n)return}
  const uS=uniM('sofre');if(!uS){p.inv=.7;toca('brk');onda(p.x,p.y,1.4,'#9ae8ff');return}n*=uS*sofreF();G.dor=(G.dor||0)+1;n*=1-Math.min(.75,.1*has('defesa')+eq('defesa')/100);G.hp-=n;p.inv=.85;p.rip=null;const a=src?angDe(src,p):h&&h.ang!==undefined?h.ang:rnd(0,TAU);p.est='dor';p.t=0;p.at=null;p.vx=Math.cos(a)*7;p.vy=Math.sin(a)*7;

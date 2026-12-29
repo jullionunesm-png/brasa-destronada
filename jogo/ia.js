@@ -48,11 +48,13 @@ const IA={
  hacker:{v:2.3,d:5.2,a:9,cd:2.4,*f(e){encara(e);yield .3;const a=rnd(0,TAU);for(let i=0;i<3;i++)av(e,{x:G.p.x+Math.cos(a+i*2.1)*1.2,y:G.p.y+Math.sin(a+i*2.1)*1.2,r:.95,tel:.75+i*.16,cor:'rubro',solto:1});yield .5;roda(e,8,5,{r:.15});yield .3}}};
 /* ================= NASCER E VIVER ================= */
 /* vida do inimigo comum, por cima de hm(): o usuário achou todos fracos. Ajudante de vilão ganha menos */
+/* pedido do usuário: no Infernal e no grau V o vilão fica ainda mais duro (vida h, dano d); os dois juntos se somam */
+const chefeX=()=>{const i=op.dif===2,v=!!(G.masm&&G.masm.g===GRAUV);return{h:(i?1.5:1)*(v?1.5:1),d:(i?1.3:1)*(v?1.3:1)}};
 const VIDA_C=1.9, vidaC=k=>k==='selo'?1:G.type==='chefe'?1.3:VIDA_C;
 function nascer(k,x,y,espera=.6){
  const f=FOES[k],b=f.boss,q=IA[k]||{},i=ph();
  if(x===undefined)for(let n=0;n<240;n++){x=1.5+R(W-2);y=1.5+R(H-3);if(!soli(x-.5,y-.4)&&!soli(x+.5,y+.4)&&!'^~g'.includes(tile(x,y))&&Math.hypot(x-G.p.x,y-G.p.y)>4.2&&(n>160||Math.hypot(x-G.p.x,y-G.p.y)<13)&&!G.foes.some(e=>dist(e,{x,y})<1))break}
- const hp=b?f.hp*tune.ehp/100*(20-i*.17)*(1-.38*clamp((ph()-16)/18,0,1))*(1+.15*aperto())*DURO.vida*(1.1+GANHO.vida*ph())*DIF[op.dif][6]:Math.max(2,f.hp*tune.ehp/100*hm()*vidaC(k)*(1+.2*aperto())*(mut('vidro')?.5:1)*DURO.vida*(1.1+GANHO.vida*ph())*DIF[op.dif][6]);
+ const hp=b?f.hp*tune.ehp/100*(20-i*.17)*(1-.38*clamp((ph()-16)/18,0,1))*(1+.15*aperto())*DURO.vida*(1.1+GANHO.vida*ph())*DIF[op.dif][6]*chefeX().h:Math.max(2,f.hp*tune.ehp/100*hm()*vidaC(k)*(1+.2*aperto())*(mut('vidro')?.5:1)*DURO.vida*(1.1+GANHO.vida*ph())*DIF[op.dif][6]);
  const e={id:uid++,k,x,y,s:b?2:1,r:q.r||(b?(k==='reflexo'?.36:.9):.36),esc:b?(k==='reflexo'?1.05:ESCB):1.12,hp,max:hp,f:[0,1],vx:0,vy:0,kx:0,ky:0,stun:0,fz:0,sh:0,po:0,bl:0,qu:0,ps:0,pm:b?110+i*2.6:44,psT:0,cs:!b&&mut('casco')?1:0,cd:rnd(.5,1.4),co:null,esp:0,mov:null,nasce:espera,nasceT:espera,ar:0,voa:q.voa||0,cdE:0,flash:0,lanc:0,quebrada:0,imune:0,imu:0,dot:.5,giro:pick([-1,1]),giroT:rnd(1,3),anda:0,vel:1,fase:0};if(G.masm){const w=pesoM();e.hp=e.max=hp*(b?w.b:w.v);e.pm*=1+.3*(G.masm.n-1)}
  G.foes.push(e);if(!b){if(aff('veneno'))e.po=4}
  if(soG()){G.foes.pop();return e}/* no grupo, só quem lidera põe inimigo na sala */

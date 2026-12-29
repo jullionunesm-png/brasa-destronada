@@ -34,6 +34,7 @@ const CARGA={
 const cargaDe=p=>{const c=CARGA[G.w];return c&&p.cg>0?clamp(p.cg/c.t,0,1):0};
 const mist=(a,k)=>a[0]+(a[1]-a[0])*k;
 function golpeCarga(k){const c=CARGA[G.w],L=ARMAS[G.w],b=k>=1?L[L.length-1]:L[0],q=k*k*.45+k*.55,up=G.up>1,s={...b,h:.03,d:.2,f:k>=1?1:0,m:mist(c.m,q),V:mist(c.V,k),vi:mist(c.vi,k),fu:Math.round(mist(c.fu,q)),e:2+7*q,v:-1-3*q,cg:k,rb:(b.rb||.17)*(.8+.55*k)};
+ if(G.w==='bellows'&&k>=1)s.m*=2;/* só a carga cheia, pedido do usuário */
  s.n=G.w==='sling'?(k>=1&&up?3:1):up&&(G.w==='arco'||G.w==='cajado')?2:1;s.boom=G.w==='cajado'&&k>=1?1.5:up&&G.w==='besta'&&k>=1?1.5:0;
  if(G.w==='bellows'){const n=2+Math.round(8*k);s.hh=[...Array(n-1)].map((_,i)=>.08+(i+1)*.062);s.d=.16+n*.062;s.h=.08;s.vi*=up?1.35:1;s.e=1;s.v=0;s.f=0;s.n=1;s.sop=1}
  return s}
