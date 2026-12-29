@@ -35,7 +35,7 @@ const danoArma=()=>PESO_J.arma*(2+bon(G.at.for)+(G.rage>0?2:0)+(rl('bigorna')?1:
 const need=()=>G.lv>=LVMAX?Infinity:3+G.lv*3.2;
 /* ================= SAÍDA PARA A CENA: a lógica só empurra efeitos, quem desenha é cena.js ================= */
 let fx=[], bits=[], trauma=0, aber=0, parada=0, lento={f:1,t:0}, clarao=0, zoom=0, avisoTxt={t:'',a:0}, faixa=null, agenda=[];
-const efeito=o=>{if(fx.length>260)fx.splice(0,80);const n={t:0,d:.3,...o};fx.push(n);if(ecoa)ecoFx(n)};
+let efeito=o=>{if(fx.length>260)fx.splice(0,80);const n={t:0,d:.3,...o};fx.push(n);if(ecoa)ecoFx(n)};
 const treme=n=>{trauma=Math.min(1,trauma+n*op.tremor)}, para=s=>{if(!emG())parada=Math.max(parada,s)}, devagar=(f,t)=>{if(!emG())lento={f,t}}, depois=(t,f)=>agenda.push({t,f:longeG()?(s=>()=>comHeroi(s,f))(GR.ctx):f});
 const texto=(x,y,t,c='#fff',z=1)=>{if(typeof t==='number'&&!op.numeros)return;efeito({k:'txt',x:x+rnd(-.2,.2),y,txt:t,c,z,u:rnd(-.6,.6),d:z>1.2?.95:.7})};
 const onda=(x,y,r,c,d=.4)=>efeito({k:'onda',x,y,r,c,d});
