@@ -13,7 +13,9 @@ const GOLPE={
  volta0:[[.3,1.25,.2],[.85,.5,-.35],.7,.04],volta1:[[-.05,1.18,.55],[-.55,.1,.85],.05,.2],volta2:[[-.56,1.02,.16],[-.95,-.15,-.1],-.5,.12],
  alto0:[[-.24,1.86,-.06],[0,.75,-.7],-.15,-.16],alto1:[[-.12,1.0,.56],[0,-.42,.9],.15,.36],
  estoca0:[[-.4,1.15,-.12],[.05,.05,1],-.5,-.03],estoca1:[[-.12,1.24,.7],[.03,-.03,1],.4,.24],
- contra:[[-.2,1.32,.44],[.9,.55,.1],.1,-.02],recua:[[-.45,1.1,-.05],[-.5,.3,-.5],-.2,-.3]};
+ contra:[[-.2,1.32,.44],[.9,.55,.1],.1,-.02],
+ /* puxando o tiro: três estágios, o corpo vai torcendo e jogando o peso para trás */
+ carga0:[[-.36,1.14,.06],[.05,.06,1],-.28,0],carga1:[[-.42,1.18,-.14],[.03,.1,1],-.55,-.07],carga2:[[-.46,1.24,-.28],[0,.16,1],-.82,-.14],recua:[[-.45,1.1,-.05],[-.5,.3,-.5],-.2,-.3]};
 /* mão fechada em volta do cabo (eixo A) ou aberta e solta; E é o cotovelo */
 function maoV(H,E,A,m,g=1){const X=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],so=(...L)=>H.map((v,i)=>v+L.reduce((s,[d,k])=>s+d[i]*k*g,0)),D=V3.n(V3.s(H,E)),o={k:.006};
  if(A){A=V3.n(A);let e=V3.s(E,H),q=e[0]*A[0]+e[1]*A[1]+e[2]*A[2];e=V3.n(e.map((v,i)=>v-q*A[i]));const c=X(A,e),R=(t,h,k=.036)=>so([A,h],[e,Math.cos(t)*k],[c,Math.sin(t)*k]);cap(so([e,.034],[A,-.03]),so([e,.034],[A,.032]),.03*g,.03*g,m,{k:.012});
@@ -156,7 +158,7 @@ function heroiV(cl,S,E,w,p){const P=S.p||['#ccc','#a88','#544'],K=S.c||P,R=S.r||
  if(E.botas){m.metalB=RA('botas').metal;o.greva=1;if(E.botas.t==='alada'){m.bota=mt('#2a1c14','couro')}}
  if(E.luvas){m.metalL=RA('luvas').metal;m.mao=m.metalL;o.brac=1;if(E.luvas.t==='garra'){m.garra=RA('luvas').lamina;if(!w)o.garra=1}}
  if(ELMO){const r=RA('elmo');o.coroa=0;o.chapeu=null;o.capuz=0;if(cl==='trovejante')o.elmo=0;if(ELMO.t==='coroa'){o.coroa=2;m.ouro=r.metal;o.cabelo=o.cabelo||1;if(cl==='trovejante')o.elmo='fechado'}else{const k=ELMO.t==='chifres'?'chifre':cl==='trovejante'?'fechado':'aberto';o.elmoM={...m,metal:r.metal,ouro:r.ouro};o.elmo=k;if(k!=='aberto')o.barba=o.barba?.8:0;if(k==='chifre')o.cabelo=0}}
- if(w){const r=RMAT(w),W=w.t,mm={...m,...r,madeira:m.madeira};o.arma=()=>(ARMV[W]||ARMV.poker)(mm);if(W==='arco'||W==='besta'){o.dirA=p=>p.t==='arma'||!p.t?[-.2,W==='arco'?.95:.2,W==='arco'?.3:1]:[0,W==='arco'?1:0,W==='arco'?0:1];o.giroA=0;if(W==='arco')o.maos=(q,d,e)=>q.t&&q.t!=='arma'?[[-.12,1.34,.62],[.1,1.36,q.t.endsWith('0')?-.05:.32]]:[d,e]}
+ if(w){const r=RMAT(w),W=w.t,mm={...m,...r,madeira:m.madeira};o.arma=()=>(ARMV[W]||ARMV.poker)(mm);if(W==='arco'||W==='besta'){o.dirA=p=>p.t==='arma'||!p.t?[-.2,W==='arco'?.95:.2,W==='arco'?.3:1]:[0,W==='arco'?1:0,W==='arco'?0:1];o.giroA=0;if(W==='arco')o.maos=(q,d,e)=>q.t&&q.t!=='arma'?[[-.12,1.34,.62],[.1,1.36,q.t.startsWith('carga')?[.3,.1,-.12][+q.t[5]]:q.t.endsWith('0')?-.05:.32]]:[d,e]}
   if(!E.escudo&&W==='tongs')o.arma2=()=>ARMV.tongs(mm);if(!E.escudo&&DUASM[W]!=null&&DUASM[W])o.duas=DUASM[W]}
  if(E.escudo){const r=RA('escudo'),me={...m,...r};o.escudo=()=>escudoV[E.escudo.t](me)}
  return corpoV(o,p)}

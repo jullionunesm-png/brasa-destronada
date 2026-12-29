@@ -244,6 +244,8 @@ function golpear(e,d,ang,o={}){
      atacar  = execução     esquivar = passo fantasma     contra de novo = redemoinho
    Aparo perfeito guarda o ECO do golpe recebido (até 3) para devolver depois.
    Aparos seguidos sem apanhar sobem a CADEIA (até 5); no 5º, a brasa fica viva. */
+/* depois de usar uma saída do aparo, só abre outra passado este tempo: acaba a sequência de contra-ataques (pedido do usuário) */
+const RIPCD=2.5;
 /* na campanha até o Normal, nenhum golpe de vilão leva mais de 42% da vida cheia */
 function atingir(h){if(!G.masm&&op.dif<2&&h.src&&boss(h.src))h.dano=Math.min(h.dano,G.max*.42);if(h.cenario&&!h.src&&G.type!=='chefe'&&!h.leve){h.leve=1;h.dano*=1-.5*clamp(ph()/14,0,1)}
  if(longeG()){manda(GR.ctx,'at',{dano:r3(h.dano),cor:h.cor,cenario:h.cenario,ang:h.ang,eco:h.eco,src:h.src&&h.src.id});return true}
@@ -264,24 +266,24 @@ function aparar(h,perf){
  const m=1+.2*(G.cadeia-1);
  if(h.b){/* projétil volta para quem atirou */const b=h.b,v=Math.hypot(b.vx,b.vy)*1.7+4,q=s&&s.hp>0?s:porPerto()[0],k=q?angDe(p,q):a;Object.assign(b,{heroi:1,vx:Math.cos(k)*v,vy:Math.sin(k)*v,vida:2,dano:danoArma()*(perf?2.6:1.5)*m,c:'#ffe27a',x:X,y:Y,emp:7,fura:perf?2:0,refl:1,teleguia:q})}
  if(s&&s.hp>0){postura(s,(perf?34:20)*m);if(!boss(s)){if(!h.b){cancela(s);tonteia(s,perf?1.5:1.0)}else if(perf)tonteia(s,.6);s.kx=Math.cos(a)*5;s.ky=Math.sin(a)*5}s.recuo=G.t;s.fdx=Math.cos(a);s.fdy=Math.sin(a);
-  if(!h.b||dist(s,p)<5)p.rip={src:s,t:perf?1.05:.75,perf}}
+  if((!h.b||dist(s,p)<5)&&!(p.ripCd>G.t))p.rip={src:s,t:perf?1.05:.75,perf}}
  if(G.cadeia>=3)explode(p.x,p.y,1.9+.2*G.cadeia,danoArma()*.7*m,'#2ff3ff',{heroi:1,som:0});
  if(G.cadeia>=5&&G.viva<=0){G.viva=7;faixa={t:'MAGIA VIVA',s:'Todo contra-ataque é perfeito enquanto a magia durar.',a:0,d:1.4,f:1};toca('viva');onda(p.x,p.y,7,'#ff8a2a',.7);treme(.6)}
  uni('apara',perf,s);if(h.apara)h.apara(perf);
  aprende('contra')}
 function esquivaPerfeita(h){
  const p=G.p;conta('esq');p.perf=1;p.inv=.35;G.foco=1;calor(1.2);devagar(.28,aff('tempo')?1.1:.6);aber=.7;toca('perf');texto(p.x,p.y-1.35,'NO LIMITE','#b9a0ff',1.3);onda(p.x,p.y,2.2,'#9d6bff',.5);
- efeito({k:'fant',x:p.x,y:p.y,f:[...p.f],d:.7,c:1});if(aff('sombra'))G.shield=Math.min(2,G.shield+1);if(h.src&&h.src.hp>0&&dist(h.src,p)<6)p.rip={src:h.src,t:.95,esq:1};uni('perfeita')}
+ efeito({k:'fant',x:p.x,y:p.y,f:[...p.f],d:.7,c:1});if(aff('sombra'))G.shield=Math.min(2,G.shield+1);if(h.src&&h.src.hp>0&&dist(h.src,p)<6&&!(p.ripCd>G.t))p.rip={src:h.src,t:.95,esq:1};uni('perfeita')}
 const forcaRip=()=>danoArma()*(1+.22*Math.max(0,G.cadeia-1))*(rl('espelho')?1.5:1)*(1+eq('contra')/100);
 /* saída 1: execucao, em combate.js */
 /* saída 2: some, surge nas costas e deixa um clone que explode */
 function passoFantasma(e){
- const p=G.p;p.rip=null;p.cdEsq=.3;const X=p.x,Y=p.y,a=Math.atan2(-e.f[1],-e.f[0]);for(const k of[0,.7,-.7,1.6,-1.6,3.1]){const x=e.x+Math.cos(a+k)*(e.r+.8),y=e.y+Math.sin(a+k)*(e.r+.8);if(!soli(x-.3,y-.2)&&!soli(x+.3,y+.2)&&x>1.3&&x<W-1.3&&y>1.3&&y<H-1.3){p.x=x;p.y=y;break}}
+ const p=G.p;p.rip=null;p.ripCd=G.t+RIPCD;p.cdEsq=.3;const X=p.x,Y=p.y,a=Math.atan2(-e.f[1],-e.f[0]);for(const k of[0,.7,-.7,1.6,-1.6,3.1]){const x=e.x+Math.cos(a+k)*(e.r+.8),y=e.y+Math.sin(a+k)*(e.r+.8);if(!soli(x-.3,y-.2)&&!soli(x+.3,y+.2)&&x>1.3&&x<W-1.3&&y>1.3&&y<H-1.3){p.x=x;p.y=y;break}}
  p.inv=.5;p.est='livre';p.t=0;p.ang=p.olha=angDe(p,e);G.foco=1;devagar(.3,.9);toca('sombra');efeito({k:'fant',x:X,y:Y,f:[...p.f],d:.5,c:1});efeito({k:'risco',x:X,y:Y,X:p.x,Y:p.y,c:'#9d6bff',d:.35});texto(p.x,p.y-1.3,'FANTASMA','#b9a0ff',1.1);
  depois(.45,()=>explode(X,Y,2.4,forcaRip()*1.8,'#9d6bff',{heroi:1}))}
 /* saída 3: puxa quem está perto e estoura */
 function redemoinho(){
- const p=G.p;p.rip=null;p.est='contra';p.t=.1;p.inv=.6;toca('vortice');onda(p.x,p.y,4.5,'#2ff3ff',.35);efeito({k:'giro',x:p.x,y:p.y,r:3,d:.45});for(const e of vivos())if(dist(e,p)<5&&!boss(e)){const a=angDe(e,p),d=dist(e,p);e.kx=Math.cos(a)*d*7;e.ky=Math.sin(a)*d*7;cancela(e);tonteia(e,.7)}
+ const p=G.p;p.rip=null;p.ripCd=G.t+RIPCD;p.est='contra';p.t=.1;p.inv=.6;toca('vortice');onda(p.x,p.y,4.5,'#2ff3ff',.35);efeito({k:'giro',x:p.x,y:p.y,r:3,d:.45});for(const e of vivos())if(dist(e,p)<5&&!boss(e)){const a=angDe(e,p),d=dist(e,p);e.kx=Math.cos(a)*d*7;e.ky=Math.sin(a)*d*7;cancela(e);tonteia(e,.7)}
  texto(p.x,p.y-1.3,'REDEMOINHO','#2ff3ff',1.1);depois(.3,()=>{explode(p.x,p.y,2.9,forcaRip()*3.2,'#2ff3ff',{heroi:1});para(.08);treme(.5)})}
 /* devolve o eco mais novo; com três guardados, solta todos em sequência */
 const ECO={corte:['Lua','#ffe27a'],tiro:['Rajada','#7fe0ff'],area:['Tremor','#ff8a2a'],investida:['Aríete','#ff5fd8'],feixe:['Clarão','#b9a0ff']};

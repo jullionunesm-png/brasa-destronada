@@ -26,9 +26,9 @@ const tipoH=(k,l)=>`<i class="tpP" style="--tc:${tipoP(k).c}">${tipoP(k).n}, ${s
 /* ================= CARGA ================= */
 /* t segundos até encher; m dano sem carga e cheia (sobre a base da arma); V velocidade; vi vida do tiro; fu quantos atravessa; r espera depois do tiro */
 const CARGA={
- arco:{t:.85,m:[.25,3.8],V:[13,27],vi:[.5,.85],fu:[0,3],r:.3},
- besta:{t:1.25,m:[.4,6.6],V:[16,31],vi:[.45,.7],fu:[1,7],r:.45},
- cajado:{t:1,m:[.25,3.6],V:[8,13],vi:[.8,1.3],fu:[0,0],r:.32},
+ arco:{t:.85,m:[.25,5.32],V:[13,27],vi:[.5,.85],fu:[0,3],r:.3},
+ besta:{t:1.25,m:[.4,5.6],V:[16,31],vi:[.45,.7],fu:[1,7],r:.45},
+ cajado:{t:1.2,m:[.25,4.1],V:[8,13],vi:[.8,1.3],fu:[0,0],r:.32},
  sling:{t:.6,m:[.22,2.4],V:[11,20],vi:[.5,.8],fu:[0,1],r:.24},
  bellows:{t:1.3,m:[.06,.36],V:[8,9],vi:[.24,.34],fu:[2,3],r:.55}};
 const cargaDe=p=>{const c=CARGA[G.w];return c&&p.cg>0?clamp(p.cg/c.t,0,1):0};
@@ -46,7 +46,7 @@ function passoCarga(dt,mira){const p=G.p,c=CARGA[G.w];p.recT=Math.max(0,(p.recT|
  if(p.cg>0){const k=cargaDe(p);p.cg=0;fila.atq=0;p.recT=c.r/velAtq();atacar(mira,golpeCarga(k))}}
 Object.assign(SND,{puxa(){chia(.16,.16,500,1500,0,3)},cheia(){tom('triangle',1250,1280,.1,.14);tom('sine',2500,2500,.12,.05,.02)},solta(){tom('triangle',300,95,.12,.3);chia(.12,.5,2600,900)},sopro(){chia(.6,.75,260,1100,0,.7);tom('sawtooth',62,48,.5,.16)}});
 /* textos */
-Object.assign(WEAPONS.arco,{d:'Segure para puxar a corda e solte para atirar. Cheio, fere 7 vezes mais que um toque e atravessa 3.'});
+Object.assign(WEAPONS.arco,{d:'Segure para puxar a corda e solte para atirar. Cheio, fere 8 vezes mais que um toque e atravessa 3.'});
 Object.assign(WEAPONS.besta,{d:'Segure para armar. Demora mais que todas, e o virote cheio atravessa a fila inteira.'});
 Object.assign(WEAPONS.cajado,{d:'Segure para juntar mana na ponta. A esfera persegue o alvo e, cheia, explode.'});
 Object.assign(WEAPONS.sling,{d:'Segure para girar e solte a pedra. A carga mais rápida das armas de longe.'});

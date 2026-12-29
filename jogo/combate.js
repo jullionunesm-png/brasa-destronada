@@ -11,13 +11,15 @@ Object.assign(ARMAS,{
  sabre:[{mv:'corte',d:.17,h:.05,a:2,r:1.7,m:.66,e:1.5,v:6},{mv:'volta',d:.17,h:.05,a:2,r:1.7,m:.66,e:1.5,v:6},{mv:'sobe',d:.19,h:.06,a:1.5,r:1.85,m:.74,e:1.5,v:6},{mv:'corte',d:.17,h:.05,a:2,r:1.7,m:.66,e:1.5,v:6},{mv:'passa',d:.34,h:.08,a:3,r:2.05,m:1.45,e:5,v:19,b:1,f:1}],
  machado:[{mv:'corte',d:.35,h:.13,a:2.6,r:1.85,m:1.42,e:6,v:5},{mv:'volta',d:.35,h:.13,a:2.6,r:1.85,m:1.42,e:6,v:5},{mv:'chute',d:.26,h:.09,a:1.3,r:1.55,m:.75,e:9,v:7,at:.4},{mv:'salto',d:.58,h:.25,a:2.8,r:2.2,m:2.95,e:12,v:12,f:1,g:1,alt:.75}],
  foice:[{mv:'corte',d:.33,h:.11,a:4.2,r:2.3,m:1.2,e:3,v:4},{mv:'volta',d:.33,h:.11,a:4.2,r:2.3,m:1.2,e:3,v:4},{mv:'sobe',d:.32,h:.11,a:2.4,r:2.7,m:1.05,e:-7,v:1},{mv:'giro',d:.5,h:.15,a:7,r:2.5,m:2.1,e:8,v:5,f:1}]});
-/* lâminas rápidas: cada golpe demora mais e pesa mais (tempo, dano). Pedido do usuário */
-const LAMINA={tongs:[1.65,1.85],sabre:[1.4,1.52]};
-for(const w in LAMINA)ARMAS[w]=ARMAS[w].map(s=>({...s,d:s.d*LAMINA[w][0],h:s.h*LAMINA[w][0],m:s.m*LAMINA[w][1],e:s.e*1.3}));
+/* ritmo e peso por arma (tempo, dano, empurrão), pedidos do usuário: adagas e sabre lentos, machado muito lento, malho e espada longa mais fracos */
+const LAMINA={tongs:[1.65,1.85,1.3],sabre:[1.75,1.37,1.3],machado:[1.7,.88,1],sledge:[1,.9,1],espada:[1,.85,1]};
+const ritmoA=(s,t,d,e=1)=>({...s,d:s.d*t,h:s.h*t,...(s.hh?{hh:s.hh.map(x=>x*t)}:{}),m:s.m*d,e:s.e*e});
+for(const w in LAMINA)ARMAS[w]=ARMAS[w].map(s=>ritmoA(s,...LAMINA[w]));
 /* solte o botão um instante no meio do combo e bata de novo: sai este golpe no lugar */
 const PAUSA={poker:{mv:'salto',d:.5,h:.21,a:3,r:2.2,m:2.6,e:11,v:9,f:1,g:1,alt:.7},tongs:{mv:'passa',d:.4,h:.09,a:3,r:1.9,m:2.7,e:4,v:20,b:1,f:1},needle:{mv:'giro',d:.42,h:.13,a:7,r:2.4,m:2.1,e:8,v:4,f:1},
  sledge:{mv:'giro',d:.8,h:.24,hh:[.48],a:7,r:2.45,m:2.2,e:10,v:7,f:1,volta:2},bolt:{mv:'salto',d:.5,h:.2,a:7,r:2.3,m:2.5,e:9,v:12,b:1,f:1,g:1,alt:.9},espada:{mv:'giro',d:.56,h:.13,hh:[.32],a:7,r:2.15,m:1.4,e:6,v:7,f:1,volta:2},
  montante:{mv:'estoca',d:.52,h:.2,a:.6,r:3.6,m:3.6,e:10,v:12,p:1,f:1},sabre:{mv:'giro',d:.42,h:.09,hh:[.18,.27],a:7,r:1.85,m:.75,e:3,v:8,f:1,volta:2},machado:{mv:'giro',d:.68,h:.2,hh:[.4],a:7,r:2.05,m:1.8,e:8,v:9,f:1,volta:2},foice:{mv:'salto',d:.54,h:.22,a:3.6,r:2.7,m:2.8,e:-6,v:10,f:1,alt:.8}};
+for(const[w,t,d]of[['sabre',1.25,.9],['machado',1.7,.88],['sledge',1,.9],['espada',1,.85]])PAUSA[w]=ritmoA(PAUSA[w],t,d);
 /* bater saindo da esquiva: um golpe de entrada, com 30% a mais que o primeiro do combo */
 const ENTRA={poker:'passa',tongs:'cruz',needle:'passa',sledge:'sobe',bolt:'sobe',espada:'passa',montante:'passa',sabre:'sobe',machado:'sobe',foice:'giro'};
 const GOLPE_E={};for(const w in ENTRA){const s=ARMAS[w][0];GOLPE_E[w]={...s,mv:ENTRA[w],p:0,d:s.d*1.15,m:s.m*1.3,r:s.r+.35,a:Math.max(2.4,s.a),v:14,e:s.e+2}}
@@ -53,13 +55,11 @@ function chocou(h){const p=G.p,s=h.src;if(p.est!=='atq'||h.b||h.cor==='rubro'||h
 function segurou(h){const p=G.p;if(p.est!=='contra'||p.t>.3||h.cor==='rubro'||h.cenario||p.sta<1)return false;p.sta--;p.staT=STA.pausa;const x=p.x,y=p.y,c=G.cadeia;ferir(h.dano*.4,h.src,h);if(p.est!=='morto'){G.cadeia=Math.max(0,c-1);p.est='contra';p.t=.18;texto(x,y-1.6,'BLOQUEIO','#9ae8ff',1.05);toca('metal');faiscas(x+Math.cos(p.ang)*.5,y+Math.sin(p.ang)*.5,12,['#fff','#9ae8ff'],6,p.ang)}return true}
 /* ================= SAÍDA 1 DO APARO: EXECUÇÃO ================= */
 function execucao(e){
- const p=G.p,a=angDe(p,e),perf=p.rip&&p.rip.perf,elo=p.rip&&p.rip.elo||0,queb=e.quebrada>0,tipo=EXEC[G.w]||'fura',X0=p.x,Y0=p.y;if(p.rip&&!elo)conta('exec');p.rip=null;p.est='exec';p.t=0;p.inv=.75;p.ang=a;p.vx=p.vy=0;p.at=null;p.ex=tipo;cancela(e);e.stun=Math.max(e.stun,.6);
- const total=forcaRip()*(queb?7:boss(e)?(perf?3.2:2.2):perf?6:4.2)*(elo?.75:1),cabe=(x,y)=>!soli(x-.25,y-.2)&&!soli(x+.25,y+.2)&&x>1.3&&x<W-1.3&&y>1.4&&y<H-1.3,vaiA=(x,y)=>{if(cabe(x,y)){p.x=x;p.y=y;return true}return false};
+ const p=G.p,a=angDe(p,e),perf=p.rip&&p.rip.perf,queb=e.quebrada>0,tipo=EXEC[G.w]||'fura',X0=p.x,Y0=p.y;if(p.rip)conta('exec');if(p.rip)p.ripCd=G.t+RIPCD;p.rip=null;p.est='exec';p.t=0;p.inv=.75;p.ang=a;p.vx=p.vy=0;p.at=null;p.ex=tipo;cancela(e);e.stun=Math.max(e.stun,.6);
+ const total=forcaRip()*(queb?7:boss(e)?(perf?3.2:2.2):perf?6:4.2),cabe=(x,y)=>!soli(x-.25,y-.2)&&!soli(x+.25,y+.2)&&x>1.3&&x<W-1.3&&y>1.4&&y<H-1.3,vaiA=(x,y)=>{if(cabe(x,y)){p.x=x;p.y=y;return true}return false};
  toca('saque');zoom=1.6;devagar(.35,.22);let fase=0;
  const fere=(k,ang,o={})=>{if(e.hp<=0)return;ferirInimigo(e,total*k,ang,'riposta',{crit:1,pesado:o.f,emp:o.f?12:1})},corta=(ang,r=1.6,d=.42)=>efeito({k:'talho',x:e.x,y:e.y-.2,ang,r:e.r*2+r,d}),forte=()=>{para(.13);treme(.65);aber=.5;toca('execucao');if(queb)e.executada=1;G.combo+=3;G.combT=3.2;calor(1)};
- const fim=t=>{if(p.t<=t)return;p.est='livre';p.t=0;p.exec=null;p.ex=null;p.ultT=G.t;
-  /* derrubou: dá para emendar no próximo que estiver perto */
-  if(e.hp<=0&&elo<3){const q=porPerto().find(o=>dist(o,p)<5.5&&!boss(o)&&o.k!=='selo');if(q){p.rip={src:q,t:.65,elo:elo+1};texto(p.x,p.y-1.35,'EMENDA '+(elo+1),'#ffe27a',1.05)}}};
+ const fim=t=>{if(p.t<=t)return;p.est='livre';p.t=0;p.exec=null;p.ex=null;p.ultT=G.t};
  if(tipo==='fura')p.exec=()=>{const q=Math.min(1,p.t/.1),X=e.x+Math.cos(a)*(e.r+.95),Y=e.y+Math.sin(a)*(e.r+.95);if(fase===0){p.x=X0+(X-X0)*q;p.y=Y0+(Y-Y0)*q;if(q>=1){fase=1;if(!vaiA(X,Y)){p.x=e.x-Math.cos(a)*(e.r+.7);p.y=e.y-Math.sin(a)*(e.r+.7);if(soli(p.x,p.y)){p.x=X0;p.y=Y0}}
    efeito({k:'risco',x:X0,y:Y0,X:p.x,Y:p.y,c:'#fff',d:.4});corta(a+rnd(-.4,.4));forte();fere(1,a,{f:1})}}fim(.34)};
  if(tipo==='esmaga')p.exec=()=>{const T=.17,q=Math.min(1,p.t/T),X=e.x-Math.cos(a)*(e.r+.75),Y=e.y-Math.sin(a)*(e.r+.75);p.pulo=Math.sin(q*3.14)*1.25;if(fase===0){p.x=X0+(X-X0)*q;p.y=Y0+(Y-Y0)*q;if(q>=1){fase=1;p.pulo=0;if(soli(p.x,p.y)){p.x=X0;p.y=Y0}forte();treme(.5);efeito({k:'rastro',mv:'salto',src:p,ang:a,a:3,r:2.4,lado:1,f:1,n:1,d:.26});mancha(e.x,e.y,'racha');onda(e.x,e.y,2.8,'#ffd98a',.4);faiscas(e.x,e.y,26,['#fff','#ffd98a','#a08a70'],9);
@@ -83,14 +83,14 @@ const MOVS=['corte','volta','sobe','alto','estoca','passa','salto','cruz','chute
 for(const m of MOVS){if(!GOLPE[m+'01'])GOLPE[m+'01']=meioP(GOLPE[m+0],GOLPE[m+1]);if(!GOLPE[m+'12'])GOLPE[m+'12']=meioP(GOLPE[m+1],GOLPE[m+2])}
 const LONGE=()=>ARMAS[G.w][0].t!==undefined, girou=p=>{const s=p.at.s;return clamp((p.t*p.at.v-s.h*.55)/(s.d*.74-s.h*.55),0,1)};
 /* pose do herói neste instante: o acerto cai sempre na pose do meio */
-function quadroH(p){if(p.cg>0&&p.est==='livre')return'estoca0';if(p.at){const s=p.at.s,u=p.t*p.at.v,h=s.h;if(s.t!==undefined)return u<h*.9?'estoca0':'estoca1';if(s.mv==='giro'){const k=girou(p);return k<=0?'giro0':k<1?'giro1':'giro2'}
+function quadroH(p){if(p.cg>0&&p.est==='livre'){const k=cargaDe(p);return'q'+(k<.34?0:k<1?1:2)+(mexe()&&Math.hypot(p.vx||0,p.vy||0)>.6?((p.anda*.9*4|0)%4)*2:'s')}if(p.at){const s=p.at.s,u=p.t*p.at.v,h=s.h;if(s.t!==undefined)return u<h*.9?'estoca0':'estoca1';if(s.mv==='giro'){const k=girou(p);return k<=0?'giro0':k<1?'giro1':'giro2'}
   let k=u<h*.6?'0':u<h*.92?'01':u<h+.045?'1':u<h+.1?'12':'2';if(IN.toque&&k.length>1)k=k[0];return s.mv+k}
  if(p.est==='contra')return p.reb>0?'rebate':'contra';if(p.est==='exec'){const x=p.ex;if(x==='tiro')return p.t<.1?'estoca0':'estoca1';if(x==='esmaga')return p.t<.13?'salto0':p.t<.3?'salto1':'salto2';if(x==='retalha')return p.t<.07?'corte0':p.t<.15?'corte1':p.t<.23?'volta1':p.t<.32?'corte1':'corte2';return p.t<.07?'passa0':p.t<.12?'passa1':'passa2'}
  if(p.est==='dor')return'recua';if(!mexe())return'r0';if(p.est==='esq')return'desliza';if(Math.hypot(p.vx||0,p.vy||0)>.6)return'a'+((p.anda*.72*8|0)%8+8)%8;return'r'+((tR*1.4|0)%2)}
 /* o giro troca de direção em vez de pose: oito lados já prontos dão a volta inteira */
 const direcaoH=p=>{if(!p.at)return dir8(p.f);const s=p.at.s;let a=p.at.ang;if(s.mv==='giro')a+=girou(p)*TAU*(s.volta||1);return dir8([Math.cos(a),Math.sin(a)])};
 /* poses que a arma atual usa, das mais importantes para as do meio do caminho */
-function quadrosH(){const A=['r0','r1','a0','a1','a2','a3','a4','a5','a6','a7','contra','rebate','desliza','recua'],x=EXEC[G.w]||'fura';if(LONGE())return[...A,'estoca0','estoca1'];
+function quadrosH(){const A=['r0','r1','a0','a1','a2','a3','a4','a5','a6','a7','contra','rebate','desliza','recua'],x=EXEC[G.w]||'fura';if(LONGE())return[...A,'estoca0','estoca1',...[0,1,2].flatMap(k=>['s',0,2,4,6].map(n=>'q'+k+n))];
  const M=new Set([...ARMAS[G.w],PAUSA[G.w],GOLPE_E[G.w]].map(s=>s.mv).concat(x==='fura'?'passa':x==='esmaga'?'salto':['corte','volta'])),L=[...M];return[...A,...L.flatMap(m=>[m+0,m+1,m+2]),...(IN.toque?[]:L.filter(m=>m!=='giro').flatMap(m=>[m+'01',m+'12']))]}
 const baseH=q=>/^[a-z]+(01|12)$/.test(q)?q.slice(0,-1):q;
 /* ================= RASTROS ================= */
@@ -105,8 +105,16 @@ function desRastro(f,q){const p=f.src,X=p.x,Y=p.y-.15-(p.pulo||0)*.6,c=corH(),al
  else if(f.p){const L=f.r*C*Math.min(1,q*3),s=1-q;g.save();g.translate(X*C,Y*C);g.rotate(f.ang);g.globalCompositeOperation='lighter';g.globalAlpha=s;poly([[C*.3,-C*.13*s],[L,0],[C*.3,C*.13*s]],c);poly([[C*.4,-C*.05*s],[L*1.05,0],[C*.4,C*.05*s]],'#fff');g.lineCap='round';g.strokeStyle=c;g.lineWidth=C*.02;for(const k of[-.24,.24]){g.beginPath();g.moveTo(L*.35+L*q*.3,k*C);g.lineTo(L*(.7+q*.2),k*C*.7);g.stroke()}g.restore()}
  else lamina(X,Y,f.ang,Math.min(6.2,f.a),f.r,q,f.lado,c,al,esp);
  luz(p.x+Math.cos(f.ang),p.y+Math.sin(f.ang),2.2,c,.7*(1-q))}
-/* balanço do corpo durante o golpe: avança no acerto, assenta no fim, sobe no salto */
-function balancoH(p,o){if(p.at){const s=p.at.s,u=p.t*p.at.v,k=u<s.h?-.35*Math.sin(u/s.h*3.14):Math.sin(Math.min(1,(u-s.h)/(s.d-s.h))*3.14);o.dx+=Math.cos(p.at.ang)*.13*k;o.dy+=Math.sin(p.at.ang)*.09*k;o.rot+=Math.cos(p.at.ang)*.05*k;if(s.alt&&u<s.h)o.dy-=Math.sin(u/s.h*3.14)*s.alt;if(s.alt&&u>=s.h){const z=Math.max(0,1-(u-s.h)/.14);o.sy-=.1*z;o.sx+=.08*z}}
+/* balanço do corpo: recua e agacha antes do golpe, estica no acerto, assenta passando um pouco do ponto. Arma pesada mexe mais */
+function balancoH(p,o){const W_=PESO[G.w]||1;
+ if(p.at){const s=p.at.s,u=p.t*p.at.v,h=s.h,cx=Math.cos(p.at.ang),cy=Math.sin(p.at.ang),alto=s.mv==='alto'||s.mv==='salto',estoca=s.mv==='estoca'||s.mv==='passa';let k,sx=0,sy=0,rot=0;
+  if(u<h){const a=u/h,r=Math.sin(a*1.5708);k=-.7*r;/* preparo */if(alto){sy=.07*r;sx=-.04*r}else{sy=-.07*r;sx=.05*r}rot=-.09*r*(s.mv==='volta'?-1:1)}
+  else{const b=clamp((u-h)/Math.max(.01,s.d-h),0,1),soco=Math.exp(-b*7);k=1.35*soco+Math.sin(b*3.14)*.35-.12*Math.sin(b*6.28)*(1-b);/* acerto e assentamento */
+   if(estoca){sx=.13*soco*Math.abs(cx)-.06*soco*Math.abs(cy);sy=.13*soco*Math.abs(cy)-.06*soco*Math.abs(cx)}else if(alto){sy=-.14*soco;sx=.11*soco}else{sx=.08*soco;sy=-.04*soco}rot=.13*soco*(s.mv==='volta'?-1:1)}
+  o.dx+=cx*.15*k*W_;o.dy+=cy*.1*k*W_;o.rot+=(cx*.05*k+(still?0:rot))*W_;if(!still){o.sx+=sx*W_;o.sy+=sy*W_}
+  if(s.mv==='giro'&&!still){const q=girou(p);o.dy-=Math.sin(q*3.14)*.16*W_}
+  if(s.alt&&u<h)o.dy-=Math.sin(u/h*3.14)*s.alt;if(s.alt&&u>=h){const z=Math.max(0,1-(u-h)/.14);o.sy-=.1*z;o.sx+=.08*z}}
+ else if(p.cg>0&&p.est==='livre'){const k=cargaDe(p),t=k>=1&&!still?Math.sin(tR*47)*.018:0;o.dx-=Math.cos(p.ang)*.14*k-t;o.dy-=Math.sin(p.ang)*.09*k;o.rot-=Math.cos(p.ang)*.07*k;if(!still){o.sy-=.05*k;o.sx+=.03*k}}
  if(p.est==='exec'&&p.pulo>0)o.dy-=p.pulo;if(p.est==='contra'&&p.reb>0){const z=p.reb/.24;o.dx-=Math.cos(p.ang)*.12*z;o.dy-=Math.sin(p.ang)*.08*z;o.rot-=Math.cos(p.ang)*.09*z}}
 /* inimigo que levou: o corpo cede na direção do golpe e volta; aparado, cede bem mais */
 function cedeI(e){let r=0;if(e.levou){const t=G.t-e.levou;if(t<.3)r+=(e.fdx||0)*(e.flz>1?.24:.13)*Math.exp(-t*11)*Math.cos(t*20)}if(e.recuo){const t=G.t-e.recuo;if(t<.55)r+=(e.fdx||0)*.34*Math.exp(-t*5)*Math.cos(t*8)}return boss(e)?r*.4:r}
