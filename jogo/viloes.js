@@ -19,7 +19,7 @@ const noAbrigo=(s,p)=>s.r?dist(s,p)<s.r:s.P?false:p.x>s.x0&&p.x<s.x1&&p.y>s.y0&&
 /* quanto falta andar até o abrigo mais perto: se não dá tempo, o golpe espera (e quem o lança também) */
 const faltaA=marca=>marca.reduce((m,s)=>s.P?0:Math.min(m,s.r?dist(s,G.p)-s.r*.6:Math.hypot(Math.max(0,s.x0+.5-G.p.x,G.p.x-s.x1+.5),Math.max(0,s.y0+.5-G.p.y,G.p.y-s.y1+.5))),99);
 const sala=(e,marca,tel,o={})=>{const a=Math.max(0,faltaA(marca)/4.4+.55-tel);e.atraso=(e.atraso||0)+a;return av(e,{forma:'sala',x:W/2,y:H/2,marca,salvo:p=>marca.some(s=>noAbrigo(s,p)),tel,dur:.16,cor:'rubro',eco:'area',mudo:1,solto:1,bate:()=>{treme(.4);toca('n');clarao=Math.max(clarao,.08)},...o,tel:tel+a})};
-const recebe=(m=.7)=>atingir({dano:harm(m),cor:'rubro',cenario:1});
+const recebe=(m=.7)=>atingir({dano:harm(m)*CHD(),cor:'rubro',cenario:1});
 const cristalBala=(x,y,a,v,o={})=>bala({src:vilaoM(),x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,...o});
 const devolve=(o,m=1.6)=>{const e=vilaoM();if(!e)return;const a=angDe(o,e);G.balas.push({heroi:1,x:o.x,y:o.y,vx:Math.cos(a)*14,vy:Math.sin(a)*14,r:.3,dano:danoArma()*m,vida:2,c:'#ffe27a',poder:1,teleguia:e,emp:4})};
 const PERG=[['Quantos meses durava o inverno?',['Três','Seis','Doze']],['Quem mandou acabar com o inverno?',['O rei','A Rainha','A lua']],['O que rachou no dia do decreto?',['O sino','A ponte','O mar']],['Quantas cartas o almirante escreveu?',['Três','Uma','Dez']],['O que some quando alguém diz o nome dele?',['O silêncio','O rei','O frio']],['O que anda o dia todo e não tem pés?',['O tempo','A porta','A mesa']],['O que fica maior quanto mais se tira dele?',['O buraco','O pão','O trono']],['Quem ficou do lado de fora na noite do cerco?',['O povo da neve','A guarda','O barão']]];

@@ -16,7 +16,7 @@ const WEAPONS={
  bolt:{n:'Lança-raio',d:'Cada golpe é um bote que atravessa o alvo.',c:'#ff8a1f'},
  sling:{n:'Funda',d:'Atira fagulhas de magia de longe. Fraca de perto.',c:'#7a4a1e'},
  bellows:{n:'Cospe-fogo',d:'Jato de fogo curto que queima quem estiver na frente.',c:'#7a4a1e'}};
-/* caminho de cada arma: nível 1 = +30 de dano, nível 2 = especial, nível 3 = +30 de dano */
+/* caminho de cada arma: nível 1 = +24 de dano, nível 2 = especial, nível 3 = +30 de dano */
 const UP={poker:'o golpe final gira e atinge em volta',tongs:'o quinto golpe explode',needle:'costas causam dano quíntuplo',sledge:'cada golpe solta uma onda de choque',bolt:'atravessar dá um escudo (máx. 2)',sling:'atira três fagulhas de uma vez',bellows:'o jato alcança mais longe'};
 const FAM={raio:{n:'Raio',c:'#ffd21f'},lasca:{n:'Lascas',c:'#ffc46a'},aliado:{n:'Fogo',c:'#ff8a3a'},crosta:{n:'Crosta',c:'#ffb070'},torre:{n:'Torres',c:'#6b95ff'},forja:{n:'Forja',c:'#ff6a3a'},evento:{n:'Encontro',c:'#b08bff'},sangue:{n:'Sangue',c:'#ff2e5f'},santuario:{n:'Santuário',c:'#2ff3ff'},secreta:{n:'Secreta',c:'#9d8bff'},loja:{n:'Loja',c:'#2fe08a'},fonte:{n:'Descanso',c:'#d97bff'},chefe:{n:'Chefe',c:'#3fc3ff'},gelo:{n:'Gelo',c:'#7fe0ff'},veneno:{n:'Veneno',c:'#a6ff3a'},tempo:{n:'Tempo',c:'#b9a0ff'},sombra:{n:'Sombra',c:'#9d6bff'},ima:{n:'Ímã',c:'#6b95ff'}};
 /* cartas de atributo: poucas, diretas e com número. Os poderes também vêm em cartas ('p:chave') e as fusões também ('f:chave') */
@@ -37,7 +37,7 @@ const CARDS={
 /* personagens: o conteúdo está em herois.js */
 /* antes: aparência, só mudava as cores e os enfeites da panela, não dá vantagem */
 const CLASSES={};
-const ATTR={for:['Força','+30 de dano por golpe de arma.','forja'],vig:['Vigor','+20 de vida máxima e cura 40.','fonte'],mag:['Centelha','Poderes mais fortes e um pouco mais de mana máxima.','raio'],san:['Sangue','Sangramento dura mais e poções de vida caem mais.','sangue'],agi:['Reflexo','Janela de contra-ataque maior, você corre mais e a esquiva volta mais cedo.','lasca']};
+const ATTR={for:['Força','+24 de dano por golpe de arma.','forja'],vig:['Vigor','+20 de vida máxima e cura 40.','fonte'],mag:['Centelha','Poderes mais fortes e um pouco mais de mana máxima.','raio'],san:['Sangue','Sangramento dura mais e poções de vida caem mais.','sangue'],agi:['Reflexo','Janela de contra-ataque maior, você corre mais e a esquiva volta mais cedo.','lasca']};
 const POW={
  relampago:{n:'Relâmpago',f:'raio',c:4,h:0,d:'Raios caem nos 3 inimigos mais próximos. Eletriza.'},
  passo:{n:'Passo-trovão',f:'raio',c:2,h:0,d:'Bote elétrico longo. O caminho fica eletrificado por 2 segundos.'},
@@ -138,7 +138,7 @@ const FORCA_P={relampago:[7.5,1],pacto:[0,0],cometa:[11.3,5.9],lancagelo:[6,1],s
 const BASE=Object.keys(POW).filter(k=>!POW[k].de), FUSOES=Object.keys(POW).filter(k=>POW[k].de), NMAX=6;
 const RELICS={
  coracao:['Coração de ferrugem','Poções de vida curam o dobro.','fonte'],bobina:['Bobina','Enche um pouco de mana a cada 4 segundos.','raio'],presa:['Presa','A cura a cada 5 inimigos derrotados passa de 20 para 40.','sangue'],
- bigorna:['Bigorna de bolso','+30 de dano com arma.','forja'],ampulheta:['Ampulheta','Janela de contra-ataque 30 ms maior.','secreta'],pena:['Diário','+1 de experiência por inimigo.','evento'],espelho:['Caco de espelho','A resposta ao aparo causa +50%.','crosta']};
+ bigorna:['Bigorna de bolso','+24 de dano com arma.','forja'],ampulheta:['Ampulheta','Janela de contra-ataque 30 ms maior.','secreta'],pena:['Diário','+1 de experiência por inimigo.','evento'],espelho:['Caco de espelho','A resposta ao aparo causa +50%.','crosta']};
 const AFF={raio:'a cada 5 segundos cai um raio',sangue:'limpar uma sala cura 20',lasca:'seus acertos soltam lascas teleguiadas',aliado:'golpes de arma queimam',crosta:'+1 escudo por sala',torre:'cada sala começa com uma torre, e torres alcançam tudo',gelo:'a cada 7 segundos congela o mais próximo',veneno:'inimigos chegam envenenados',tempo:'esquiva perfeita deixa o mundo lento por mais tempo',sombra:'esquiva perfeita dá um escudo',ima:'+20 moedas por inimigo'};
 const FOES={
  guarda:{n:'Guarda',hp:4,g:2},arqueiro:{n:'Arqueiro',hp:3,g:3},bomba:{n:'Bombardeiro',hp:3,g:3},
@@ -154,13 +154,14 @@ const FOES={
  leviata:{n:'Leviatã das Marés',hp:60,g:40,s:2,boss:1},cronarca:{n:'Cronarca',hp:60,g:40,s:2,boss:1},mainframe:{n:'A Voz',hp:60,g:40,s:2,boss:1},
  matriarca:{n:'A Matriarca',hp:42,g:35,s:2,boss:1},colosso:{n:'Colosso da Prensa',hp:50,g:35,s:2,boss:1},
  reflexo:{n:'Reflexo',hp:30,g:30,boss:1},
- sino:{n:'Sino de Gelo',hp:28,g:20,s:2,boss:1},rainha:{n:'Rainha Geada',hp:58,g:40,s:2,boss:1},cerbero:{n:'Cérbero',hp:60,g:40,s:2,boss:1},lucifer:{n:'Lúcifer',hp:66,g:40,s:2,boss:1}};
+ sino:{n:'Sino de Gelo',hp:28,g:20,s:2,boss:1},rainha:{n:'Rainha Geada',hp:58,g:40,s:2,boss:1},cerbero:{n:'Cérbero',hp:60,g:40,s:2,boss:1},lucifer:{n:'Lúcifer',hp:56,g:40,s:2,boss:1}};
 const META=[
  [['m_hp','Sangue real','+20 de vida máxima',5],['m_gold','Tributo','Inimigos soltam 15% mais moedas',4],['m_sorte','Bom presságio','+10% de sorte: itens e poderes raros aparecem mais',6],['m_vende','Barganha','Seus itens vendem por 25% a mais',6]],
- [['m_dmg','Aço temperado','+30 de dano',14],['m_sta','Fôlego','+1 de stamina',12],['m_brasa','Mente cheia','Começa com a mana cheia',12]],
+ [['m_dmg','Aço temperado','+24 de dano',14],['m_sta','Fôlego','+1 de stamina',12],['m_brasa','Mente cheia','Começa com a mana cheia',12]],
  [['m_rev','Reacender','Volta uma vez por partida',22],['m_item','Espólio','O primeiro vilão de cada partida solta um item épico ou melhor',20],['m_forja','Pedra de afiar','Começa com a arma no nível 1',20],['m_card','Dom antigo','Poderes e níveis de poder custam 15% menos',18]]];
 /* dureza: quanto os inimigos ficam acima do equilíbrio da v10. Medido com node testes/acao.js dureza */
 /* quanto os inimigos crescem por fase para acompanhar os itens: vida e dano (somam a 1.1 e 1.15) */
+const PESO_J={arma:.8,magia:1.12,mana:.42,vida:5}; /* v23.1, pedido do usuário: arma mais fraca, magia um pouco mais forte, bem menos mana por inimigo, menos vida no começo */
 const GANHO={vida:.018,dano:.034};
 const DURO={vida:1.25,dano:1.23,fim:.55,pausa:.85,juntos:1}; /* fim: dano que entra aos poucos entre as fases 13 e 37 */
 /* ================= CAMPANHA: 8 reinos x 5 fases ================= */
@@ -231,7 +232,7 @@ PHASES.forEach((p,i)=>{if(p.spec)FOES[p.key]={n:p.spec[0],s:2,boss:1};Object.ass
 /* atributo acima de 8 rende um terço */
 const bon=v=>v>8?8+Math.floor((v-8)/3):v;
 /* o que você leva ao começar numa fase avançada */
-const kit=i=>i?{pts:Math.round(Math.sqrt(4+9*i)-2),cards:Math.min(38,Math.round(i*1.3)),rel:Math.min(7,1+Math.floor(i/4)),up:Math.min(3,Math.ceil(i/2)),hp:Math.floor(i/5),}:{pts:0,cards:0,rel:0,up:0,hp:0};
+const kit=i=>i?{pts:Math.round(Math.sqrt(4+9*i)-2),cards:Math.min(38,Math.round(i*1.3)),rel:Math.min(7,1+Math.floor(i/4)),up:Math.min(3,Math.ceil(i/2)),hp:Math.floor(i/8),}:{pts:0,cards:0,rel:0,up:0,hp:0};
 /* encontros: um aliado por reino (0 a 7) e dois comuns */
 const save1=(c,f)=>()=>{G.gold-=c;f();G.res++;G.saved[realm()]=1;meta.npc[REALMS[realm()].npc]=1};
 const EVENTS=[

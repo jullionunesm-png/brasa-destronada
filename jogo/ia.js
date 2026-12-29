@@ -47,10 +47,12 @@ const IA={
  moto:{v:3.4,d:4,a:8,cd:1.5,r:.42,*f(e){yield*bote(e,{tel:.55,L:9,v:17,fim:.1});yield*bote(e,{tel:.38,L:9,v:17,fim:.4})}},
  hacker:{v:2.3,d:5.2,a:9,cd:2.4,*f(e){encara(e);yield .3;const a=rnd(0,TAU);for(let i=0;i<3;i++)av(e,{x:G.p.x+Math.cos(a+i*2.1)*1.2,y:G.p.y+Math.sin(a+i*2.1)*1.2,r:.95,tel:.75+i*.16,cor:'rubro',solto:1});yield .5;roda(e,8,5,{r:.15});yield .3}}};
 /* ================= NASCER E VIVER ================= */
+/* vida do inimigo comum, por cima de hm(): o usuário achou todos fracos. Ajudante de vilão ganha menos */
+const VIDA_C=1.9, vidaC=k=>k==='selo'?1:G.type==='chefe'?1.3:VIDA_C;
 function nascer(k,x,y,espera=.6){
  const f=FOES[k],b=f.boss,q=IA[k]||{},i=ph();
  if(x===undefined)for(let n=0;n<240;n++){x=1.5+R(W-2);y=1.5+R(H-3);if(!soli(x-.5,y-.4)&&!soli(x+.5,y+.4)&&!'^~g'.includes(tile(x,y))&&Math.hypot(x-G.p.x,y-G.p.y)>4.2&&(n>160||Math.hypot(x-G.p.x,y-G.p.y)<13)&&!G.foes.some(e=>dist(e,{x,y})<1))break}
- const hp=b?f.hp*tune.ehp/100*(20-i*.17)*DURO.vida*(1.1+GANHO.vida*ph())*DIF[op.dif][6]:Math.max(2,f.hp*tune.ehp/100*hm()*(mut('vidro')?.5:1)*DURO.vida*(1.1+GANHO.vida*ph())*DIF[op.dif][6]);
+ const hp=b?f.hp*tune.ehp/100*(20-i*.17)*(1-.38*clamp((ph()-16)/18,0,1))*(1+.15*aperto())*DURO.vida*(1.1+GANHO.vida*ph())*DIF[op.dif][6]:Math.max(2,f.hp*tune.ehp/100*hm()*vidaC(k)*(1+.2*aperto())*(mut('vidro')?.5:1)*DURO.vida*(1.1+GANHO.vida*ph())*DIF[op.dif][6]);
  const e={id:uid++,k,x,y,s:b?2:1,r:q.r||(b?(k==='reflexo'?.36:.9):.36),esc:b?(k==='reflexo'?1.05:ESCB):1.12,hp,max:hp,f:[0,1],vx:0,vy:0,kx:0,ky:0,stun:0,fz:0,sh:0,po:0,bl:0,qu:0,ps:0,pm:b?110+i*2.6:44,psT:0,cs:!b&&mut('casco')?1:0,cd:rnd(.5,1.4),co:null,esp:0,mov:null,nasce:espera,nasceT:espera,ar:0,voa:q.voa||0,cdE:0,flash:0,lanc:0,quebrada:0,imune:0,imu:0,dot:.5,giro:pick([-1,1]),giroT:rnd(1,3),anda:0,vel:1,fase:0};if(G.masm){const w=pesoM();e.hp=e.max=hp*(b?w.b:w.v);e.pm*=1+.3*(G.masm.n-1)}
  G.foes.push(e);if(!b){if(aff('veneno'))e.po=4}
  if(soG()){G.foes.pop();return e}/* no grupo, só quem lidera põe inimigo na sala */
@@ -73,12 +75,12 @@ function inimigo(e,dt){
  if(G.p.est==='morto'||G.limpa){return}
  if(e.k==='selo')return;
  if(b&&!e.co&&ordemChefe(e))return;
- if(e.co){e.esp-=dt;for(let n=0;e.esp<=0&&e.co&&n<8;n++){const q=e.co.next();if(q.done){e.co=null;e.mov=null;e.ar=0;e.some=0;e.gira=0;e.cd=(b?(e.cdB||.6)*rt(e):(IA[e.k].cd+rnd(0,.7))*rt(e)*(e.el==='veloz'?.3:1))*DURO.pausa}else {e.esp+=(q.value+(e.atraso||0))*rt(e);e.atraso=0}if(e.hp<=0)return}if(e.mov)e.mov(dt);e.vx=e.vy=0;return}
+ if(e.co){e.esp-=dt;for(let n=0;e.esp<=0&&e.co&&n<8;n++){const q=e.co.next();if(q.done){e.co=null;e.mov=null;e.ar=0;e.some=0;e.gira=0;e.cd=(b?(e.cdB||.6)*(1-.5*aperto())*rt(e):(IA[e.k].cd+rnd(0,.7))*(1-.35*aperto())*rt(e)*(e.el==='veloz'?.3:1))*DURO.pausa}else {e.esp+=(q.value+(e.atraso||0))*rt(e);e.atraso=0}if(e.hp<=0)return}if(e.mov)e.mov(dt);e.vx=e.vy=0;return}
  if(e.prov>0)e.prov-=dt;if(G.p.veu>0&&!(b&&G.p.veu<1.9)){/* não vê ninguém: anda à toa */e.cd=Math.max(e.cd,.45);if((e.giroT-=dt)<0){e.giroT=rnd(.8,1.8);e.toa=rnd(0,TAU)}const k=1-Math.exp(-5*dt);e.vx+=(Math.cos(e.toa||0)*1.1-e.vx)*k;e.vy+=(Math.sin(e.toa||0)*1.1-e.vy)*k;if(anda(e,e.vx*dt,e.vy*dt,e.voa))e.toa=rnd(0,TAU);e.anda+=Math.hypot(e.vx,e.vy)*dt;return}
  if(e.sl>0){e.sl-=dt;dt*=b?.75:.5} /* lentidão: só o andar e a espera */
  e.cd-=dt;const A=b?almaDe(e):null,q=IA[e.k]||(A?{v:2.5*(A.v||1),a:3,d:A.d}:{v:2.2,a:3}),p=G.p,d=dist(e,p)-(b?e.r*.5:0);encara(e);
  if(b){if(e.cd<=0){e.co=ataqueChefe(e);e.esp=0;return}}
- else if(e.cd<=0&&d<q.a+e.r&&(e.voa||veLimpo(e,p)||q.pula)){const n=G.foes.filter(o=>o.co).length;if(n<2+(ph()>9)+(ph()>24)+(G.room>4?DURO.juntos:0)||e.el){e.co=q.f(e);e.esp=0;return}e.cd=.25}
+ else if(e.cd<=0&&d<q.a+e.r&&(e.voa||veLimpo(e,p)||q.pula)){const n=G.foes.filter(o=>o.co).length;if(n<2+(ph()>9||aperto()>0)+(G.masm&&aperto()>0?2:0)+(ph()>24)+(G.room>4?DURO.juntos:0)||e.el){e.co=q.f(e);e.esp=0;return}e.cd=.25}
  /* deslocamento: aproxima, mantém distância ou circula */
  if((e.giroT-=dt)<0){e.giroT=rnd(1,3);e.giro*=-1}
  let a=rumo(e),v=q.v*(e.el?1.12:1)*(mut('pressa')?1.12:1)*(b?1:e.quieto||1);const dd=q.d||(b?2.4:1.25);

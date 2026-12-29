@@ -10,7 +10,9 @@ let meta={ash:0,own:{},cls:'ardan',skin:{},tem:{},moedas:0,bag:[],eq:{},npc:{},m
 const OP0={dif:1,som:.8,mus:.55,tremor:1,flash:1,res:1440,fx:true,pix:0,numeros:true,mira:true,seta:true,maps:false,pag:true,cheia:true,contraste:false,vibra:true,deita:true,botoes:1,mini:1};
 let op={...OP0}, tune={ehp:100,edmg:1,all:false,jan:0};
 /* nome, texto, dano, janela, ritmo, corte final no dano, vida dos inimigos */
-const DIF=[['Brando','Menos dano e janela maior para o contra-ataque.',.6,.07,.8,.8,.88],['Normal','Como o jogo foi pensado.',1,0,1,.86,.92],['Infernal','Mais dano, inimigos mais rápidos, janela curta.',1.5,-.04,1.15,1,1]];
+/* quanto cada dificuldade paga em moedas, runas e experiência da masmorra; o segundo número entra na sorte dos itens */
+const PREMD=[[.7,-.08],[1,0],[1.7,.3]], premD=()=>PREMD[op.dif][0];
+const DIF=[['Brando','Menos dano e janela maior para o contra-ataque. Paga 30% menos moedas e runas.',.6,.07,.8,.8,.88],['Normal','Difícil desde a primeira fase.',1,0,1,.86,.92],['Infernal','Mais dano, inimigos mais rápidos, janela curta. Paga 70% mais moedas e runas, e os itens vêm melhores.',1.5,-.04,1.15,1,1]];
 try{const s=JSON.parse(localStorage.getItem('brasa1'));if(s){Object.assign(meta,s.meta);if(s.meta&&!s.meta.mv){meta.wmax=Math.min(4,meta.wmax||0)*5;meta.start=Math.min(4,meta.start||0)*5;meta.mv=2}if((s.meta?.mv||2)<3){/* v14: a panela virou um dos personagens, com as outras duas como roupa */const i=['trovejante','hemomante','ferreiro'].indexOf(meta.cls);if(i>=0){meta.skin={trovejante:i};meta.cls='ardan'}meta.mv=3}Object.assign(op,s.op);if((meta.pv|0)<16){meta.pv=16;op.pix=0}
 if(meta.pv<17){meta.pv=17;op.res=Math.max(op.res,1440)}if(!s.op&&s.tune&&s.tune.maps)op.maps=true}}catch{}
 /* até a v11 o corte automático de resolução ficava salvo e deixava tudo embaçado para sempre: desfaz uma vez */
@@ -22,14 +24,14 @@ const ehChefe=n=>n>0&&n%4===0&&n<=ROOMS, boss=e=>!!FOES[e.k].boss;
 const hm=()=>{const n=G.room-1;return(1+.036*n+.0006*n*n)*1.9}, gr=()=>Math.floor(ph()/13);
 /* o dano pode ser quebrado: a sobra fica em G.resto e entra no próximo golpe */
 const harm=k=>{const d=(tune.edmg*(1+(ph()+4)/12))*(k||1)*DIF[op.dif][2];return tune.edmg?Math.max(1,Math.round(d))*(DURO.dano+DURO.fim*clamp((ph()-12)/24,0,1))*(1.15+GANHO.dano*ph())*DIF[op.dif][5]*(G.sup==='fragil'?1.5:1)*(G.masm?pesoM().d:1):0};
-const ritmo=()=>(1-.0045*ph())*(mut('pressa')?.8:1)/DIF[op.dif][4]; /* duração dos avisos */
+const ritmo=()=>(1-.0045*ph())*(mut('pressa')?.8:1)*(1-.12*aperto())/DIF[op.dif][4]; /* duração dos avisos */
 const grau=()=>Math.min(5,Math.floor(G.combo/10)), /* brasa: a reserva vai de 1.000 no nível 1 a 10.000 no nível 40. Custo dos poderes e ganho acompanham o nível em CAL; a reserva cresce mais depressa que os dois */
  LVMAX=40, enBase=()=>1000+9000*(Math.min(LVMAX,G.lv)-1)/(LVMAX-1), CAL=()=>Math.pow(enBase()/1000,.7), enMax=()=>Math.min(10000,Math.round((enBase()*(1+.015*bon(G.at.mag)+.15*has('calor'))+eq('brasamax'))/10)*10);
 /* quanto um poder custa agora: a força dele (POW.c), o nível dele e o nível do herói */
 const custoP=(k,l=1)=>Math.min(enMax(),Math.round(POW[k].c*CAL()*(1+.12*(l-1))/10)*10);
 /* afinidade: some 3 níveis de poder da mesma família (fusão conta para as duas) */
 const famN=f=>G.pow.reduce((s,p)=>s+(POW[p.k].f===f||POW[p.k].f2===f?p.l:0),0), aff=f=>famN(f)>=3;
-const danoArma=()=>(2+bon(G.at.for)+(G.rage>0?2:0)+(rl('bigorna')?1:0)+(meta.own.m_dmg?1:0)+(G.up>0?1:0)+(G.up>2?1:0))*(1+.15*has('ataque'))*(1+eq('forca')/100)*armaRar()*(G.sup==='fragil'?1.5:1);
+const danoArma=()=>PESO_J.arma*(2+bon(G.at.for)+(G.rage>0?2:0)+(rl('bigorna')?1:0)+(meta.own.m_dmg?1:0)+(G.up>0?1:0)+(G.up>2?1:0))*(1+.15*has('ataque'))*(1+eq('forca')/100)*armaRar()*(G.sup==='fragil'?1.5:1);
 const need=()=>G.lv>=LVMAX?Infinity:3+G.lv*3.2;
 /* ================= SAÍDA PARA A CENA: a lógica só empurra efeitos, quem desenha é cena.js ================= */
 let fx=[], bits=[], trauma=0, aber=0, parada=0, lento={f:1,t:0}, clarao=0, zoom=0, avisoTxt={t:'',a:0}, faixa=null, agenda=[];
@@ -49,7 +51,7 @@ const quer=a=>{if(fila[a]>0){fila[a]=0;return true}return false};
 function lerEixos(){let x=(seg.dir?1:0)-(seg.esq?1:0)+(IN.gx||0),y=(seg.baixo?1:0)-(seg.cima?1:0)+(IN.gy||0);const m=Math.hypot(x,y);if(m>1){x/=m;y/=m}IN.x=x;IN.y=y;if(emG()&&(G.scr||pausado)){IN.x=IN.y=0;for(const k in fila)fila[k]=0;for(const k in seg)seg[k]=0}}
 /* ================= PARTIDA ================= */
 function novaPartida(M){
- const W0=M?MASM[M.D].F:op.maps||tune.all||meta.start<=meta.wmax?meta.start:0,S0=kit(W0),hp=6+(meta.own.m_hp?1:0)+S0.hp;
+ const W0=M?MASM[M.D].F:op.maps||tune.all||meta.start<=meta.wmax?meta.start:0,S0=kit(W0),hp=PESO_J.vida+(meta.own.m_hp?1:0)+S0.hp;
  G={room:W0*4,saved:{},bonus:0,quente:1,v:15,lvP:0,pch:null,semente:0,feitas:[],achadas:[],usados:[],area:0,ini:undefined,espera:0,ponto:null,mis:[],prem:[],mfeitas:[],ultNpc:'',tf:0,tfF:-1,obj:null,npcs:[],sup:null,gaiola:null,perto:null,t0:0,dor:0,type:'inicio',t:0,hp,max:hp,get gold(){return meta.moedas},set gold(v){meta.moedas=Math.round(v)},cards:{},w:'poker',p:null,foes:[],allies:[],golpes:[],balas:[],itens:[],objs:[],poças:[],map:[],ondas:[],shield:0,shards:0,hits:0,vh:0,portas:null,scr:null,offer:null,fen:0,man:0,hist:[],vento:null,combo:0,combT:0,best:0,foco:0,cadeia:0,cadT:0,melhorCadeia:0,aparos:0,ecos:[],viva:0,cls:meta.cls,at:{for:0,vig:0,mag:0,san:0,agi:0},lv:1,xp:0,pts:0,pow:[],rel:[],en:0,tok:0,eqV:0,seca:0,fal:{},rage:0,up:meta.own.m_forja?1:0,ev:0,rev:meta.own.m_rev?1:0,kills:0,ash:0,res:0,crias:0,torres:0,vl:0,resto:0,troca:null};
  if(M){G.masm=M;G.semente=M.s;G.room=0;G.ini=0;mundo=null}
  if(W0){G.pts=S0.pts;G.lv=Math.min(LVMAX,1+S0.pts);G.up=Math.max(G.up,S0.up);G.rel=shuf(Object.keys(RELICS)).slice(0,S0.rel);for(let i=0;i<S0.cards;i++){const o=Object.keys(CARDS).filter(k=>okCarta(k)&&k!=='cura');if(o.length)take(pick(o))}}
@@ -113,7 +115,7 @@ function ondasDe(n){if(G.masm)return ondasMasm();const p=PH(),k=(n-1)%4,i=ph(),v
 /* sorteia uma raridade de poder; a sorte e as fases avançadas puxam para as melhores */
 const sorteDe=()=>eq('sorte')/100+(meta.own.m_sorte?.1:0);
 function rolaPeso(L,peso){let s=0;for(const x of L)s+=peso(x);let v=Math.random()*s;for(const x of L)if((v-=peso(x))<=0)return x;return L[L.length-1]}
-const chanceR=(r,k='q',extra=0)=>{const w=i=>(RAR[i][k]||0)*Math.pow(1+sorteDe()+ph()*.008+extra,i),s=RAR.reduce((a,_,i)=>a+w(i),0);return w(r)/s*100};
+const chanceR=(r,k='q',extra=0)=>{const w=i=>(RAR[i][k]||0)*Math.pow(1+PREMD[op.dif][1]+sorteDe()+ph()*.008+extra,i),s=RAR.reduce((a,_,i)=>a+w(i),0);return w(r)/s*100};
 /* n poderes: o primeiro é da família da sala; os outros puxam para o que completa uma fusão. A raridade decide qual sai */
 function sorteiaPoder(f,n,min=0){const o=[],ok=k=>okPoder(k)&&POW[k].r>=min&&!o.includes(k)&&!G.pow.some(p=>POW[p.k].de?.includes(k));for(let i=0;i<n;i++){const A=BASE.filter(ok),B=!i&&f&&(G.pow.length<4||R(100)<50)?A.filter(k=>POW[k].f===f):[],par=G.pow.flatMap(p=>pares(p.k).map(x=>x.par)).filter(k=>ok(k)&&!temPow(k)),L=B.length?B:par.length&&R(100)<40?par:G.pow.length>3&&R(100)<45?A.filter(temPow):A,Q=L.length?L:A;if(!Q.length)break;
  const q=rolaPeso([...new Set(Q.map(k=>POW[k].r))],r=>chanceR(r)),k=pick(Q.filter(k=>POW[k].r===q));o.push(k)}return o.map(k=>'p:'+k)}
@@ -172,7 +174,7 @@ function heroi(dt){
  /* mira: mouse, analógico direito ou direção do movimento */
  if(IN.x||IN.y)p.olha=Math.atan2(IN.y,IN.x);
  const mira=IN.ax||IN.ay?Math.atan2(IN.ay,IN.ax):IN.mouse&&typeof mundoDoMouse==='function'?mundoDoMouse():IN.toque&&!IN.controle?miraToque(p):p.olha;
- if(p.est!=='atq'&&p.est!=='exec'&&p.est!=='esq')p.ang=mira;passoFuncao(dt,mira);
+ if(p.est!=='atq'&&p.est!=='exec'&&p.est!=='esq')p.ang=mira;passoFuncao(dt,mira);for(const s of G.pow)if(s.cd>0)s.cd-=dt;
  /* ---- contra-ataque: vence qualquer estado, menos a esquiva em voo e a execução ---- */
  if(p.est!=='exec'&&p.est!=='dor'&&!(p.est==='esq'&&p.t<.1)&&!(p.est==='contra'&&p.t<.16)&&quer('contra')){
   if(p.rip&&p.rip.src){redemoinho();}
@@ -190,10 +192,11 @@ function heroi(dt){
  if(p.est!=='exec'&&p.est!=='dor'){for(let i=0;i<4;i++)if(quer('p'+i))poder(i,mira);if(quer('cura')&&G.tok&&G.hp<G.max){G.tok--;curar(1+(rl('coracao')?1:0))}}
  /* ---- ataque ---- */
  const podeAtq=p.est==='livre'||(p.est==='esq'&&p.t>.15)||(p.est==='contra'&&p.t>.12&&p.rip);
- if(podeAtq&&(fila.atq>0||seg.atq)){fila.atq=0;
+ if(podeAtq&&(fila.atq>0||seg.atq)){
   const q=p.rip&&p.rip.src&&p.rip.src.hp>0?p.rip.src:G.foes.find(e=>e.quebrada>0&&e.hp>0&&dist(e,p)<e.r+2.6&&!e.executada);
-  if(q)execucao(q);else atacar(mira)}
- let vx=0,vy=0,ac=16;const VM=(4.9+.05*bon(G.at.agi)+(G.viva>0?1:0))*(1+.05*has('veloz')+eq('corre')/100)*(p.lentoT>0?.5:1);
+  if(q){fila.atq=0;execucao(q)}else if(!CARGA[G.w]){fila.atq=0;atacar(mira)}}
+ passoCarga(dt,mira);
+ let vx=0,vy=0,ac=16;const VM=(4.9+.05*bon(G.at.agi)+(G.viva>0?1:0))*(1+.05*has('veloz')+eq('corre')/100)*(p.lentoT>0?.5:1)*(p.cg>0?.62:1);
  if(p.est==='livre'){vx=IN.x*VM;vy=IN.y*VM}
  if(p.est==='contra'){vx=IN.x*VM*.25;vy=IN.y*VM*.25;if(p.t>.3){p.est='livre';p.t=0}}
  if(p.est==='dor'){ac=5;if(p.t>.2){p.est='livre';p.t=0}}
@@ -215,7 +218,7 @@ function desprende(o,livre){for(let r=.1;r<3;r+=.15)for(let i=0;i<12;i++){const 
 /* o instante em que a arma acerta */
 function acertar(s,ang,i){
  const p=G.p,base=danoArma(),alc=(s.r||0)*(s.f&&G.up>1&&G.w==='poker'?1.25:1),arc=s.f&&G.up>1&&G.w==='poker'?7:s.a;
- if(s.t!==undefined){const n=s.s?1:s.t===3?3:G.up>1&&G.w==='sling'?3:G.up>1&&(G.w==='arco'||G.w==='cajado')?2:1;for(let k=0;k<n;k++){const a=ang+(k-(n-1)/2)*.17+(s.s?rnd(-.24,.24):0);const V=s.V||(s.s?8.5:15);G.balas.push({heroi:1,x:p.x+Math.cos(a)*.5,y:p.y+Math.sin(a)*.5-.1,vx:Math.cos(a)*V,vy:Math.sin(a)*V,r:s.rb||(s.s?.34:.17),dano:base*s.m,vida:s.vi||(s.s?(G.up>1?.5:.36):.75),c:s.c||'#a06bff',arma:1,emp:s.e,fura:s.fu??(s.s?3:s.f?2:0),fogo:s.s,f:s.f,des:s.des,boom:s.boom||(G.up>1&&G.w==='besta'?1.5:0),teleguia:s.tg?alvoPerto(p.x,p.y,9,a,1.4):null})}return}
+ if(s.t!==undefined){const n=s.n||1;for(let k=0;k<n;k++){const a=ang+(k-(n-1)/2)*.17+(s.s?rnd(-.24,.24):0);const V=s.V||(s.s?8.5:15);G.balas.push({heroi:1,x:p.x+Math.cos(a)*.5,y:p.y+Math.sin(a)*.5-.1,vx:Math.cos(a)*V,vy:Math.sin(a)*V,r:s.rb||(s.s?.34:.17),dano:base*s.m,vida:s.vi||.75,c:s.c||'#a06bff',arma:1,emp:s.e,fura:s.fu??(s.s?3:s.f?2:0),fogo:s.s,f:s.f,des:s.des,boom:s.boom||0,teleguia:s.tg?alvoPerto(p.x,p.y,9,a,1.4):null})}return}
  let n=0;for(const e of[...G.foes]){if(e.hp<=0||e.nasce>0)continue;const d=dist(p,e)-e.r;if(d>alc)continue;const a=angDe(p,e);if(arc<6.3&&d>.35&&Math.abs(difAng(a,ang))>arc/2+Math.atan2(e.r,Math.max(.5,d+e.r))*.7)continue;
   golpear(e,base*s.m,a,{pesado:s.f,emp:s.e});if(s.at&&e.hp>0&&!boss(e))tonteia(e,s.at);n++}
  for(const b of G.balas)if(!b.heroi&&b.cor==='ouro'&&Math.hypot(b.x-p.x,b.y-p.y)<alc*.8&&s.f&&Math.abs(difAng(angDe(p,b),ang))<arc/2){b.vida=0;faiscas(b.x,b.y,6,['#fff',b.c]);n++}
@@ -228,20 +231,21 @@ function acertar(s,ang,i){
 /* golpe de arma: aplica crítico, cartas e estados */
 function golpear(e,d,ang,o={}){
  const costas=!boss(e)&&!e.nuca&&Math.abs(difAng(ang,Math.atan2(e.f[1],e.f[0])))<.8,foc=G.foco>0,tonto=e.stun>0&&!boss(e),agulha=G.w==='needle'&&costas;let crit=foc||tonto||costas||o.crit||Math.random()<.1*has('critico')+eq('critico')/100;
- let v=(d+grau()*.5+(d>1?gr()*.3:0))*rnd(.92,1.08);if(agulha)v*=G.up>1?5/1.5:2;if(crit)v*=1.5;if(G.viva>0)v*=1.25;v*=uniM('dano',e)*marDano();if(G.p.veuG){v*=golpeVeu();crit=1}if(foc){G.foco=0}if(G.w==='machado'&&e.hp<e.max*.35)v*=G.up>1?1.8:1.35;
+ let v=(d+grau()*(G.w==='bellows'?.05:.5)+(d>1?gr()*.3:0))*rnd(.92,1.08);if(agulha)v*=G.up>1?5/1.5:2;if(crit)v*=1.5;if(G.viva>0)v*=1.25;v*=uniM('dano',e)*marDano();if(G.p.veuG){v*=golpeVeu();crit=1}if(foc){G.foco=0}if(G.w==='machado'&&e.hp<e.max*.35)v*=G.up>1?1.8:1.35;
  const hp0=e.hp;ferirInimigo(e,v,ang,'arma',{...o,crit});if(e.hp===hp0)return;uni('acerta',e,v,ang,crit);if(o.pesado)uni('pesado',e);
  elementos(e,clamp(d/danoArma(),.3,3),ang);
  calor((o.pesado?.7:.35)*(G.w==='foice'?1.6:1));G.combo++;G.combT=3.2;G.best=Math.max(G.best,G.combo);conta('combo',0,G.combo);G.hits++;toca(crit?'crit':o.pesado?'heavy':'h');
  if(has('roubo')&&++G.vh>=15-3*has('roubo')){G.vh=0;curar(1);efeito({k:'elo2',x:e.x,y:e.y,c:'#ff2e5f',d:.4})}
  if(zonas.some(z=>z.k==='lua')&&++G.vl>=5){G.vl=0;luaCura(e)}
- if(e.hp>0){if(aff('aliado'))queima(e,1);if(G.w==='sledge'&&!boss(e))tonteia(e,.6);if(G.w==='bellows')queima(e,1);if(G.w==='sabre')sangra(e,G.up>1?7:3);if(G.w==='montante'&&!boss(e))tonteia(e,G.up>1?.7:.35)}
+ if(e.hp>0){if(aff('aliado'))queima(e,1);if(G.w==='sledge'&&!boss(e))tonteia(e,.6);if(G.w==='bellows'&&d>danoArma()*.15&&Math.random()<.4)queima(e,1);if(G.w==='sabre')sangra(e,G.up>1?7:3);if(G.w==='montante'&&!boss(e))tonteia(e,G.up>1?.7:.35)}
  if(aff('lasca'))G.shards=Math.min(6,G.shards+.5)}
 /* ================= CONTRA-ATAQUE =================
    Aparo no instante do golpe abre a RIPOSTE (0,8 s), com três saídas:
      atacar  = execução     esquivar = passo fantasma     contra de novo = redemoinho
    Aparo perfeito guarda o ECO do golpe recebido (até 3) para devolver depois.
    Aparos seguidos sem apanhar sobem a CADEIA (até 5); no 5º, a brasa fica viva. */
-function atingir(h){
+/* na campanha até o Normal, nenhum golpe de vilão leva mais de 42% da vida cheia */
+function atingir(h){if(!G.masm&&op.dif<2&&h.src&&boss(h.src))h.dano=Math.min(h.dano,G.max*.42);if(h.cenario&&!h.src&&G.type!=='chefe'&&!h.leve){h.leve=1;h.dano*=1-.5*clamp(ph()/14,0,1)}
  if(longeG()){manda(GR.ctx,'at',{dano:r3(h.dano),cor:h.cor,cenario:h.cenario,ang:h.ang,eco:h.eco,src:h.src&&h.src.id});return true}
  const p=G.p;if(p.est==='morto'||G.limpa)return false;
  if(p.est==='exec'||p.inv>0)return true;
@@ -333,13 +337,13 @@ function ferirInimigo(e,d,ang,src,o={}){
  if(e.hp<=0&&!e.morto&&soG()&&boss(e)){if(e._v)e._v.hp+=.5-e.hp;e.hp=.01;return}/* o vilão só cai quando quem lidera confirma */
  if(e.hp<=0&&!e.morto){e.ult=src;morre(e,ang,forte)}}
 function morre(e,ang,forte){
- if(emG())avisaMorte(e,ang,forte); e.morto=1;e.hp=0;cancela(e);aoMorrer(e);if(e.k!=='selo')uni('mata',e);const f=FOES[e.k],b=f.boss,g=(f.g+(aff('ima')?1:0))*(e.el?3:1),a=b?10:1;G.gold+=g*6*(G.sup==='cofre'?2:1)*(1+eq('moedas')/100+(meta.own.m_gold?.15:0));G.ash+=a;meta.ash+=a;G.kills++;if(e.k!=='selo'){conta('kill');if(e.el)conta('elite');if(e.ult==='poder')conta('poder');if(e.ult==='cenario')conta('cenario');const q=G.mis.map(q=>MISS[q.id]).find(m=>m&&m.o.t==='coleta');if(q&&R(100)<58)G.itens.push({k:'mis',c:q.o.c,ic:q.o.i,x:e.x,y:e.y,z:.3,vx:rnd(-2,2),vy:rnd(-2,2),vz:5,t:0})}
+ if(emG())avisaMorte(e,ang,forte); e.morto=1;e.hp=0;cancela(e);aoMorrer(e);if(e.k!=='selo')uni('mata',e);const f=FOES[e.k],b=f.boss,g=(f.g+(aff('ima')?1:0))*(e.el?3:1),a=Math.floor((b?10:1)*premD()+Math.random());G.gold+=g*6*premD()*(G.sup==='cofre'?2:1)*(1+eq('moedas')/100+(meta.own.m_gold?.15:0));G.ash+=a;meta.ash+=a;G.kills++;if(e.k!=='selo'){conta('kill');if(e.el)conta('elite');if(e.ult==='poder')conta('poder');if(e.ult==='cenario')conta('cenario');const q=G.mis.map(q=>MISS[q.id]).find(m=>m&&m.o.t==='coleta');if(q&&R(100)<58)G.itens.push({k:'mis',c:q.o.c,ic:q.o.i,x:e.x,y:e.y,z:.3,vx:rnd(-2,2),vy:rnd(-2,2),vz:5,t:0})}
  efeito({k:'metade',e:{k:e.k,f:e.f,id:e.id},x:e.x,y:e.y,s:e.esc,ang:(ang||0)+rnd(-.5,.5),d:b?1.5:.55,vx:Math.cos(ang||0),vy:Math.sin(ang||0)});faiscas(e.x,e.y-.4,b?90:24,['#fff','#ffd98a','#ff8a2a',PH().c],b?14:8,ang);onda(e.x,e.y,b?7:1.4,e.el?ELITE[e.el][2]:'#ffd98a',b?.9:.32);mancha(e.x,e.y,'queima');
  for(let i=0;i<Math.min(b?26:6,3+g/2);i++)G.itens.push({k:'ouro',x:e.x,y:e.y,z:.3,vx:rnd(-4,4),vy:rnd(-4,4),vz:rnd(3,6),t:0});
  if(b){para(.28);devagar(.12,1.3);treme(1);aber=1;clarao=.4;toca('mortechefe');zoom=2;G.golpes=G.golpes.filter(h=>h.heroi);G.balas=G.balas.filter(q=>q.heroi);for(let i=0;i<9;i++)depois(.12+i*.11,()=>{const x=e.x+rnd(-1.2,1.2),y=e.y+rnd(-1.2,.8);onda(x,y,2,'#ffb01f',.4);faiscas(x,y,16,['#fff','#ffd34d','#ff8a2a'],9);toca('n');treme(.3)})}
  else{para(forte?.05:.025);toca('kill')}
- {const v=calor(b?8:e.el?3:1)+ganhaBrasa(eq('brasa'));if(!b)texto(e.x,e.y+.35,'+'+Nu(v)+' mana','#b592ff',.62)}if(eq('roubo'))curar(eq('roubo')/VV,1);dropa(e);
- if(R(100)<(e.el?100:9+G.at.san*2.5))item(R(3)?'vida':'furia',e);if(R(100)<16)item('calor',e);
+ {const v=calor((b?8:e.el?3:1)*PESO_J.mana)+ganhaBrasa(eq('brasa'));if(!b)texto(e.x,e.y+.35,'+'+Nu(v)+' mana','#b592ff',.62)}if(eq('roubo'))curar(eq('roubo')/VV,1);dropa(e);
+ if(R(100)<(e.el?100:9+G.at.san*2.5))item(R(3)?'vida':'furia',e);if(R(100)<7)item('calor',e);
  if(e.k==='broto'||!b&&(mut('estopim')||e.el==='ardente'))G.golpes.push(novoGolpe({forma:'circ',x:e.x,y:e.y,r:1.9,tel:.75,cor:'rubro',dano:harm(),todos:4*hm(),solto:1,exp:1}));
  if(!b&&!e.kid&&e.k!=='selo'&&mut('ninhada')&&R(100)<40)for(const k of[-1,1]){const q=nascer(e.k,e.x+k*.4,e.y,.3);q.max=q.hp=e.max*.35;q.kid=1;q.esc*=.72;q.r*=.75}
  
@@ -379,8 +383,10 @@ function campeao(){if(G.room>4&&!G.ondas.length&&R(100)<34+gr()*8){const e=pick(
 /* golpes com aviso: círculo, arco, linha e anel */
 function novoGolpe(o){return{alvo:emG()?GR.ctx:undefined,t:0,tel:.5,dur:.12,dano:1,cor:'ouro',forma:'circ',ang:0,feito:0,...o}}
 /* golpe de vilão pesa mais */
-const CHD=()=>1.25-.32*clamp(ph()/39,0,1); /* golpe de vilão: no fim cada erro custa cerca de um terço da vida */
-function golpe(o){const h=novoGolpe({dano:harm(o.m)*(o.src&&boss(o.src)?CHD():1),...o});G.golpes.push(h);return h}
+/* aperto: 1 na fase 1 e 0 na fase 31. Deixa o começo tão duro quanto o resto. Não vale no Brando nem na masmorra, que tem grau próprio */
+const aperto=()=>G.masm?(G.masm.g===GRAUM-1?[.6,1,1.25][op.dif]:0):op.dif?clamp(1-ph()/30,0,1):0;
+const CHD=()=>1.2-.42*clamp(ph()/39,0,1)+.4*aperto(), SALD=()=>(1+.5*aperto())*(1-.42*clamp(ph()/14,0,1)); /* golpe de vilão e de inimigo comum: cada erro contra vilão custa cerca de um terço da vida */
+function golpe(o){const h=novoGolpe({dano:harm(o.m)*(o.src&&boss(o.src)?CHD():SALD()),...o});G.golpes.push(h);return h}
 const dentroDe=(h,q,r)=>{const dx=q.x-h.x,dy=q.y-h.y,d=Math.hypot(dx,dy);
  if(h.forma==='sala')return !h.salvo(q);if(h.forma==='circ')return d<h.r+r;if(h.forma==='arco')return d<h.r+r&&(d<.4||Math.abs(difAng(Math.atan2(dy,dx),h.ang))<h.ab/2+.12);
  if(h.forma==='linha'){const c=Math.cos(h.ang),s=Math.sin(h.ang),u=dx*c+dy*s,v=-dx*s+dy*c;return u>-r&&u<h.L+r&&Math.abs(v)<h.w/2+r}
@@ -399,7 +405,7 @@ function golpes(dt){
  }
  G.golpes=G.golpes.filter(h=>h.t<h.tel+h.dur&&!(h.forma==='anel'&&h.raio>h.R));
 }
-function bala(o){G.balas.push({alvo:emG()?GR.ctx:undefined,r:.17,vida:5,cor:'ouro',dano:harm()*(o.src&&boss(o.src)?CHD():1),c:th0()[5],...o})}
+function bala(o){G.balas.push({alvo:emG()?GR.ctx:undefined,r:.17,vida:5,cor:'ouro',dano:harm()*(o.src&&boss(o.src)?CHD():SALD()*(o.src?(o.fogo?.6:1):.55)),c:th0()[5],...o})}
 const th0=()=>THEME[ph()];
 function balas(dm,dh){
  for(const b of G.balas){const dt=b.heroi?dh:dm;b.vida-=dt;b.t=(b.t||0)+dt;const A=emG()&&b.alvo!==undefined&&pDe(b.alvo)||G.p;

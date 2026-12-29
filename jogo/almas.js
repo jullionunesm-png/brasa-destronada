@@ -42,7 +42,7 @@ const ALMA=[
  {t:'Caprichoso. Varre largo, recua e varre de novo.',c:['RpR','RpRc','RRpdR'],l:'D',x:['Mancha removida.','Sujou o meu uniforme!','Vou limpar aí também.']},
  {t:'Lento e carente. Cada golpe pesa, e depois ele não solta.',v:.65,cd:1.15,c:['sCs','CgC','sCsCg'],l:'s',x:['Fica.','Ai. Forte.','Não. Vai.']},
  {t:'Brincalhona. Corre em volta e só para na hora de chutar.',v:1.4,d:3.6,c:['dpdd','ddpd','dpddpdd'],l:'dd',x:['Peguei!','Ei, trapaça!','Isso, corre!']},
- {t:'Três vontades num corpo só: uma avança, outra varre, a terceira espera você relaxar.',v:1.25,d:2,cd:.8,c:['ddC','dRdg','DcRdC'],l:'Ds',x:['Morde! Morde!','Caim!','A gente corre mais!']},
+ {t:'Três vontades num corpo só: uma avança, outra varre, a terceira espera você relaxar.',v:1.15,d:2,cd:1.6,c:['ddC','dR_g','Dc_dC'],l:'Ds',x:['Morde! Morde!','Caim!','A gente corre mais!']},
  {t:'Sem pressa e sem erro. Quando você decora o tempo, ele muda o tempo.',v:1.15,d:2.6,cd:.75,c:['cc_C','dccRC','pDc_CR','rrr_CaR'],l:'Dt',x:['Mais baixo.','Interessante.','Eu caí nove dias. Posso esperar.']}
 ];
 /* um golpe da sequência */
@@ -67,7 +67,7 @@ const almaDe=e=>e.k===PH().key&&boss(e)?ALMA[ph()]:null;
 /* o que ele escolhe fazer agora, lendo como você luta */
 function escolheG(e,A){const m=G.mec,f=e.fase,r=m&&m.rea;if(m)m.rea='';
  if(r==='cura')return dist(e,G.p)>4?'D':'dR';if(r==='longe')return A.l;if(r==='esq')return pick(['_C','c_C','p_C']);if(r==='gula')return pick(['pR','aC','R']);
- const L=A.c.slice(0,2+f);let s=pick(L);if(f>1&&R(100)<40)s+=pick(['_C','pd','R']);return s}
+ const L=A.c.slice(0,op.dif?3:2+f);let s=pick(L);if(f>(aperto()>.3?0:1)&&R(100)<40)s+=pick(['_C','pd','R']);return s}
 /* ele repara em você: esquiva demais, distância, golpe sem parar e poção */
 function falaA(e,m,i){if(m.fa>G.t)return;const A=almaDe(e);if(!A)return;m.fa=G.t+7;e.dz=A.x[i];m.dzF=G.t+2.1}
 function passoAlma(m,e,dt){const A=almaDe(e);if(!A)return;const p=G.p;if(e.dz&&G.t>m.dzF)e.dz='';if(e.stun>0)return;

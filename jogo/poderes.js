@@ -5,11 +5,11 @@ const comAlvo={relampago:99,tempestade:99,cadeia:99,drenar:6,maldicao:99,erupcao
 /* bala que vai e volta para o herói; na volta atravessa tudo e pode ferir de novo */
 function retorna(b){const a=angDe(b,G.p),v=Math.hypot(b.vx,b.vy);b.volta=0;b.vx=Math.cos(a)*v;b.vy=Math.sin(a)*v;b.ja=null;b.fura=99;b.livre=1;b.vida=Math.min(1.2,dist(b,G.p)/v+.05)}
 function poder(i,ang){
- const s=G.pow[i];if(!s)return;const o=POW[s.k],p=G.p,b=(s.l-1)*1.5+bon(G.at.mag)*.8+gr()*2,L=porPerto(),am=1+.1*(s.l-1),K=(1+.15*has('centelha')+eq('poder')/100)*RP[o.r||0],custoAgora=custoP(s.k,s.l);
+ const s=G.pow[i];if(!s)return;const o=POW[s.k],p=G.p,b=(s.l-1)*1.5+bon(G.at.mag)*.8+gr()*2,L=porPerto(),am=1+.1*(s.l-1),K=(1+.15*has('centelha')+eq('poder')/100)*RP[o.r||0]*PESO_J.magia,custoAgora=custoP(s.k,s.l);
  const nega=t=>{toca('nao');texto(p.x,p.y-1.2,t,'#cbbdff',.8)};
- if(G.en<custoAgora)return nega('SEM MANA');if(o.h&&G.hp<=o.h)return nega('POUCA VIDA');
+ if(s.cd>0)return nega(Math.ceil(s.cd)+' s');if(G.en<custoAgora)return nega('SEM MANA');if(o.h&&G.hp<=o.h)return nega('POUCA VIDA');
  if(comAlvo[s.k]&&!(L[0]&&dist(L[0],p)<comAlvo[s.k]))return nega('SEM ALVO');
- G.en-=custoAgora;uni('poder',s.k);G.hp-=o.h;p.ang=ang;const c=FAM[o.f].c,q=alvoPerto(p.x,p.y,9,ang,1)||L[0],D=(n,m=1)=>(n*1.5+b)*m*K;
+ G.en-=custoAgora;s.cd=cdP(s.k,s.l);uni('poder',s.k);G.hp-=o.h;p.ang=ang;const c=FAM[o.f].c,q=alvoPerto(p.x,p.y,9,ang,1)||L[0],D=(n,m=1)=>(n*1.5+b)*m*K;
  toca('poder',o.f);zona('selo',p.x,p.y,.8,{c,f:o.f,r:1.7});efeito({k:'gesto',f:o.f,x:p.x,y:p.y,d:.75});if(o.de){zona('selo',p.x,p.y,1.1,{c:FAM[o.f2].c,f:o.f2,r:2.5});onda(p.x,p.y,2.8,FAM[o.f2].c,.5);faiscas(p.x,p.y,24,['#fff',FAM[o.f2].c],9);aber=Math.max(aber,.5);treme(.25);depois(.34,()=>texto(p.x,p.y-1.7,o.n.toUpperCase(),c,1.3));toca('viva')}faiscas(p.x,p.y,14,['#fff',c],6);treme(.15);
  const bala=(a,x={})=>G.balas.push({heroi:1,x:p.x,y:p.y,vx:Math.cos(a)*14,vy:Math.sin(a)*14,r:.2,dano:D(2),vida:1,c,emp:3,poder:1,...x});
  const descarga=(e,d,g=1)=>{if(!e||e.hp<=0)return;efeito({k:'descarga',x:e.x,y:e.y,z:g,s:Math.random()*99,d:.42});mancha(e.x,e.y,'queima');treme(.12*g);raio(e,d)};

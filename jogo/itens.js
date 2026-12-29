@@ -54,7 +54,7 @@ const FORCA_R=[1,1.6,2.4,3.4,3.6], VENDA=[25,70,180,450,1200];
 const faseItem=()=>G&&G.room?ph():0;
 function novoAtr(s,r,f,fora=[]){const L=ATR_S[s].filter(k=>!fora.includes(k)&&r>=(ATR[k].m||0)),k=pick(L),o=ATR[k];let v=o.u?o.u[r]:o.b*FORCA_R[r]*(o.F?1+.022*f:1)*rnd(.88,1.12);if(!o.u)v=v>=100?Math.round(v/10)*10:v>=40?Math.round(v/5)*5:Math.max(1,Math.round(v));return[k,v]}
 /* sorteia um item. min: raridade mínima; sorte: empurrão a mais nas raridades boas */
-function novoItem({s,t,r,min=0,sorte=0,f=faseItem()}={}){s=s||pick(['arma','arma',...Object.keys(SLOT)]);t=t||pick(Object.keys(TIPOS[s]));if(r===undefined)r=rolaPeso([0,1,2,3,4].filter(i=>i>=min),i=>chanceR(i,'p',sorte));
+function novoItem({s,t,r,min=0,sorte=0,f=faseItem()}={}){s=s||pick(['arma','arma',...Object.keys(SLOT)]);const sorteT=!t;t=t||pick(Object.keys(TIPOS[s]));if(r===undefined)r=rolaPeso([0,1,2,3,4].filter(i=>i>=min),i=>chanceR(i,'p',sorte));if(sorteT&&t==='bellows'&&(r<3||R(2)))t=pick(Object.keys(TIPOS.arma).filter(k=>k!=='bellows'));
  /* até 1 atributo; só lendário passa disso: 2 a 4. Arma comum pode vir sem nenhum */
  const n=r===4?rolaPeso([2,3,4],i=>[0,0,50,33,17][i]):s==='arma'&&r===0&&R(2)?0:1,a=[];for(let i=0;i<n;i++)a.push(novoAtr(s,r,f,a.map(x=>x[0])));
  return{id:Date.now().toString(36)+(uid++).toString(36)+R(1296).toString(36),s,t,r,f,a,nv:1}}

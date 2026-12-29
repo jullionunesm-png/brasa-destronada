@@ -190,3 +190,9 @@ body[data-tmini="0"] #jogo #mini{display:none}
 .pchB{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*.8)}.pchB button{padding:0;font:inherit;color:#fff;background:#0d0a1a;border:1px solid #ffffff45;border-radius:10px;overflow:hidden;display:grid;align-content:center}.pchB img{width:100%;aspect-ratio:16/8;object-fit:cover;display:block}.pchB b{padding:.5em .6em;line-height:1.2}.pchB button:hover:where(:not(.toque *)),.pchB button:focus-visible{border-color:#ffd86a;outline:2px solid #ffd86a}
 .hub>footer .ir span{display:block;font-size:.92em;font-weight:600}
 #ov.poder .painel:has(.bldA){grid-template-columns:1fr auto;grid-template-rows:auto minmax(0,1fr) auto}#ov.poder .painel:has(.bldA)>:not(.bldA,button){grid-column:1/-1}#ov.poder .painel:has(.bldA) .poG{grid-template-columns:calc(var(--u)*24) 1fr}#ov.poder .painel:has(.bldA)>button{align-self:end;order:3}#ov.poder .painel:has(.bldA)>button.ir{background:var(--placa);color:#fff;border:1px solid #ffffff2e}.bldA{border:0;padding-top:0;align-items:end}.bldA>button{align-self:end}
+/* recarga: véu que desce sobre o poder e os segundos que faltam */
+#poderes .rec u{position:absolute;inset:0;display:grid;place-items:center;text-decoration:none;font:700 calc(var(--u)*2)/1 var(--tit);color:#fff;text-shadow:0 0 3px #000,0 2px 0 #000,1px 0 0 #000,-1px 0 0 #000}
+#poderes .rec u::before{content:"";position:absolute;inset:0;z-index:-1;background:#0a0618c4;transform-origin:bottom;transform:scaleY(var(--f,1))}
+#poderes>div:nth-child(1){--f:var(--r0)}#poderes>div:nth-child(2){--f:var(--r1)}#poderes>div:nth-child(3){--f:var(--r2)}#poderes>div:nth-child(4){--f:var(--r3)}
+.tpP{font-style:normal;font-weight:700;color:var(--tc);font-size:calc(var(--u)*1.05);line-height:1.3}
+.grausM .gV{border-color:#ff5a6e;color:#ff9aa6}.grausM .gV[aria-pressed=true]{background:#7a1626;color:#fff}.avV{border-left:3px solid #ff5a6e;padding-left:.8em;color:#ffc2c9}.avV b{color:#ff7d8d}
