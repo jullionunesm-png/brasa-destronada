@@ -303,6 +303,7 @@ const corH=()=>G.viva>0?'#ffe27a':skinH().a;
 /* ================= PERSONAGENS ================= */
 let manchaS=null;const sombraM=(X,Y,rx,ry,a)=>{if(!manchaS){manchaS=tela(64,64);const x=manchaS.getContext('2d'),q=x.createRadialGradient(32,32,2,32,32,32);q.addColorStop(0,'#000000ff');q.addColorStop(.45,'#000000bb');q.addColorStop(1,'#00000000');x.fillStyle=q;x.fillRect(0,0,64,64)}const o=g.globalAlpha;g.globalAlpha=o*a;g.drawImage(manchaS,X-rx,Y-ry,rx*2,ry*2);g.globalAlpha=o};
 const sombra=(x,y,r,a=.5)=>{if(VG){sombraM(x*C+r*C*.35,(y+.1)*C,r*C*1.75,r*C*.72,Math.min(1,a*1.25));return}g.globalAlpha=a;el(x*C+r*C*.12,(y+.16)*C,r*C*1.12,r*C*.5,'#070609');g.globalAlpha=1};
+let dobraE=null;/* corpo de vilão que dobra: ver chefe-vivo.js */
 function desInim(e){
  if(e.nasce>0||e.some)return;const b=boss(e),q=sprInim(e),pe=e.y+.18+(b?.4:.1),alt=(e.ar||0)+(e.voa?.35+Math.sin(tR*5+e.id)*.08:0);sombra(e.x,pe-.14,e.r*(b?1.3:1.15)*(1-alt*.12),.55-alt*.08);
  const mov=Math.hypot(e.vx,e.vy),pas=mexe()?Math.sin(e.anda*5):0,idle=mexe()?Math.sin(tR*3.2+e.id)*.02:0;let sx=1-idle,sy=1+idle+Math.abs(pas)*.05*(mov>.4),rot=clamp(e.vx*.022,-.12,.12)+pas*.035*(mov>.4),dx=0,dy=-Math.abs(pas)*.06*(mov>.4);
@@ -314,7 +315,7 @@ function desInim(e){
  if(realm()%6<2&&!alt)poeS(q,e.x,pe+.06,{sy:-.55,a:.1});
  const cor=e.flash>.03?'#ffe2c0':e.fz>0?'#bfeeff':e.pisca&&(tR*14|0)%2?'#ff5a4a':e.imune>0&&b?'#ffd98a':e.tom||null;
  if(b)sombraM(e.x*C,(pe-.05)*C,C*2.1,C*1.05,.7);
- poeS(q,e.x+dx,pe+dy-alt,{sx,sy,rot,a:e.k==='reflexo'?.92:1,cor,ca:.5});
+ (dobraE?(q,x,y,o)=>poeDobra(q,x,y,dobraE,o):poeS)(q,e.x+dx,pe+dy-alt,{sx,sy,rot,a:e.k==='reflexo'?.92:1,cor,ca:.5});
  if(e.guarda>0){g.save();g.globalCompositeOperation='lighter';g.globalAlpha=.7;g.strokeStyle='#7fd0ff';g.lineWidth=C*.06;g.beginPath();g.arc(e.x*C,(e.y-.25)*C,C*.85,0,7);g.stroke();glow(e.x*C,(e.y-.25)*C,C*1.4,'#7fd0ff',.5);g.restore()}
  if(e.cs>0){g.save();g.globalAlpha=.6;g.strokeStyle='#9ae8ff';g.lineWidth=C*.04;g.beginPath();for(let i=0;i<=6;i++)g.lineTo((e.x+Math.cos(i*1.0472+tR)*(e.r+.35))*C,(e.y-.25+Math.sin(i*1.0472+tR)*(e.r+.3))*C);g.stroke();g.restore()}
  if(e.fz>0){g.globalAlpha=.92;geloPe(e.x*C,pe*C,C*e.r*1.15);g.globalAlpha=1}

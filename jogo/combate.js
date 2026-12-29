@@ -46,7 +46,7 @@ function atacar(mira,sc){
  const dq=q?dist(p,q)-q.r-p.r:9;p.est='atq';p.t=0;p.ang=ang;const vel=(G.viva>0?1.3:1)*(1+.03*grau())*velAtq();p.at={s,i,ang,feito:0,v:vel,tipo};p.ultI=i;p.ultT=G.t+s.d/vel;
  const v=s.b?s.v:Math.min(s.v,Math.max(0,dq)*9+1.5)*(s.v<0?0:1)+(s.v<0?s.v:0);p.vx=Math.cos(ang)*v;p.vy=Math.sin(ang)*v;
  if(s.sop){toca('sopro');efeito({k:'jatoA',src:p,ang,r:s.V*s.vi+1,d:s.d/vel+.12})}else if(sc)toca('solta');else toca(s.f?'corteF':'corte',i);if(tipo==='pausa')efeito({k:'anelP',src:p,d:.22});
- if(s.r&&s.mv!=='chute'){const at=p.at,R=()=>{if(p.at===at)efeito({k:'rastro',mv:s.mv,src:p,ang,a:s.a,r:s.r,lado:s.mv==='volta'?-1:1,f:s.f,p:s.p,n:s.volta||1,d:s.volta?(s.d-s.h*.7)/vel:Math.max(.17,s.d*.6/vel),g:s.g})},t0=(s.h-.06)/vel;t0>.02?depois(t0,R):R()}}
+ if(s.r&&s.mv!=='chute'){const at=p.at,R=()=>{if(p.at===at)efeito({k:'rastro',mv:s.mv,src:p,ang,a:s.a,r:s.r,lado:s.mv==='volta'?-1:1,f:s.f,p:s.p,n:s.volta||1,d:s.volta?(s.d-s.h*.6)/vel*1.12:Math.max(.32,s.d*.95/vel),g:s.g})},t0=(s.h-.06)/vel;t0>.02?depois(t0,R):R()}}
 /* seu golpe e o do inimigo se encontram no ar: ninguém se fere e os dois recuam */
 function chocou(h){const p=G.p,s=h.src;if(p.est!=='atq'||h.b||h.cor==='rubro'||h.cenario||!s||s.hp<=0||!p.at.s.r||p.choque>G.t||Math.abs(p.t*p.at.v-p.at.s.h)>.05||Math.abs(difAng(angDe(p,s),p.at.ang))>.9)return false;
  const a=angDe(p,s),X=(p.x+s.x)/2,Y=(p.y+s.y)/2-.2;p.choque=G.t+1.2;p.inv=.3;para(.09);treme(.35);aber=.5;efeito({k:'choque',x:X,y:Y,ang:a,c:'#ffffff',z:1.4,d:.3});faiscas(X,Y,26,['#fff','#ffe27a','#ffb01f'],9,a+1.57);faiscas(X,Y,12,['#fff','#ffe27a'],7,a-1.57);
