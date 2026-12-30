@@ -141,7 +141,7 @@ const T=th(),r=realm(),esc=mistura(T[2],'#07021a',.45);
  for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(G.map[y][x]==='#'&&x&&y&&x<W-1&&y<H-1){const q=g.createRadialGradient((x+.5)*C,(y+.7)*C,C*.3,(x+.5)*C,(y+.7)*C,C*1.15);q.addColorStop(0,'#070609cc');q.addColorStop(1,'#07060900');g.fillStyle=q;g.fillRect((x-1)*C,(y-1)*C,C*3,C*3.2)}
  g.fillStyle=lg(0,C*.8,0,C*3.2,'#070609aa','#07060900');g.fillRect(0,C*.8,W*C,C*2.4);for(const[a,b]of[[C,C*2.3],[(W-1)*C,(W-2.3)*C]]){g.fillStyle=lg(a,0,b,0,'#07060999','#07060900');g.fillRect(Math.min(a,b),0,Math.abs(b-a),H*C)}
  g.restore();
- g.globalCompositeOperation='overlay';g.globalAlpha=.3;g.fillStyle=g.createPattern(ruido(),'repeat');yield;g.fillRect(-MX*C,-MY*C,(W+MX*2)*C,(H+MY+MB)*C);g.globalAlpha=1;g.globalCompositeOperation='source-over';
+ g.globalCompositeOperation='overlay';g.globalAlpha=.08;g.fillStyle=g.createPattern(ruido(),'repeat');yield;g.fillRect(-MX*C,-MY*C,(W+MX*2)*C,(H+MY+MB)*C);g.globalAlpha=1;g.globalCompositeOperation='source-over';
  yield*muralha(r,T);yield;
  /* objetos da fase: encostados no fundo e nas laterais */
  {const i=ph(),v=(x,y,s,f)=>{g.save();g.translate(x*C,y*C);el(0,C*.02,s*C*.42,s*C*.1,'#07060988');g.scale(f,1);prop(i,0,0,s*C);g.restore()};const n=(W-4.1)/8;for(const[k,s]of[[0,1.45],[2,1.25],[5,1.25],[7,1.45]])v(2.05+(k+.5)*n,1.24+.05*hsh(k,G.area),s,k>3?-1:1);for(let y=2.6;y<H-1;y+=2.7)for(const f of[-1,1]){if(AQ().l[f<0?'o':'l']&&y>VY0-.5&&y<VY1+2)continue;const h=hsh(y*9|0,f+3,G.area);v(f<0?-1.05-h*.5:W+1.05+h*.5,y+h*.6,1.5+h*.5,h>.5?1:-1)}}

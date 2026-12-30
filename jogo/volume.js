@@ -39,11 +39,11 @@ void mat(vec3 p,out vec3 c,out vec4 m,out float hh,out float pt){c=vec3(0);m=vec
  if(pt<1.5){float a=fb(u*vec3(9,2.5,9));hh=a*.02+ns(u*vec3(90,90,90))*.0022;c*=.62+.62*a;c*=.9+.2*ns(u*vec3(60,4,60));}
  else if(pt<2.5){float a=fb(u*14.);hh=a*.007+ns(u*70.)*.002;c*=.55+.8*a;m.x-=.15*a;}
  else if(pt<3.5){float a=fb(u*11.),b=ns(u*vec3(130,14,130)),r=smoothstep(.5,.72,fb(u*7.+9.));hh=a*.006+b*.0014;c*=.72+.42*a;c=mix(c,vec3(.085,.045,.028),r*.55);m.x+=r*.35+b*.1;m.y*=1.-r*.7;}
- else if(pt<4.5){float a=fb(u*7.),k=abs(ns(u*5.)-.5),k2=abs(ns(u*11.+4.)-.5);float g=1.-smoothstep(0.,.035,k)*smoothstep(0.,.03,k2+.01);hh=a*.03-g*.012;c*=(.5+.85*a)*(1.-.6*g);}
+ else if(pt<4.5){float a=fb(u*7.),k=abs(ns(u*5.)-.5),k2=abs(ns(u*11.+4.)-.5);float g=(1.-smoothstep(0.,.03,k))*smoothstep(.45,.6,ns(u*2.3)),b=ns(u*vec3(3.4,6.,3.4)+2.)*.7+ns(u*8.)*.3,z=b*4.,i=floor(z);b=(i+smoothstep(.25,.75,z-i))/4.;hh=b*.016-g*.012;c=max(mix(vec3(dot(c,vec3(.3,.59,.11))),c,1.12),0.);c*=(.50+1.05*b)*(1.-.55*g)*(1.+.26*smoothstep(.58,.66,ns(u*vec3(9.,30.,9.)))-.22*smoothstep(.62,.68,ns(u*vec3(24.,7.,24.)+20.)));c=mix(c,c*vec3(1.15,1.02,.84),ns(u*1.7+6.)*.6);}
  else if(pt<5.5){float a=ns(u*vec3(75,7,75)),b=ns(u*vec3(28,3,28)+5.);hh=a*.007+b*.014;c*=.4+.65*a+.55*b;}
  else if(pt<6.5){vec2 g=vec2(atan(q.x,q.z)*.17,q.y)*s*62.;g.x+=step(1.,mod(g.y,2.))*.5;vec2 f=fract(g)-.5;float r=1.-smoothstep(.05,.2,abs(length(f)-.34));hh=r*.007;c*=.22+1.*r;}
  else if(pt<7.5){float a=fb(u*6.),k=1.-smoothstep(0.,.05,abs(ns(u*4.5)-.5));hh=a*.02;c=c*(.55+.6*a)+vec3(.55,.75,.9)*k*.25;}
- else if(pt<8.5){float a=ns(u*vec3(40,3,40)),b=ns(u*vec3(12,1.2,12));hh=a*.006;c*=.45+.5*a+.4*b;}
+ else if(pt<8.5){float a=ns(u*vec3(26,2.,26)),b=ns(u*vec3(9,1.,9));a=smoothstep(.25,.75,a);hh=a*.007;c=max(mix(vec3(dot(c,vec3(.3,.59,.11))),c,1.08),0.);c*=.58+.42*a+.45*b;}
  else if(pt<9.5){float a=fb(u*18.);hh=a*.0035;c*=.78+.4*a;}
  else if(pt<10.5){float a=fb(u*9.);c*=.6+1.*a;m.z*=.5+a;}
  else if(pt<11.5){vec2 g=vec2(atan(q.x,q.z)*.2,q.y)*s*34.;g.x+=step(1.,mod(g.y,2.))*.5;vec2 f=fract(g)-vec2(.5,.2);float r=smoothstep(.62,.1,length(f));hh=r*.012;c*=.4+.85*r;}
