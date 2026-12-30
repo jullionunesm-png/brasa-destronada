@@ -341,7 +341,7 @@ function desHeroi(){
  /* stamina nos pés, só enquanto não está cheia */
  if(p.sta<staMax()&&p.est!=='morto')for(let i=0;i<staMax();i++){const k=clamp(p.sta-i,0,1),X=(p.x+(i-(staMax()-1)/2)*.2-.08)*C,Y=(p.y+.52)*C;g.globalAlpha=.75;g.fillStyle='#0a0420';g.fillRect(X-C*.015,Y-C*.015,C*.19,C*.09);g.globalAlpha=k<1?.6:1;g.fillStyle=p.sta<1?'#ff5f7a':'#b8f06a';g.fillRect(X,Y,C*.16*k,C*.06);g.globalAlpha=1}if(emG()){if(p.est==='morto'){sombra(p.x,p.y+.16,.5,.5);poeS(sprHeroi(p,0,'r0'),p.x-.35,pe-.12,{rot:-1.45,sx:.96,sy:.96,cor:'#4a4460',ca:.45});socorro(p,Math.max(0,...outrosG().map(o=>o.rev&&o.rev[0]===GR.eu?o.rev[1]:0)),minhaCor());return}anelJ(p,minhaCor())}if(p.est==='morto'){const z=clamp(1-p.t*.7,0,1);if(z>0)poeS(q,p.x,pe,{sx:1+.4*(1-z),sy:z,a:z});return}
  const mov=Math.hypot(p.vx,p.vy),pas=mexe()&&p.est==='livre'?Math.sin(p.anda*4.6):0,id=mexe()?Math.sin(tR*4)*.025:0;let sx=1-id,sy=1+id+Math.abs(pas)*.06*(mov>1),rot=clamp(p.vx*.018,-.14,.14),dy=-Math.abs(pas)*.09*(mov>1),a=1,dx=0;
- if(p.veu>0)a=.38+.08*Math.sin(tR*8);if(p.est==='esq'){const z=1-p.t/.23;sx=1+.28*z*Math.abs(Math.cos(p.dir))-.1*z;sy=1-.2*z;rot=Math.cos(p.dir)*.35*z;a=.8}
+ if(p.veu>0)a=.38+.08*Math.sin(tR*8);if(p.est==='esq'){const z=1-p.t/.3;sx=1+.28*z*Math.abs(Math.cos(p.dir))-.1*z;sy=1-.2*z;rot=Math.cos(p.dir)*.35*z;a=.8}
  if(p.est==='dor')rot=Math.sin(p.t*40)*.15;if(p.at){const z=Math.min(1,p.t*p.at.v/p.at.s.d);dx=Math.cos(p.at.ang)*.12*Math.sin(z*3.1);sx+=.06*Math.sin(z*3.1);rot+=Math.cos(p.at.ang)*.12*Math.sin(z*3.1)}
  if(p.inv>0&&p.est!=='esq'&&p.est!=='exec'&&(tR*22|0)%2)a=.55;
  if(VG){sx=1+(sx-1)*.12;sy=1+(sy-1)*.12;rot*=.3;if(p.at)dx=0;const o={sx,sy,rot,dx,dy:0};balancoH(p,o);({sx,sy,rot,dx,dy}=o)}

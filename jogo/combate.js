@@ -20,6 +20,8 @@ const PAUSA={poker:{mv:'salto',d:.5,h:.21,a:3,r:2.2,m:2.6,e:11,v:9,f:1,g:1,alt:.
  sledge:{mv:'giro',d:.8,h:.24,hh:[.48],a:7,r:2.45,m:2.2,e:10,v:7,f:1,volta:2},bolt:{mv:'salto',d:.5,h:.2,a:7,r:2.3,m:2.5,e:9,v:12,b:1,f:1,g:1,alt:.9},espada:{mv:'giro',d:.56,h:.13,hh:[.32],a:7,r:2.15,m:1.4,e:6,v:7,f:1,volta:2},
  montante:{mv:'estoca',d:.52,h:.2,a:.6,r:3.6,m:3.6,e:10,v:12,p:1,f:1},sabre:{mv:'giro',d:.42,h:.09,hh:[.18,.27],a:7,r:1.85,m:.75,e:3,v:8,f:1,volta:2},machado:{mv:'giro',d:.68,h:.2,hh:[.4],a:7,r:2.05,m:1.8,e:8,v:9,f:1,volta:2},foice:{mv:'salto',d:.54,h:.22,a:3.6,r:2.7,m:2.8,e:-6,v:10,f:1,alt:.8}};
 for(const[w,t,d]of[['sabre',1.25,.9],['machado',1.7,.88],['sledge',1,.9],['espada',1,.85]])PAUSA[w]=ritmoA(PAUSA[w],t,d);
+/* golpes mais longos para dar para ver o movimento; o dano sobe junto, então o dano por segundo não muda */
+for(const w in ARMAS)ARMAS[w]=ARMAS[w].map(s=>ritmoA(s,1.2,1.2));for(const w in PAUSA)PAUSA[w]=ritmoA(PAUSA[w],1.2,1.2);
 /* bater saindo da esquiva: um golpe de entrada, com 30% a mais que o primeiro do combo */
 const ENTRA={poker:'passa',tongs:'cruz',needle:'passa',sledge:'sobe',bolt:'sobe',espada:'passa',montante:'passa',sabre:'sobe',machado:'sobe',foice:'giro'};
 const GOLPE_E={};for(const w in ENTRA){const s=ARMAS[w][0];GOLPE_E[w]={...s,mv:ENTRA[w],p:0,d:s.d*1.15,m:s.m*1.3,r:s.r+.35,a:Math.max(2.4,s.a),v:14,e:s.e+2}}

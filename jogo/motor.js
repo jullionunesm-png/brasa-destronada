@@ -186,12 +186,12 @@ function heroi(dt){
  if(p.est!=='exec'&&p.cdEsq<=0&&!(p.est==='dor'&&p.t<.12)&&quer('esquiva')){
   if(p.rip&&p.rip.src&&p.rip.src.hp>0)passoFantasma(p.rip.src);
   else if(p.sta<1){if(p.semSta<=0){p.semSta=.6;texto(p.x,p.y-1.2,'SEM STAMINA','#b8f06a',.9);toca('metal')}}
-  else{p.sta--;p.staT=STA.pausa;const a=IN.x||IN.y?Math.atan2(IN.y,IN.x):p.ang;p.est='esq';p.t=0;p.at=null;p.saiEsq=.42;p.dir=a;uni('dash');p.perf=0;p.cdEsq=.46-Math.min(.14,.012*bon(G.at.agi));toca('dash');faiscas(p.x,p.y,7,['#ffd34d','#ff8a2a'],5,a+Math.PI);
+  else{p.sta--;p.staT=STA.pausa;const a=IN.x||IN.y?Math.atan2(IN.y,IN.x):p.ang;p.est='esq';p.t=0;p.at=null;p.saiEsq=.48;p.dir=a;uni('dash');p.perf=0;p.cdEsq=.52-Math.min(.14,.012*bon(G.at.agi));toca('dash');faiscas(p.x,p.y,7,['#ffd34d','#ff8a2a'],5,a+Math.PI);
    if(p.pend){const h=p.pend.h;p.pend=null;esquivaPerfeita(h)}}}
  /* ---- poderes e poção de vida ---- */
  if(p.est!=='exec'&&p.est!=='dor'){for(let i=0;i<4;i++)if(quer('p'+i))poder(i,mira);if(quer('cura')&&G.tok&&G.hp<G.max){G.tok--;curar(1+(rl('coracao')?1:0))}}
  /* ---- ataque ---- */
- const podeAtq=p.est==='livre'||(p.est==='esq'&&p.t>.15)||(p.est==='contra'&&p.t>.12&&p.rip);
+ const podeAtq=p.est==='livre'||(p.est==='esq'&&p.t>.2)||(p.est==='contra'&&p.t>.12&&p.rip);
  if(podeAtq&&(fila.atq>0||seg.atq)){
   const q=p.rip&&p.rip.src&&p.rip.src.hp>0?p.rip.src:G.foes.find(e=>e.quebrada>0&&e.hp>0&&dist(e,p)<e.r+2.6&&!e.executada);
   if(q){fila.atq=0;execucao(q)}else if(!CARGA[G.w]){fila.atq=0;atacar(mira)}}
@@ -200,7 +200,7 @@ function heroi(dt){
  if(p.est==='livre'){vx=IN.x*VM;vy=IN.y*VM}
  if(p.est==='contra'){vx=IN.x*VM*.25;vy=IN.y*VM*.25;if(p.t>.3){p.est='livre';p.t=0}}
  if(p.est==='dor'){ac=5;if(p.t>.2){p.est='livre';p.t=0}}
- if(p.est==='esq'){const v=p.t<.17?13.5:6;p.vx=Math.cos(p.dir)*v;p.vy=Math.sin(p.dir)*v;ac=0;if((p.passoT-=dt)<0){p.passoT=.035;efeito({k:'fant',x:p.x,y:p.y,f:[...p.f],d:.28})}if(p.t>.23){p.est='livre';p.t=0}}
+ if(p.est==='esq'){const v=p.t<.23?10:5;p.vx=Math.cos(p.dir)*v;p.vy=Math.sin(p.dir)*v;ac=0;if((p.passoT-=dt)<0){p.passoT=.045;efeito({k:'fant',x:p.x,y:p.y,f:[...p.f],d:.28})}if(p.t>.3){p.est='livre';p.t=0}}
  if(p.est==='exec'){ac=0;p.exec(dt)}
  if(p.est==='atq'){const s=p.at.s;vx=IN.x*VM*.35;vy=IN.y*VM*.35;
   const n=p.at.feito;if(p.t>=(n?s.hh&&s.hh[n-1]||9:s.h)/p.at.v){p.at.feito++;acertar(s,p.at.ang,p.at.i)}
@@ -251,7 +251,7 @@ function atingir(h){if(!G.masm&&op.dif<2&&h.src&&boss(h.src))h.dano=Math.min(h.d
  if(longeG()){manda(GR.ctx,'at',{dano:r3(h.dano),cor:h.cor,cenario:h.cenario,ang:h.ang,eco:h.eco,src:h.src&&h.src.id});return true}
  const p=G.p;if(p.est==='morto'||G.limpa)return false;
  if(p.est==='exec'||p.inv>0)return true;
- if(p.est==='esq'&&p.t<.22){if(!p.perf&&p.t<.15&&!h.cenario)esquivaPerfeita(h);return true}
+ if(p.est==='esq'&&p.t<.29){if(!p.perf&&p.t<.15&&!h.cenario)esquivaPerfeita(h);return true}
  if(h.cor!=='rubro'&&!h.cenario&&(G.viva>0&&p.est==='contra'||p.est==='contra'&&p.t<=p.jan)){aparar(h,G.viva>0||p.t<=PERF+tune.jan*.5);return true}
  if(chocou(h)||segurou(h))return true;
  if(p.pend)return true;
