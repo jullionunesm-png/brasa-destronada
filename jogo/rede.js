@@ -37,10 +37,13 @@ function manda(para,t,d,rapido){if(!GR||!canal)return;const A=para===null?outros
  const k=falta.join();if(rapido)saidaC=saidaC.filter(q=>!(q.r&&q.t===t&&q.k===k));saidaC.push({k,falta,t,d,r:rapido});if(!saidaT)saidaT=setTimeout(vaza,130)}
 function vaza(){saidaT=0;if(!canal||!GR){saidaC=[];return}const L=new Map();for(const q of saidaC){if(!L.has(q.k))L.set(q.k,{de:GR.eu,para:q.falta,l:[]});L.get(q.k).l.push([q.t,q.d])}saidaC=[];for(const p of L.values())canal.manda(p)}
 function recebeC(p){if(!GR||!p||p.de===GR.eu||p.para&&!p.para.includes(GR.eu))return;for(const[t,d]of p.l){if(!GR)return;const j=GR.J[p.de];if(j)j.visto=performance.now();trata(p.de,t,d)}}
-function trata(s,t,d){if(!GR)return;let j=GR.J[s];
- if(t==='oi'){if(!j||j.saiu){j=GR.J[s]=novoJ(s,d.nome);if(GR.on)j.fora=1;if(!GR.on)toca('ok')}else if(GR.on&&!d.on&&!j.fora){/* recarregou a página no meio: fica de fora até a próxima masmorra */j.fora=1;aviso(j.nome+' saiu da masmorra.');if(!s)fimMasm(0);else confereG()}Object.assign(j,{nome:String(d.nome).slice(0,16),cls:CLASSES[d.cls]?d.cls:'ardan',skin:d.skin|0,eq:d.eq||{},nv:d.nv|0,ok:d.ok,jogando:d.on});if(!d.r)dizOi(s);if(GR.eu<s&&!direto(j)&&!j.pc)chama(j).catch(()=>{});if(telaAnt)ui(true);return}
+/* o que vem de outra pessoa pode ter sido forjado: texto chega sem nada que vire HTML, e o personagem só com o que existe no jogo */
+const semHtml=v=>{if(typeof v==='string')return v.replace(/[<>"'`&\\]/g,'');if(v&&typeof v==='object')for(const k of Object.keys(v))v[k]=semHtml(v[k]);return v};
+const caraD=d=>{const cls=Object.hasOwn(CLASSES,d.cls)?d.cls:'ardan',eq={...d.eq};if(eq.arma&&!Object.hasOwn(WEAPONS,eq.arma.t))delete eq.arma;return{cls,skin:CLASSES[cls].s[d.skin|0]?d.skin|0:0,eq,nv:d.nv|0}};
+function trata(s,t,d){if(!GR)return;let j=GR.J[s];if(t!=='rtc')d=semHtml(d);
+ if(t==='oi'){if(!j||j.saiu){j=GR.J[s]=novoJ(s,d.nome);if(GR.on)j.fora=1;if(!GR.on)toca('ok')}else if(GR.on&&!d.on&&!j.fora){/* recarregou a página no meio: fica de fora até a próxima masmorra */j.fora=1;aviso(j.nome+' saiu da masmorra.');if(!s)fimMasm(0);else confereG()}Object.assign(j,{nome:String(d.nome).slice(0,16),...caraD(d),ok:d.ok,jogando:d.on});if(!d.r)dizOi(s);if(GR.eu<s&&!direto(j)&&!j.pc)chama(j).catch(()=>{});if(telaAnt)ui(true);return}
  if(!j)return;if(t==='rtc'){sinalChegou(j,d);return}if(t==='vivo')return;if(t==='ping'){manda(s,'pong',d,1);return}if(t==='pong'){j.ping=Math.round(performance.now()-d);return}
- if(t==='tchau'){fechaP(j);saiuG(s);return}if(t==='ok'){j.ok=d;if(telaAnt)ui(true);return}if(t==='comeca'){if(!s&&!GR.on)entraG(d.M);return}if(t==='cara'&&!GR.on){Object.assign(j,d);if(telaAnt)ui(true);return}
+ if(t==='tchau'){fechaP(j);saiuG(s);return}if(t==='ok'){j.ok=d;if(telaAnt)ui(true);return}if(t==='comeca'){if(!s&&!GR.on)entraG(d.M);return}if(t==='cara'&&!GR.on){Object.assign(j,caraD(d));if(telaAnt)ui(true);return}
  jogoChegou(s,t,d)}
 /* aba escondida: o navegador para de desenhar, então um relógio à parte mantém a partida andando */
 function ligaRelogio(){if(relogioW)return;try{relogioW=new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),33)'],{type:'text/javascript'})));let a=0;relogioW.onmessage=()=>{const t=performance.now(),dt=Math.min(.1,(t-a)/1000);a=t;if(document.hidden&&emG()&&!manual){avanca(dt);tickG(dt)}}}catch{}}

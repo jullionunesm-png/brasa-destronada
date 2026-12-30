@@ -109,7 +109,7 @@ const CHEGA={
  pg(j,[n,t,q]){if(GR.eu)return;const h=GR.gol.get(n)||GR.vivos.get(n);if(h&&h[t])comHeroi(j.s,()=>h[t](q))},
  at(j,o){const src=G.foes.find(e=>e.id===o.src);atingir({...o,src})},emp(j,[x,y,u,v,l]){const p=G.p;if(p.est==='morto')return;if(x||y)anda(p,x,y);p.vx+=u;p.vy+=v;if(l>0)p.lentoT=Math.max(p.lentoT,l)},
  ap(j,[k,x,y,r,v,a]){if(a===G.area&&dist(G.p,{x,y})<r)recebeApoio(k,v,j)},
- cara(j,c){Object.assign(j,c);j.sk=null},ini(j){if(!j.s&&G.espera)comecaG()},limpa(j){if(!j.s&&!G.limpa){G.foes=[];GR.rx=1;try{salaLimpa()}finally{GR.rx=0}levanta(.3)}},
+ cara(j,c){Object.assign(j,caraD(c));j.sk=null},ini(j){if(!j.s&&G.espera)comecaG()},limpa(j){if(!j.s&&!G.limpa){G.foes=[];GR.rx=1;try{salaLimpa()}finally{GR.rx=0}levanta(.3)}},
  pronto(j,a){if(a===G.area)j.pronto=1;if(GR.eu===0)confereG();else if(G.scr)ui(true)},abre(j){if(!j.s)abreG()},cruza(j,[a,d]){if(GR.eu===0&&a===G.area&&aberta(d))todosVao(d)},vai(j,[a,d]){if(!j.s)vaiG(d)},
  lev(j,v){levanta(v,j)},fim(j,g){if(!j.s)acabaG(g)}};
 function jogoChegou(s,t,d){const j=GR.J[s];if(!j||!GR.on)return;CHEGA[t]?.(j,d)}
