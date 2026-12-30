@@ -74,21 +74,37 @@ function corpoV(o,p){
  if(o.arma2&&T.me)alinha(T.me,o.dir2||[-dirA[0],dirA[1],dirA[2]],()=>o.arma2(m));
  if(o.escudo&&T.me)alinha(T.me.map((v,i)=>v+[.03,0,.05][i]),[.08,1,-.06],()=>o.escudo(m),.38);
  return T}
-/* rosto de mulher: sem osso na testa, olho amendoado com delineado, nariz fino e boca pequena */
-function rostoF(o,m,s){const br=o.bravo??.5,e=(c,r,M,q={})=>eli(c.map(v=>v*s),r.map(v=>v*s),M,q),c=(a,b,x,y,M,q={})=>cap(a.map(v=>v*s),b.map(v=>v*s),x*s,y*s,M,q);
- const zf=(x,y)=>.1*Math.sqrt(Math.max(.05,1-(x/.086)**2-((y-.035)/.1)**2))-.008,L=(P,a,b,M,q={})=>curva(P.map(v=>[v[0]*s,v[1]*s,(v[2]??zf(v[0],v[1])+(q.d||0))*s]),a*s,b*s,M,{n:9,...q});
- e([0,.035,-.008],[.086,.1,.1],m.pele);e([0,-.022,.028],[.058,.074,.064],m.pele,{k:.04});e([0,-.083,.066],[.012,.012,.013],m.pele,{k:.03});
- c([0,.036,.086],[0,-.002,.1],.0055,.0062,m.pele,{k:.013});e([0,-.0085,.1045],[.0078,.0072,.0085],m.pele,{k:.007});
- for(const k of[-1,1]){e([k*.041,-.012,.064],[.02,.017,.016],m.pele,{k:.035});
-  e([k*.035,.0195,.1],[.023,.0135,.0195],m.orbita,{menos:1,k:.007});e([k*.0345,.0185,.0695],[.0215,.0185,.0185],m.branco||m.olho);e([k*.0335,.019,.0795],[.0112,.0125,.0105],m.olho);e([k*.0335,.019,.0868],[.0056,.0066,.0042],m.breu);e([k*.0335+.0042,.0248,.0888],[.0027,.0029,.0018],m.brilhoO||(m.brilhoO=LI('#ffffff',.1)));
-  L([[k*.014,.0225],[k*.024,.0335],[k*.039,.036],[k*.052,.032],[k*.06,.0265]],.0052,.0042,m.orbita,{k:.004,d:.0035});
-  L([[k*.0135,.0165],[k*.0225,.0262],[k*.037,.0292],[k*.05,.0258],[k*.062,.026],[k*.07,.0325]],.0023,.0011,m.breu,{d:.0068});
-  L([[k*.015,.0115],[k*.026,.0045],[k*.04,.0045],[k*.055,.0145]],.0024,.002,m.pele,{k:.004,d:.0025});
-  if(!o.careca){const S_=[[.013,.0525-.005*br],[.046,.0635],[.069,.053+.004*br]].map(([x,y])=>[k*x,y,zf(x,y)+.0035]);c(S_[0],S_[1],.0036,.0034,m.sobr||m.cabelo);c(S_[1],S_[2],.0034,.0012,m.sobr||m.cabelo)}
-  e([k*.0078,-.0112,.099],[.0052,.0048,.0066],m.pele,{k:.006});e([k*.0048,-.017,.1045],[.0025,.0018,.0035],m.orbita,{menos:1});
-  e([k*.086,.01,-.008],[.01,.024,.016],m.pele,{k:.006});
-  L([[0,-.0392,.0952],[k*.0055,-.037,.0953],[k*.013,-.0395,.0915],[k*.0205,-.0432,.0855]],.0037,.0013,m.labio||m.pele,{k:.003})}
- e([0,-.0485,.089],[.0135,.0056,.0072],m.labio||m.pele,{k:.004});L([[-.0195,-.0432,.0872],[-.008,-.0432,.0955],[0,-.0442,.0975],[.008,-.0432,.0955],[.0195,-.0432,.0872]],.0011,.0011,m.boca)}
+/* rosto de mulher: cada uma passa as suas medidas em o.rosto. w largura, j queixada, q queixo (qy desce), ma maçã do rosto, ox/ow/oh/ot olho (afasta, largura, altura, inclina),
+   pal pálpebra caída, ir íris, cil cílio, se/sa/sy/sl sobrancelha (grossura, arco, altura, uma erguida), nl/ny/np nariz (largura, desce, ponta erguida), lw/lh/ls boca (largura, volume, canto) */
+function rostoF(o,m,s){const R={w:1,j:1,jy:0,q:1,qy:0,ma:1,ox:0,ow:1,oh:1,ot:.14,pal:.3,ir:1,cil:1,se:1,sa:1,sy:0,sl:0,nl:1,ny:0,np:0,lw:1,lh:1,ls:0,...o.rosto},w=R.w,br=o.bravo??.5,P_=m.pele,ru=m.rubor||P_,so=m.sombra||m.orbita;
+ const e=(c,r,M,q={})=>eli(c.map(v=>v*s),r.map(v=>v*s),M,q),c=(a,b,x,y,M,q={})=>cap(a.map(v=>v*s),b.map(v=>v*s),x*s,y*s,M,q);
+ const zf=(x,y)=>.1*Math.sqrt(Math.max(.05,1-(x/(.086*w))**2-((y-.035)/.1)**2))-.008,L=(P,a,b,M,q={})=>curva(P.map(v=>[v[0]*s,v[1]*s,(v[2]??zf(v[0],v[1])+(q.d||0))*s]),a*s,b*s,M,{n:7,...q});
+ e([0,.035,-.008],[.086*w,.1,.1],P_);e([0,-.018,.026],[.06*w,.064,.065],P_,{k:.036});e([0,-.079+R.qy,.06],[.015*R.q,.013,.017],P_,{k:.028});
+ /* nariz: ponte fina, ponta e abas */
+ const ny=-.0085+R.ny,nw=R.nl;c([0,.034,.085],[0,ny+.008,.099],.0052*nw,.006*nw,P_,{k:.014});e([0,ny+R.np,.1045],[.0082*nw,.0074,.0088],P_,{k:.008});
+ const cx=.0345+R.ox,zo=zf(cx,.0185)-.0125,lz=.094,ly=-.0415+R.ny*.6;
+ for(const k of[-1,1]){
+  e([k*.033*R.j,-.04+R.jy,.018],[.019,.028,.03],P_,{k:.03});e([k*.045*w,-.01,.06],[.02,.0165*R.ma,.0175*R.ma],ru,{k:.032});
+  /* olho: u vai do canto de dentro (-1) ao de fora (1), v da pálpebra de baixo à de cima */
+  const ca=Math.cos(R.ot),sa=Math.sin(R.ot),E=(u,v)=>{const a=u*.0225*R.ow,b=v*.0135*R.oh;return[k*(cx+a*ca-b*sa),.0185+a*sa+b*ca]},rot=[0,0,k*R.ot],t=.85-R.pal*.6;
+  e([k*cx,.0195,zo+.0305],[.0235*R.ow,.0145*R.oh,.0195],so,{menos:1,k:.008,rot});e([k*cx,.0185,zo],[.0218*R.ow,.017*R.oh,.0185],m.branco||m.olho,{rot:[0,k*.38,k*R.ot]});
+  const ix=k*(cx-.0008),iy=.0195,q=R.ir;e([ix,iy,zo+.0098],[.0136*q,.0142*q,.0097],m.aro||m.breu);e([ix,iy,zo+.0101],[.0118*q,.0124*q,.0103],m.olho);e([ix,iy,zo+.0174],[.0056*q,.0062*q,.0042],m.breu);e([ix+.0042,iy+.0048,zo+.0181],[.0029,.0031,.0033],m.brilhoO||(m.brilhoO=LZ('#ffffff')));
+  L([E(-.98,.1),E(-.5,t+.42),E(.1,t+.62),E(.65,t+.42),E(1,.6)],.0052,.0032,so,{k:.005,d:.0032});
+  L([E(-1,-.2),E(-.55,t-.18),E(0,t),E(.55,t-.1),E(1,.28),E(1.12+.16*R.cil,.45+.25*R.cil)],.0022,.0009,m.breu,{d:.0082,n:9});
+  L([E(-.95,-.5),E(-.35,-1.02),E(.35,-1),E(1,-.12)],.0026,.002,P_,{k:.005,d:.0024});
+  if(!o.careca){const u=R.sy+(k>0?R.sl:0),S_=[[.0135,.0505-.005*br+u],[.03,.0575+.002*R.sa+u],[.05,.0585+.004*R.sa+u],[.0705*w,.05+.003*br+u]].map(([x,y])=>[k*x,y]);L(S_,.0031*R.se,.0011,lisoF(m.sobr||m.cabelo),{d:.0032,n:6,k:.002})}
+  e([k*.0082*nw,ny-.0025,.098],[.0054*nw,.005,.0068],P_,{k:.006});e([k*.005*nw,ny-.0085,.1035],[.0026,.0018,.0034],m.orbita,{menos:1});e([k*.086*w,.01,-.008],[.01,.024,.016],P_,{k:.006});
+  /* lábio de cima com arco, canto conforme a expressão */
+  L([[0,ly+.0012*R.lh,lz],[k*.0058*R.lw,ly+.0034*R.lh,lz],[k*.0145*R.lw,ly+.0004,lz-.0042],[k*.0245*R.lw,ly-.0032+R.ls,lz-.0125]],.0034*R.lh,.0014,m.labio||P_,{k:.0045,n:9})}
+ e([0,ly-.0092-.001*R.lh,lz-.0058],[.0175*R.lw,.006*R.lh,.0085],m.labio||P_,{k:.004});
+ L([[-.0238*R.lw,ly-.0034+R.ls,lz-.0112],[-.009*R.lw,ly-.0042,lz+.0006],[0,ly-.0052,lz+.0022],[.009*R.lw,ly-.0042,lz+.0006],[.0238*R.lw,ly-.0034+R.ls,lz-.0112]],.0011,.0011,m.boca,{n:6});
+ /* pintas e sardas: [x, y, raio, material] */
+ for(const[x,y,r,M]of R.pt||[])e([x,y,y<-.02?.0885-Math.abs(x)*.55:zf(x,y)+.001],[r,r,r*.8],M)}
+/* cabelo repartido: mechas do risco até a têmpora, para a testa não acabar num boné. x: lugar do risco; b: quanto cobre a testa */
+const lisoF=M=>({...M,t:TEX.liso,r:.4});
+function penteF(m,s,x=0,b=0){for(const k of[-1,1])for(let i=0;i<5;i++)curva([[x+k*.004,.118-b*.2+(i?.016:0),.054-.026*i],[(x+k*.092)*.56+k*.006,.1-b+.02*Math.min(i,2)-.004*i,.056-.03*i],[k*.09,.042-b*.6,.03-.024*i],[k*.09,-.01,.0-.02*i]].map(v=>v.map(q=>q*s)),.0195*s,.013*s,lisoF(m.cabelo),{n:9,k:.0003})}
+/* mecha solta feita de fios grossos trançados em volta do mesmo caminho */
+function fiosF(m,s,P,r,n=3){const Q=suave(P,12);for(let i=0;i<n;i++)curva(Q.map((v,j)=>{const g=i/n*6.283+j*.28;return[(v[0]+Math.sin(g)*r*.62)*s,v[1]*s,(v[2]+Math.cos(g)*r*.62)*s]}),r*.72*s,r*.2*s,lisoF(m.cabelo),{k:.0003})}
 /* cabeça: crânio, rosto, cabelo e o que vai por cima */
 function cabeca(o,m,s){const e=(c,r,M,q={})=>eli(c.map(v=>v*s),r.map(v=>v*s),M,q),c=(a,b,x,y,M,q={})=>cap(a.map(v=>v*s),b.map(v=>v*s),x*s,y*s,M,q);
  if(!o.semRosto&&o.fem)rostoF(o,m,s);else if(!o.semRosto){const v=o.velho||0,br=o.bravo??.5;e([0,.035,-.008],[.088,.1,.104],m.pele);e([0,-.045,.024],[.066,.068,.064],m.pele,{k:.035});e([0,-.094,.066],[.027,.021,.022],m.pele,{k:.022});
@@ -103,7 +119,7 @@ function cabeca(o,m,s){const e=(c,r,M,q={})=>eli(c.map(v=>v*s),r.map(v=>v*s),M,q
   c([0,.042,.097],[0,.002,.114],.0105,.0125,m.pele,{k:.012});e([0,-.0105,.1205],[.0135,.0125,.0125],m.pele,{k:.009});const L_=m.labio||m.pele;for(const k of[-1,1]){c([k*.005,-.0405,.0985],[k*.023,-.0465,.091],.0052,.003,L_,{k:.004});}c([-.013,-.0555,.0945],[.013,-.0555,.0945],.0068,.0068,L_,{k:.005});c([-.026,-.0485,.097],[.026,-.0485,.097],.0024,.0024,m.boca,{menos:1})}
  if(o.lenco){e([0,-.05,.05],[.076,.06,.07],m.lenco||m.capa,{k:.015});cone([0,-.09*s,.015*s],.035*s,.09*s,.085*s,.02,m.lenco||m.capa,{k:.02})}
  if(o.barba){const b=o.barba;e([0,-.075,.05],[.078,.07*b,.06],m.cabelo,{k:.02});e([0,-.13-.06*b,.062],[.062,.1*b,.046],m.cabelo,{k:.04});for(let i=0;i<9;i++){const q=(i-4)/4,l=.13*b*(1-.45*q*q),y=-.1+.045*q*q;c([q*.066,y,.088-.045*q*q],[q*.03+(i%2?.008:-.008),y-l-.05*b,.075-.02*q*q],.019,.004,m.cabelo,{k:.012})}for(let i=0;i<5;i++){const q=(i-2)/2;c([q*.036,-.068,.107-.014*q*q],[q*.026,-.14-.05*b*(1-q*q),.1-.012*q*q],.013,.005,m.cabelo,{k:.01})}for(const k of[-1,1]){c([k*.006,-.03,.112],[k*.046,-.052,.09],.0145,.008,m.cabelo,{k:.01});c([k*.046,-.052,.092],[k*.06,-.082,.082],.008,.003,m.cabelo,{k:.008});e([k*.066,-.045,.03],[.022,.05,.036],m.cabelo,{k:.035})}}
- if(o.cabelo){const h=o.cabelo;e([0,.068,-.03],[.097,.088,.1],m.cabelo,{k:.012});e([0,.0-.05*h,-.066],[.088,.06+.09*h,.05],m.cabelo,{k:.03});for(const k of[-1,1])e([k*.078,.02-.045*h,-.018],[.024,.055+.06*h,.045],m.cabelo,{k:.02})}
+ if(o.cabelo){const h=o.cabelo;e([0,.068,-.03],[.097,.088,.1],m.cabelo,{k:o.fem?.003:.012});e([0,.0-.05*h,-.066],[.088,.06+.09*h,.05],m.cabelo,{k:.03});for(const k of[-1,1])o.fem?e([k*.078,.02-.045*h,-.04],[.02,.055+.06*h,.035],m.cabelo,{k:.004}):e([k*.078,.02-.045*h,-.018],[.024,.055+.06*h,.045],m.cabelo,{k:.02})}
  if(o.trança)curva([[.03,-.02,-.11],[.06,-.16,-.12],[.09,-.32,-.08],[.1,-.42,-.03]].map(v=>v.map(x=>x*s)),.026*s,.014*s,m.cabelo);
  if(o.coroa){const n=7,ou=m.ouro;cone([0,.088*s,-.012*s],.017*s,.101*s,.103*s,.006,ou,{rot:[-.1,0,0]});anel([0,.073*s,-.01*s],.106*s,.008*s,ou,{rot:[-.1,0,0]});for(let i=0;i<n;i++){const g=i/n*6.283,q=o.coroa===2||i!==1&&i!==4,h=q?.038:.014;osso([Math.sin(g)*.106*s,(.118+(q?.006:-.004)-Math.cos(g)*-.011)*s,(Math.cos(g)*.106-.014)*s],[.1*Math.cos(g),g,q?0:.3],()=>{cone([0,(q?.012:0)*s,0],h*s,.021*s,.0045*s,.002,ou);if(q){eli([0,(h+.016)*s,0],[.0095*s,.0095*s,.0095*s],ou);eli([0,-.012*s,.02*s],[.006*s,.009*s,.006*s],m.gema||m.brasa)}})}
   e([0,.098,.098],[.017,.02,.013],m.brasa);for(const k of[-1,1])e([k*.06,.09,.075],[.008,.01,.008],m.gema||m.brasa)}

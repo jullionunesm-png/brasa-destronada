@@ -72,7 +72,7 @@ const pedestal=(x,y)=>x>0&&y>0&&x<W-1&&y<H-1&&hsh(Math.min(x,W-1-x),y,41+ph())>.
 let forno=[],pressa=[],preH='';
 function acende(){forno=[];pressa=[];pedidos.clear();if(temV()){for(const q of quadrosH())for(let d=0;d<8;d++)forno.push(()=>branco(sprHeroi(G.p,d,q)));acendeInim();if(temO())forno.push(...aqueceCV());forno.push(...preparaPoderes(),...preparaEmb());return}for(const q of[6,7,0,1,2,3,4,5])for(let d=0;d<8;d++)forno.push(()=>branco(sprHeroi(G.p,d,q)));forno.push(()=>sprArma());acendeInim()}
 /* os inimigos da área atual (ou da vizinha, quando chamada de dentro de comEst) */
-function acendeInim(){if(G.room%4===3)aqueceBustos();if(PH().key&&G.type==='chefe'){const A=G.area;for(const k of MEC[ph()].k||[])forno.push(()=>{if(A===G.area)branco(sprMec(k))})}
+function acendeInim(){if(G.room%4===3)aqueceBustos();if(PH().key&&G.type==='chefe'){const A=G.area;for(const k of MEC[ph()].k||[])forno.push(()=>{if(A===G.area)branco(sprMec(k))});if(ph()===38)for(let j=0;j<6;j++)forno.push(()=>bocaV(j>>1,j&1))}
  const A=G.area,K=new Set([...(G.ondas||[]).flat().flatMap(k=>k==='*'?PH().pool:[k]),...G.foes.map(e=>e.k)]);if(PH().key&&G.type==='chefe'){K.add(PH().key);PH().pool.forEach(k=>K.add(k))}
  for(const k of K){const b=FOES[k].boss,e={k,id:0,f:[0,1],esc:b?(k==='reflexo'?1.05:ESCB):1.12,cs:!b&&mut('casco')?1:0,stun:0,fz:0};for(const q of temV()&&FIG[k]?['r0','r1','a0','a2','a3','a5','a1','a4','g0','g1']:[0,1,2,3,4].slice(0,b?4:5))for(let d=0;d<8;d++)forno.push(()=>{const a=mundo.id[A];if(A!==G.area&&!a.est)return;comEst(a,()=>{const w=sprInim(e,d,q);if(q==='r0'||q<4)branco(w)})})}}
 /* a verba (pontos por quadro) segue a placa de vídeo: cai quando o quadro atrasa, sobe quando sobra, com teto baixo durante a luta. Figura grande sai em vários quadros.
@@ -293,7 +293,7 @@ function desGolpe(h){if(h.forma==='sala')return desSala(h);if(h.oculto)return;co
   if(h.cai){const y=(1-q)*-7;g.globalAlpha=1;const X=h.x*C,Y=(h.y+y)*C;glow(X,Y,C*.9,ru?'#ff5a1c':c,.9);el(X,Y,C*.26,C*.26,'#3a1a2a');el(X-C*.06,Y-C*.07,C*.12,C*.12,'#ffb01f');luz(h.x,h.y+y,1.6,'#ff7a2a',.6)}}
  else{const a=h.fixo?.8:clamp(1-(h.t-h.tel)/Math.max(.14,h.dur),0,1);g.globalCompositeOperation='lighter';
   if(h.forma==='anel'){forma(h);g.globalAlpha=clamp(1.4-h.raio/h.R,0,1);for(const[w,k]of[[.5,c+'66'],[.26,c],[.08,'#ffffff']]){g.lineWidth=C*w;g.strokeStyle=k;g.stroke()}luz(h.x,h.y,h.raio+1.5,c,.4)}
-  else if(h.forma==='arco'){lamina(h.x,h.y,h.ang,h.ab*1.25,h.r*1.02,.16+.84*(1-a),1,ru?'#e2281c':'#ffb84a',.95,h.r*.36);luz(h.x,h.y,h.r*1.6,c,.8*a)}
+  else if(h.forma==='arco'){if(!h.arde)lamina(h.x,h.y,h.ang,h.ab*1.25,h.r*1.02,.16+.84*(1-a),1,ru?'#e2281c':'#ffb84a',.95,h.r*.36);luz(h.x,h.y,h.r*1.6,c,.8*a)}
   else if(!h.nulo){forma(h);g.globalAlpha=.42*a;g.fillStyle=h.c||(ru?'#ff3a4a':'#ffc24a');g.fill();if(h.forma==='linha'){const w0=h.w;h.w*=.45*a+.05;forma(h);h.w=w0;g.globalAlpha=a;g.fillStyle='#fff';g.fill();luz(h.x+Math.cos(h.ang)*h.L*.3,h.y+Math.sin(h.ang)*h.L*.3,h.L*.5,c,.5)}else luz(h.x,h.y,(h.r||1)*1.6,c,.8*a)}}
  g.restore()}
 /* lâmina: o arco luminoso de um corte */

@@ -45,7 +45,7 @@ const pedraM=i=>()=>{const p=PD(['#6a6478','#575268','#7a7488'][i%3]);cxa([0,.3,
 const eloM=()=>{const o=ACO('#8a86a4',.35);anel([0,.3,0],.13,.035,o,{rot:[1.57,0,0]})};
 /* pinturas do fundo do menu, prontas em fundos-menu.js (geradas por testes/fundos.js); calcular aqui custava 2 s na abertura */
 let FM=null;
-function fundosM(){if(FM)return FM;FM={};for(const k in FUNDOS){const[N,M,u]=FUNDOS[k],c=FM[k]=tela(N,M),i=new Image;i.onload=()=>c.getContext('2d').drawImage(i,0,0);i.src=u}return FM}
+function fundosM(){if(FM)return FM;FM={};let n=Object.keys(FUNDOS).length;for(const k in FUNDOS){const[N,M,u]=FUNDOS[k],c=FM[k]=tela(N,M),i=new Image;i.onload=()=>{c.getContext('2d').drawImage(i,0,0);if(!--n)cenaM=null/* o céu pintado antes disso saiu sem a lua: pinta de novo */};i.src=u}return FM}
 /* emenda uma textura que se repete, do lado a lado da tela; e: altura em centésimos */
 const faixaM=(c,x,y,H,L)=>{const w=c.width/c.height*H;x=((x%w)+w)%w-w;for(;x<L;x+=w)g.drawImage(c,x,y,w+1,H)};
 let abreM=null;/* a câmera desce da lua até o rei uma vez, quando o jogo abre */
