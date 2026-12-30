@@ -6,7 +6,7 @@ const clamp=(v,a,b)=>v<a?a:v>b?b:v, TAU=Math.PI*2, difAng=(a,b)=>{const d=((a-b)
 /* tamanho de cada área em blocos. As passagens ficam sempre no meio: VX0 a VX1 em cima e embaixo, VY0 a VY1 dos lados. Nada no jogo deve usar posição fixa: conte sempre a partir destas */
 const W=30,H=17,VX0=W/2-2,VX1=VX0+4,VY0=(H-3)/2,VY1=VY0+3,VYM=H/2,DIRS=[[0,-1],[1,0],[0,1],[-1,0]];
 let G=null, uid=1, pausado=false, naoSalva=false;
-let meta={ash:0,own:{},cls:'ardan',skin:{},tem:{},moedas:0,bag:[],eq:{},npc:{},mem:{},wmax:0,start:0,mv:3,tut:0,pod:null,build:null};
+let meta={ash:0,own:{},cls:'ardan',skin:{},tem:{},moedas:0,bag:[],eq:{},npc:{},mem:{},wmax:0,start:0,mv:3,tut:0,pod:null,build:null}, tutGuarda=null; /* tutGuarda: o progresso de verdade enquanto o tutorial joga com uma cópia */
 const OP0={dif:1,som:.8,mus:.55,tremor:1,flash:1,res:1440,fx:true,pix:0,numeros:true,mira:true,seta:true,maps:false,pag:true,cheia:true,contraste:false,vibra:true,deita:true,botoes:1,mini:1};
 let op={...OP0}, tune={ehp:100,edmg:1,all:false,jan:0};
 /* nome, texto, dano, janela, ritmo, corte final no dano, vida dos inimigos */
@@ -17,7 +17,7 @@ try{const s=JSON.parse(localStorage.getItem('brasa1'));if(s){Object.assign(meta,
 if(meta.pv<17){meta.pv=17;op.res=Math.max(op.res,1440)}if(!s.op&&s.tune&&s.tune.maps)op.maps=true}}catch{}
 /* até a v11 o corte automático de resolução ficava salvo e deixava tudo embaçado para sempre: desfaz uma vez */
 if(!op.nit){op.res=Math.max(op.res,1440);op.nit=1}
-const save=()=>{if(typeof naoSobe!=='undefined'&&naoSobe)return;/* vai recarregar com o progresso da conta */try{localStorage.setItem('brasa1',JSON.stringify({meta,op}));if(typeof mudouSave==='function')mudouSave()}catch{}};
+const save=()=>{if(typeof naoSobe!=='undefined'&&naoSobe)return;/* vai recarregar com o progresso da conta */try{localStorage.setItem('brasa1',JSON.stringify({meta:tutGuarda||meta,op}));if(!tutGuarda&&typeof mudouSave==='function')mudouSave()}catch{}};
 const has=c=>G.cards[c]||0, rl=k=>G.rel.includes(k);
 const ehChefe=n=>n>0&&n%4===0&&n<=ROOMS, boss=e=>!!FOES[e.k].boss;
 /* ---- equilíbrio ---- */

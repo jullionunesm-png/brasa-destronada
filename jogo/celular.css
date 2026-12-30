@@ -204,3 +204,13 @@ body{overscroll-behavior:none;-webkit-touch-callout:none}button{touch-action:man
 @media (max-height:420px){.toque #ov .painel.menu .mn span{display:none}.toque #ov .painel.menu .mn .ir span{display:block}.toque #ov .painel.menu .mn button{min-height:46px}}
 .toque #ov .painel.menu .mn.tres .modo{grid-template-columns:minmax(0,1fr);padding:5px 2px}.toque #ov .painel.menu .mn.tres .modo b{font-size:13px}.toque #ov .painel.menu .mn.tres .modo span{display:none}
 @media (max-width:420px){.toque #ov .painel.menu .mn button:not(.modo):not(.ir) b{font-size:12px}}
+/* tutorial */
+.toque #tut{left:50%;transform:translateX(-50%);top:var(--st_);width:min(calc(100vw - 2*max(var(--sl) + 40vw,214px)),400px);min-width:44vw;gap:6px;grid-template-columns:minmax(0,1fr);padding:7px 11px 9px}.toque #tut small{font-size:11px}.toque #tut b{font-size:16px}.toque #tut p{font-size:13px;line-height:1.35;margin-top:1px}.toque #tut i{margin-top:5px}
+.toque #tutP{position:static;font-size:13px;min-height:40px;padding:4px 12px}
+.toque.tutorial #cantoT [data-m=ficha]{display:none}
+.toque[data-tut=atq] #toques [data-t=atq],.toque[data-tut=contra] #toques [data-t=contra],.toque[data-tut=esquiva] #toques [data-t=esquiva]{outline:3px solid #ffd86a;outline-offset:3px;border-radius:50%}
+.toque[data-tut=mover] #alav:not(.on){opacity:1;border-color:#ffd86a}
+/* deitado: painel baixo entre a vida e a pausa; o botão de pular fica embaixo da vida, para não tapar a sala */
+@media (orientation:landscape){.toque #tut{left:calc(var(--sl) + 288px);right:calc(var(--sr) + 70px);width:auto;min-width:0;max-width:470px;transform:none;overflow:visible}.toque #tut::after{border-radius:0 0 10px 10px}.toque #tut :is(small,b){display:inline;margin-right:8px}.toque #tut i{position:absolute;right:12px;top:14px;margin:0}.toque #tutP{position:absolute;left:-288px;top:60px}}
+@media (orientation:portrait){.toque.tutorial #aviso{top:calc(var(--st_) + 204px)}.toque #tut{top:calc(var(--st_) + 64px);width:calc(100vw - 2*var(--sl));grid-template-columns:minmax(0,1fr) auto}.toque .resT{grid-template-columns:1fr}}
+@media (orientation:landscape){.toque .resT{gap:6px}.toque .resT li{padding:5px 10px}.toque .resT+.lista{display:grid;grid-template-columns:1fr 1fr}.toque .resT+.lista .ir{grid-column:1/-1}}

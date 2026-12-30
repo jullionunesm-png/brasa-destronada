@@ -204,3 +204,16 @@ body[data-tmini="0"] #jogo #mini{display:none}
 @keyframes brilhaM{0%{transform:translateX(-140%) skewX(-18deg)}30%,100%{transform:translateX(620%) skewX(-18deg)}}
 /* com partida guardada são três jeitos de jogar lado a lado: ícone em cima, como os quadros */
 #ov .painel.menu .mn.tres .modo{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;align-content:start}#ov .painel.menu .mn.tres .modo .ic{grid-row:auto}#ov .painel.menu .mn.tres .modo b{font-size:calc(var(--u)*1.55)}
+/* tutorial: painel do passo em cima, botão da vez aceso e o resto do painel escondido */
+#tut{position:absolute;left:calc(var(--u)*36);top:calc(var(--u)*1.6);width:min(calc(100vw - var(--u)*46),calc(var(--u)*54));display:grid;grid-template-columns:minmax(0,1fr) auto;gap:calc(var(--u)*1.4);align-items:center;padding:calc(var(--u)*1) calc(var(--u)*1.4) calc(var(--u)*1.3);background:linear-gradient(180deg,#2a2150f2,#120f20f2);border:1px solid #cfa85a88;border-radius:10px;overflow:hidden}
+#tut::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:4px;background:linear-gradient(90deg,#a878ff,#f0cf7f);transform-origin:0 0;transform:scaleX(var(--q,0));transition:transform .3s cubic-bezier(.23,1,.32,1)}
+#tut small{display:block;color:#e3b95c;font-weight:600}#tut b{display:block;font:700 calc(var(--u)*2)/1.15 var(--ser);color:#f8efda}#tut p{margin-top:.25em;font-size:calc(var(--u)*1.4);line-height:1.45;color:#eee8f8;text-wrap:pretty}
+#tut kbd{font:700 .92em/1.2 var(--tit);background:#f8e9d1;color:#151324;padding:.1em .5em;border-radius:4px;white-space:nowrap}#tut.ok b{color:#9be58a}
+#tut i{display:flex;gap:.4em;margin-top:.55em}#tut i>*{width:1.5em;height:.45em;border-radius:2px;background:#ffffff2b}#tut i>s{background:#f0cf7f}
+#tutP{pointer-events:auto;font:700 calc(var(--u)*1.25)/1.2 var(--tit);color:#eadfff;background:#0d0a1a;border:1px solid #a878ff99;border-radius:8px;padding:.7em 1em;white-space:nowrap}#tutP:hover:where(:not(.toque *)),#tutP:focus-visible{color:#fff;border-color:#fff;outline:2px solid #fff}
+body.pronto:not(.tutorial) #tut{display:none}body.menu.pronto #tut{visibility:hidden}
+.tutorial :is(#cadeia,#ecos,#poderes>.fn,#poderes>.vazio,#dica,#obj,#ouro,#cinza,#mis,#hud .tr #mini){display:none}
+.resT{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*.7)}.resT li{background:linear-gradient(180deg,#2a2447,#1c1833);border:1px solid #cfa85a55;border-radius:10px;padding:.7em .9em;color:#ddd6ec}.resT b{display:block;font-family:var(--tit);color:#f0cf7f}.resT li:first-child b{color:#ff8f98}.resT li:nth-child(3) b{color:#c39bff}.resT li:nth-child(4) b{color:#7fe8a0}
+body[data-tut=p0] #poderes>div:nth-child(1),body[data-tut=cura] #poderes>.tok{outline:3px solid #ffd86a;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){#tut::after{transition:none}}
+.tutorial #aviso{top:30%}
