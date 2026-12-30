@@ -27,15 +27,6 @@ body:not(.toque) #ov.menu{background:linear-gradient(90deg,#07051af2 0,#07051acc
 .painel.menu{gap:calc(var(--u)*1.35);padding-left:4.6vw}.painel.menu .titulo p{max-width:44ch;margin-top:.5em;color:#d6d0ea;text-shadow:0 1px 3px #05031a}
 .logo{height:min(27vh,calc(var(--u)*15.6))}
 .painel.menu .lista{grid-template-columns:minmax(0,calc(var(--u)*35));gap:0}.painel.menu .lista button{min-width:0}
-body:not(.toque) .painel.menu .lista:not(.curta) button:not(.ir){position:relative;min-height:calc(var(--u)*3.25);grid-template-columns:calc(var(--u)*2.4) calc(var(--u)*13.2) 1fr;align-items:center;column-gap:calc(var(--u)*.9);padding:.15em .8em;background:none;border:0;border-radius:0;box-shadow:none;border-bottom:1px solid #cfa85a2e;transition:none}
-body:not(.toque) .painel.menu .lista:not(.curta) button:not(.ir)::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#8a4dffb8,#8a4dff33 62%,#8a4dff00);border-left:3px solid #f0c96a;opacity:0;transform:scaleX(.7);transform-origin:0 50%;transition:opacity .14s,transform .16s cubic-bezier(.23,1,.32,1)}
-body:not(.toque) .painel.menu .lista:not(.curta) button:not(.ir)>*{position:relative;grid-row:1}
-body:not(.toque) .painel.menu .lista:not(.curta) button:not(.ir) .ic{color:#e2b860}.painel.menu .lista:not(.curta) .ic svg{width:calc(var(--u)*1.75);height:calc(var(--u)*1.75);margin:auto}
-body:not(.toque) .painel.menu .lista:not(.curta) button:not(.ir) b{font-family:var(--ser);font-weight:700;white-space:nowrap;font-size:calc(var(--u)*1.72);color:#f6ecd6;letter-spacing:.005em}
-body:not(.toque) .painel.menu .lista:not(.curta) button:not(.ir) span{color:#bdb4d8;font-size:.95em}
-body:not(.toque) .painel.menu .lista:not(.curta) button:not(.ir):is(:hover,:focus-visible){transform:none;padding-left:.8em}
-body:not(.toque) .painel.menu .lista:not(.curta) button:not(.ir):is(:hover,:focus-visible)::before{opacity:1;transform:none}
-body:not(.toque) .painel.menu .lista:not(.curta) button:not(.ir):is(:hover,:focus-visible) :is(b,span,.ic){color:#fff}
 .painel.menu .lista .ir{min-height:calc(var(--u)*5);margin-bottom:calc(var(--u)*.6)}.painel.menu .lista .ir b{font-family:var(--ser);font-size:calc(var(--u)*2.4)}
 .lista button.ir{background:linear-gradient(180deg,#fbe9bd,#e9bd63 52%,#c98f35);border:1px solid #fff4d2;box-shadow:0 0 0 1px #3a220a,0 0 0 2px #cfa85a88,0 6px 18px #05031a99}
 .painel.menu .lista.curta{display:flex;gap:calc(var(--u)*.7)}.painel.menu .lista.curta button{min-height:calc(var(--u)*2.7);padding-inline:1.2em;background:#120e2acc;border-color:#cfa85a55;box-shadow:none}.painel.menu .lista.curta b{font-size:calc(var(--u)*1.2)}
@@ -196,3 +187,20 @@ body[data-tmini="0"] #jogo #mini{display:none}
 #poderes>div:nth-child(1){--f:var(--r0)}#poderes>div:nth-child(2){--f:var(--r1)}#poderes>div:nth-child(3){--f:var(--r2)}#poderes>div:nth-child(4){--f:var(--r3)}
 .tpP{font-style:normal;font-weight:700;color:var(--tc);font-size:calc(var(--u)*1.05);line-height:1.3}
 .grausM .gV{border-color:#ff5a6e;color:#ff9aa6}.grausM .gV[aria-pressed=true]{background:#7a1626;color:#fff}.avV{border-left:3px solid #ff5a6e;padding-left:.8em;color:#ffc2c9}.avV b{color:#ff7d8d}
+
+/* ---- menu inicial em grade: uma ação grande, os jeitos de jogar em cartões e a coleção em quadros (#ov ganha das regras antigas) ---- */
+#ov .painel.menu .lista.mn{grid-template-columns:repeat(12,minmax(0,1fr));width:min(calc(var(--u)*42),92vw);gap:calc(var(--u)*.6);column-gap:calc(var(--u)*.6)}
+#ov .painel.menu .mn button{grid-column:span 3;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-content:start;text-align:center;row-gap:calc(var(--u)*.3);width:auto;min-width:0;min-height:0;padding:calc(var(--u)*.8) calc(var(--u)*.4);background:linear-gradient(180deg,#2a2150e6,#140f2ce6);border:1px solid #cfa85a40;border-radius:10px;box-shadow:inset 0 1px 0 #ffffff14,0 4px 12px #05031a80;--t:#f0c96a;transition:transform .12s,border-color .12s}
+#ov .painel.menu .mn .ic{grid-row:auto;color:var(--t)}#ov .painel.menu .mn .ic svg{width:calc(var(--u)*2.1);height:calc(var(--u)*2.1);margin:auto}
+#ov .painel.menu .mn b{grid-row:auto;font-family:var(--ser);font-size:calc(var(--u)*1.55);color:#f8efda}#ov .painel.menu .mn span{display:block;font-size:max(11px,calc(var(--u)*1.05));line-height:1.2;color:#c3bbe0}
+#ov .painel.menu .mn .modo{grid-column:span 6;grid-template-columns:calc(var(--u)*2.6) minmax(0,1fr);justify-items:start;text-align:left;align-content:center;column-gap:calc(var(--u)*.8);padding-inline:calc(var(--u)*.9);--t:#c39bff;border-color:#a878ff66;background:linear-gradient(120deg,#3b2874e6,#181234e6 70%)}#ov .painel.menu .mn.tres .modo{grid-column:span 4}
+#ov .painel.menu .mn .modo .ic{grid-row:1/span 2;align-self:center}#ov .painel.menu .mn .modo b{font-size:calc(var(--u)*1.75)}
+#ov .painel.menu .mn button:nth-last-child(4){--t:#6fd6ff}#ov .painel.menu .mn button:nth-last-child(3){--t:#ffc65c}#ov .painel.menu .mn button:nth-last-child(2){--t:#7fe8a0}#ov .painel.menu .mn button:last-child{--t:#ff8fb8}
+#ov .painel.menu .mn button:not(.ir):is(:focus-visible,:hover:where(:not(.toque *))){transform:translateY(-3px);border-color:var(--t);outline:2px solid var(--t);outline-offset:-1px;padding-left:calc(var(--u)*.4)}#ov .painel.menu .mn .modo:is(:focus-visible,:hover:where(:not(.toque *))){padding-left:calc(var(--u)*.9)!important}
+#ov .painel.menu .mn .ir{grid-column:1/-1;position:relative;overflow:hidden;grid-template-columns:calc(var(--u)*4) minmax(0,1fr);justify-items:start;text-align:left;align-content:center;column-gap:calc(var(--u)*1);min-height:calc(var(--u)*7);margin:0 0 calc(var(--u)*.2);padding:calc(var(--u)*.7) calc(var(--u)*1.4);background:linear-gradient(180deg,#fbe9bd,#e9bd63 52%,#c98f35);border:1px solid #fff4d2;box-shadow:0 0 0 2px #cfa85a88,0 8px 24px #05031aaa}
+#ov .painel.menu .mn .ir .ic{grid-row:1/span 2;align-self:center;color:#5a3a0c}#ov .painel.menu .mn .ir .ic svg{width:calc(var(--u)*3.4);height:calc(var(--u)*3.4)}#ov .painel.menu .mn .ir b{font-size:calc(var(--u)*3.1);color:#1c1330}#ov .painel.menu .mn .ir span{font-size:max(12px,calc(var(--u)*1.25));color:#3d2c14}
+#ov .painel.menu .mn .ir:is(:focus-visible,:hover:where(:not(.toque *))){outline:3px solid #fff;outline-offset:1px}
+@media (prefers-reduced-motion:no-preference){#ov .painel.menu .mn .ir::after{content:"";position:absolute;top:0;bottom:0;left:0;width:22%;background:linear-gradient(90deg,#fff0,#fff9,#fff0);transform:translateX(-140%) skewX(-18deg);animation:brilhaM 4.5s ease-in-out 2.5s infinite;pointer-events:none}}
+@keyframes brilhaM{0%{transform:translateX(-140%) skewX(-18deg)}30%,100%{transform:translateX(620%) skewX(-18deg)}}
+/* com partida guardada são três jeitos de jogar lado a lado: ícone em cima, como os quadros */
+#ov .painel.menu .mn.tres .modo{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;align-content:start}#ov .painel.menu .mn.tres .modo .ic{grid-row:auto}#ov .painel.menu .mn.tres .modo b{font-size:calc(var(--u)*1.55)}

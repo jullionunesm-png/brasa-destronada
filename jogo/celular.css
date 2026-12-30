@@ -194,3 +194,13 @@ body{overscroll-behavior:none;-webkit-touch-callout:none}button{touch-action:man
  .toque #ov.podch .painel{grid-template-columns:1fr auto;height:100dvh;align-content:center;padding-block:8px}.toque .painel.podch .pch{grid-column:1/-1;grid-template-columns:minmax(0,38%) 1fr;gap:14px}.toque .painel.podch .pchB{grid-column:1;gap:6px}.toque .pchB button{height:58px;position:relative}.toque .pchB img{position:absolute;inset:0;height:100%;aspect-ratio:auto;opacity:.45}.toque .pchB b{position:relative;font-size:13px;text-shadow:0 1px 3px #000}.toque .painel.podch>.ir{position:static;width:auto;min-height:58px;margin:0;padding:4px 14px}
  .toque #ov .painel.troca .cabT p{max-width:52vw}}
 @media (orientation:portrait){.toque .bldS{grid-template-columns:1fr 1fr}.toque .bldG{grid-template-columns:1fr 1fr;gap:8px}.toque .bldC b{font-size:15px}.toque .painel.podch .pch{grid-template-columns:1fr;gap:10px}.toque .pchB{grid-template-columns:1fr 1fr;gap:8px}.toque .pchB button{grid-template-columns:72px 1fr;align-items:center;min-height:52px}.toque .pchB img{height:100%;aspect-ratio:auto}.toque .pchB b{font-size:13px}}
+
+/* menu em grade no celular: quadros baixos, para a cena continuar aparecendo e nada cortar com a barra do navegador */
+.toque #ov .painel.menu .lista.mn{width:100%;gap:6px}
+@media (orientation:landscape){.toque #ov .painel.menu .lista.mn{width:min(52vw,440px)}}
+.toque #ov .painel.menu .mn button{min-height:52px;padding:5px 2px;row-gap:2px}.toque #ov .painel.menu .mn .ic svg{width:19px;height:19px}.toque #ov .painel.menu .mn b{font-size:14px}.toque #ov .painel.menu .mn span{font-size:10.5px}
+.toque #ov .painel.menu .mn .modo{grid-template-columns:22px minmax(0,1fr);column-gap:7px;padding:5px 8px}.toque #ov .painel.menu .mn .modo b{font-size:15px}
+.toque #ov .painel.menu .mn .ir{grid-template-columns:30px minmax(0,1fr);column-gap:10px;min-height:56px;padding:6px 14px}.toque #ov .painel.menu .mn .ir .ic svg{width:28px;height:28px}.toque #ov .painel.menu .mn .ir b{font-size:23px}.toque #ov .painel.menu .mn .ir span{font-size:11.5px}
+@media (max-height:420px){.toque #ov .painel.menu .mn span{display:none}.toque #ov .painel.menu .mn .ir span{display:block}.toque #ov .painel.menu .mn button{min-height:46px}}
+.toque #ov .painel.menu .mn.tres .modo{grid-template-columns:minmax(0,1fr);padding:5px 2px}.toque #ov .painel.menu .mn.tres .modo b{font-size:13px}.toque #ov .painel.menu .mn.tres .modo span{display:none}
+@media (max-width:420px){.toque #ov .painel.menu .mn button:not(.modo):not(.ir) b{font-size:12px}}
