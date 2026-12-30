@@ -36,8 +36,8 @@ vec3 c2(int i){float f=tx(i,5).z;return pow(vec3(floor(f/65536.),floor(mod(f,655
 void mat(vec3 p,out vec3 c,out vec4 m,out float hh,out float pt){c=vec3(0);m=vec4(.8,0,0,0);float d=9.,h;vec4 e;hh=0.;pt=0.;vec3 q=p;int ib=0;float bd=1.,tt=dot(p-O_,D_);for(int j=0;j<n;j++){if(max(TN[j]-tt,tt-TF[j])*.6>max(d,0.)+.05)continue;int i=L[j];float x=pr(i,p,e);vec4 k=tx(i,6),z=tx(i,7);if(e.x>99.){if(-x>d-.004){d=-x;c=k.rgb;m=z;pt=k.a;}continue;}
   if(e.y>.001){d=sm(d,x,e.y,h);bd=h<.5?1.-2.*h:min(bd,2.*h-1.);}else{h=x<d?0.:1.;d=min(d,x);if(h<.5)bd=1.;}c=mix(k.rgb,c,h);m=mix(z,m,h);if(h<.5){pt=k.a;ib=i;q=lc(i,p);if(int(e.x+.5)==3)q.y+=float(i)*.37;}}
  float s=m.w;vec3 u=q*s;if(pt<.5)return;
- if(pt<1.5){float a=fb(u*vec3(9,2.5,9));hh=a*.02+ns(u*vec3(90,90,90))*.0022;c*=.62+.62*a;c*=.9+.2*ns(u*vec3(60,4,60));}
- else if(pt<2.5){float a=fb(u*14.);hh=a*.007+ns(u*70.)*.002;c*=.55+.8*a;m.x-=.15*a;}
+ if(pt<1.5){float a=fb(u*vec3(9,2.5,9));bool sa=int(tx(ib,5).x+.5)==5;float w=ns((sa?u*vec3(13,1.2,13):u*vec3(6.5,14,6.5))+ns(u*4.)*1.6),r=1.-abs(w*2.-1.);r*=r;hh=a*.014+r*.034+ns(u*vec3(90,90,90))*.0022;c*=(.62+.5*a)*(.5+.95*r)*mix(.72,1.,smoothstep(0.,.55,bd));c*=.9+.2*ns(u*vec3(60,4,60));}
+ else if(pt<2.5){float a=fb(u*14.),r=1.-abs(ns(u*vec3(9,20,9)+3.)*2.-1.);r*=r;hh=a*.007+r*.016+ns(u*70.)*.002;c*=(.5+.75*a)*(.66+.7*r);m.x-=.15*a+.12*r;}
  else if(pt<3.5){float a=fb(u*11.),b=ns(u*vec3(130,14,130)),r=smoothstep(.5,.72,fb(u*7.+9.));hh=a*.006+b*.0014;c*=.72+.42*a;c=mix(c,vec3(.085,.045,.028),r*.55);m.x+=r*.35+b*.1;m.y*=1.-r*.7;}
  else if(pt<4.5){float a=fb(u*7.),k=abs(ns(u*5.)-.5),k2=abs(ns(u*11.+4.)-.5);float g=(1.-smoothstep(0.,.03,k))*smoothstep(.45,.6,ns(u*2.3)),b=ns(u*vec3(3.4,6.,3.4)+2.)*.7+ns(u*8.)*.3,z=b*4.,i=floor(z);b=(i+smoothstep(.25,.75,z-i))/4.;hh=b*.016-g*.012;c=max(mix(vec3(dot(c,vec3(.3,.59,.11))),c,1.12),0.);c*=(.50+1.05*b)*(1.-.55*g)*(1.+.26*smoothstep(.58,.66,ns(u*vec3(9.,30.,9.)))-.22*smoothstep(.62,.68,ns(u*vec3(24.,7.,24.)+20.)));c=mix(c,c*vec3(1.15,1.02,.84),ns(u*1.7+6.)*.6);}
  else if(pt<5.5){float a=ns(u*vec3(75,7,75)),b=ns(u*vec3(28,3,28)+5.);hh=a*.007+b*.014;c*=.4+.65*a+.55*b;}
@@ -50,6 +50,7 @@ void mat(vec3 p,out vec3 c,out vec4 m,out float hh,out float pt){c=vec3(0);m=vec
  else if(pt<12.5){/* brocado: losangos bordados na segunda cor */vec2 g=vec2(atan(q.x,q.z)*.17,q.y)*s*15.;g.x+=step(1.,mod(g.y,2.))*.5;vec2 f=fract(g)-.5;float l=abs(f.x)+abs(f.y)*.8,a=fb(u*vec3(9,2.5,9)),r=clamp(1.-smoothstep(.02,.055,abs(l-.31))+1.-smoothstep(.07,.11,l),0.,1.)*(.55+.6*ns(u*vec3(90,160,90)));hh=a*.02+r*.005;c*=.62+.62*a;c=mix(c,c2(ib),clamp(r,0.,1.)*.85);m.x-=r*.35;m.y=r*.5;}
  else if(pt<13.5){/* metal gravado: volutas em baixo relevo */vec2 g=vec2(atan(q.x,q.z)*.17,q.y)*s*52.;float w=sin(g.x+sin(g.y)*1.6)*cos(g.y+cos(g.x)*1.6),r=smoothstep(.02,.16,abs(w)),a=fb(u*11.);hh=r*.007+a*.004;c*=(.34+.72*r)*(.75+.4*a);m.x+=(1.-r)*.3;}
  else if(pt<14.5){/* rocha com veios acesos na segunda cor */float a=fb(u*7.),k=abs(ns(u*4.6+ns(u*9.)*.5)-.5),w=.012+.05*ns(u*2.3+3.),g=1.-smoothstep(w*.45,w,k),b=1.-smoothstep(w,w*3.6,k);hh=a*.03-b*.02;c*=(.5+.85*a)*(1.-.5*b);c+=c2(ib)*b*.22;c=mix(c,c2(ib),g);m.z=max(m.z,g);}
+ else if(pt>16.5){/* pele sobre músculo: fibras, veias saltadas e sangue por baixo */float a=fb(u*18.),f=ns(u*vec3(40,6,40)),v=(1.-smoothstep(0.,.05,abs(ns(u*6.+ns(u*11.)*.5)-.5)))*smoothstep(.5,.66,ns(u*2.7+3.));hh=a*.004+f*.009+v*.008;c*=(.5+.36*a+.2*f)*mix(.42,1.,smoothstep(0.,.62,bd));c=mix(c,c*vec3(1.16,.7,.64),smoothstep(.45,.75,ns(u*3.4))*.6);c=mix(c,c*vec3(.72,.78,.95),v*.5);}
  else if(pt>15.5){/* pele de asa: escura no pulso, segunda cor na borda, com nervuras */float r=length(q.xy)*s,t=atan(q.x,q.y),a=fb(u*3.),k=abs(ns(vec3(t*7.+ns(u*2.5)*1.6,r*1.1,3.))-.5),f=abs(ns(u*4.2+8.)-.5);float g=1.-smoothstep(.02,.09,k),b=1.-smoothstep(.01,.05,f);c=mix(c*(.55+.7*a),c2(ib)*(.7+.5*a),smoothstep(.55,2.9,r+a*.7-.35));c*=1.-.5*g-.22*b;hh=g*.012+b*.005;}
  else{/* vidro */float a=ns(u*5.);hh=a*.003;c*=.8+.4*a;}
  hh*=smoothstep(0.,.7,bd);/* o relevo some na emenda de duas peças, senão aparece um risco */}
@@ -71,10 +72,11 @@ void main(){vec2 u=V.xy+gl_FragCoord.xy/S*V.zw;vec3 a=R*u.x+U*u.y-F*6.;cull(a,F,
  gr-=nn*dot(gr,nn);nn=normalize(nn-clamp(gr,-1.4,1.4)*.75);
  /* quina gasta: metal e pedra clareiam na aresta e juntam sujeira no fundo */
  bool du=m.y>.3||(pt>3.5&&pt<4.5)||(pt>13.5&&pt<14.5);if(du&&m.z<.5){float g=smoothstep(.05,.3,cu)*(.35+.9*fb(p*23.));c=mix(c,c*1.7+.035,clamp(g,0.,1.)*.75);m.x=max(.12,m.x-g*.12);c*=mix(.5,1.,smoothstep(.15,.75,ao));}
- float nl=dot(nn,kd);float wr=pt>8.5&&pt<9.5?.25:.0;float df=clamp((nl+wr)/(1.+wr),0.,1.);
+ /* pano, couro e pele: aresta clara e vinco escuro, como pincelada */if(!du&&m.z<.5&&pt>.5)c*=(1.+.5*smoothstep(.05,.45,cu))*mix(vec3(.5,.36,.42),vec3(1.06),smoothstep(.12,.82,ao));
+ float nl=dot(nn,kd);float wr=pt>8.5&&pt<9.5||pt>16.5?.25:.0;float df=clamp((nl+wr)/(1.+wr),0.,1.);
  float met=m.y,ro=clamp(m.x,.12,1.);vec3 vv=-F,hv=normalize(kd+vv);float nv=max(dot(nn,vv),.02),nh=max(dot(nn,hv),0.),al=ro*ro,dd=al*al/(3.1416*pow(nh*nh*(al*al-1.)+1.,2.));
  vec3 f0=mix(vec3(.04),c,met),fr=f0+(1.-f0)*pow(1.-max(dot(hv,vv),0.),5.);
- vec3 col=c*(1.-met)*(LC*df*sh*2.05+mix(vec3(.07,.06,.065),vec3(.22,.26,.35),nn.y*.5+.5)*ao*1.15);
+ vec3 col=c*(1.-met)*(LC*df*sh*2.4+mix(vec3(.075,.05,.075),vec3(.2,.24,.36),nn.y*.5+.5)*ao*1.08);
  if(wr>0.)col+=c*vec3(.5,.12,.06)*clamp(.35-abs(nl),0.,1.)*sh*.8;
  col+=fr*min(dd*.25/(nv*.6+.2),6.)*df*sh*LC*2.2;
  vec3 rf=reflect(F,nn);col+=mix(vec3(.03),c,met)*env(rf)*(met>.3?2.35:(1.-ro)*3.)*ao*(1.-ro*.55);
@@ -104,8 +106,8 @@ const mpos=([x,y,z],r)=>{const m=r?mrot(...r):[1,0,0,0,0,1,0,0,0,0,1,0];m[3]=x;m
 function osso(p,r,f){MV.push(mul(MV[MV.length-1],mpos(p,r)));f();MV.pop()}
 const linr=v=>Math.pow(v/255,2.2), corL=h=>{if(h.length===4)h='#'+h[1]+h[1]+h[2]+h[2]+h[3]+h[3];const n=parseInt(h.slice(1,7),16);return[linr(n>>16),linr(n>>8&255),linr(n&255)]};
 /* material: cor, textura, aspereza, metal, emissão, escala */
-const TEX={liso:0,pano:1,couro:2,aco:3,pedra:4,pelo:5,malha:6,gelo:7,madeira:8,pele:9,brasa:10,escama:11,brocado:12,gravado:13,veios:14,vidro:15,asa:16};
-const RUG={liso:[.6,0],pano:[.95,0],couro:[.62,0],aco:[.36,.95],pedra:[.9,0],pelo:[.75,0],malha:[.42,.8],gelo:[.16,0],madeira:[.75,0],pele:[.6,0],brasa:[.9,0],escama:[.45,.1],brocado:[.85,0],gravado:[.32,.95],veios:[.85,0],vidro:[.1,0],asa:[.55,0]};
+const TEX={liso:0,pano:1,couro:2,aco:3,pedra:4,pelo:5,malha:6,gelo:7,madeira:8,pele:9,brasa:10,escama:11,brocado:12,gravado:13,veios:14,vidro:15,asa:16,musc:17};
+const RUG={liso:[.6,0],pano:[.95,0],couro:[.62,0],aco:[.36,.95],pedra:[.9,0],pelo:[.75,0],malha:[.42,.8],gelo:[.16,0],madeira:[.75,0],pele:[.6,0],brasa:[.9,0],escama:[.45,.1],brocado:[.85,0],gravado:[.32,.95],veios:[.85,0],vidro:[.1,0],asa:[.55,0],musc:[.5,0]};
 const mt=(c,t='pano',o={})=>({c:corL(c),t:TEX[t],r:o.r??RUG[t][0],m:o.m??RUG[t][1],e:o.e||(t==='brasa'?1:0),s:o.s||1,c2:o.c2?parseInt(o.c2.slice(1,7),16):0});
 /* h: meia altura ao longo do eixo y da peça; b: raio em volta desse eixo. Servem para descartar o que não encosta no raio */
 function pecaV(t,p,M,m,b,k=0,x=0,h=0){const w=mul(MV[MV.length-1],M);PV.push({t,p,w,m,b:b+k+.02,k,x,h})}

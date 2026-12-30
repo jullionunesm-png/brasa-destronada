@@ -86,7 +86,7 @@ const LONGE=()=>ARMAS[G.w][0].t!==undefined, girou=p=>{const s=p.at.s;return cla
 function quadroH(p){if(p.cg>0&&p.est==='livre'){const k=cargaDe(p);return'q'+(k<.34?0:k<1?1:2)+(mexe()&&Math.hypot(p.vx||0,p.vy||0)>.6?((p.anda*.9*4|0)%4)*2:'s')}if(p.at){const s=p.at.s,u=p.t*p.at.v,h=s.h;if(s.t!==undefined)return u<h*.9?'estoca0':'estoca1';if(s.mv==='giro'){const k=girou(p);return k<=0?'giro0':k<1?'giro1':'giro2'}
   let k=u<h*.6?'0':u<h*.92?'01':u<h+.045?'1':u<h+.1?'12':'2';if(IN.toque&&k.length>1)k=k[0];return s.mv+k}
  if(p.est==='contra')return p.reb>0?'rebate':'contra';if(p.est==='exec'){const x=p.ex;if(x==='tiro')return p.t<.1?'estoca0':'estoca1';if(x==='esmaga')return p.t<.13?'salto0':p.t<.3?'salto1':'salto2';if(x==='retalha')return p.t<.07?'corte0':p.t<.15?'corte1':p.t<.23?'volta1':p.t<.32?'corte1':'corte2';return p.t<.07?'passa0':p.t<.12?'passa1':'passa2'}
- if(p.est==='dor')return'recua';if(!mexe())return'r0';if(p.est==='esq')return'desliza';if(Math.hypot(p.vx||0,p.vy||0)>.6)return'a'+((p.anda*.72*8|0)%8+8)%8;return'r'+((tR*1.4|0)%2)}
+ if(p.est==='dor')return'recua';if(!mexe())return'r0';if(p.est==='esq')return'desliza';if(Math.hypot(p.vx||0,p.vy||0)>.6)return'a'+((p.anda*.72*8|0)%8+8)%8;return tR*.21%1<.12?'r2':'r'+((tR*1.4|0)%2)}
 /* o giro troca de direção em vez de pose: oito lados já prontos dão a volta inteira */
 const direcaoH=p=>{if(!p.at)return dir8(p.f);const s=p.at.s;let a=p.at.ang;if(s.mv==='giro')a+=girou(p)*TAU*(s.volta||1);return dir8([Math.cos(a),Math.sin(a)])};
 /* poses que a arma atual usa, das mais importantes para as do meio do caminho */

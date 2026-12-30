@@ -15,7 +15,7 @@ function passoB(e){const m=molaB(e),dt=clamp(tR-m.t,0,.05);m.t=tR;if(!mexe()){m.
  for(let k=0;k<2;k++){const d=dt/2;m.v+=((alvo-m.x)*150-m.v*11)*d;m.x+=m.v*d}m.x=clamp(m.x,-.5,.5);
  const abre=bate?1.55:h?1-.38*avisa:1;m.ab+=(abre-m.ab)*Math.min(1,dt*(bate?22:7));m.g+=dt*(h?1+3.2*avisa:1.05);return m}
 /* figura em faixas: cada uma anda um pouco mais que a de baixo, e o corpo dobra em vez de tombar duro */
-function poeDobra(q,x,y,m,{sx=1,sy=1,rot=0,a=1,cor,ca=1}){const s=q.s,W=q.c.width,H=q.c.height,oy=(OY(q)-90)*s,ox=(OX(q)-50)*s,N=16,pe=-oy,alt=Math.max(1,pe);g.save();g.translate(x*C,y*C);if(rot)g.rotate(rot);g.scale(sx,sy);
+function poeDobra(q,x,y,m,{sx=1,sy=1,rot=0,a=1,cor,ca=1}){const s=q.s,W=q.c.width,H=q.c.height,oy=(OY(q)-90)*s,ox=(OX(q)-50)*s,N=m.n||16,pe=-oy,alt=Math.max(1,pe);g.save();g.translate(x*C,y*C);if(rot)g.rotate(rot);g.scale(sx,sy);
  const faixa=im=>{for(let i=0;i<N;i++){const y0=Math.floor(H*i/N),y1=Math.min(H,Math.floor(H*(i+1)/N)+1),u=clamp((pe-(y0+y1)/2)/alt,0,1),d=C*(m.x*u*u*1.25+(mexe()?.035*Math.sin(tR*2.3-u*2.6)*u:0));g.drawImage(im,0,y0,W,y1-y0,ox+d,oy+y0,W,y1-y0)}};
  g.globalAlpha=a;faixa(q.c);if(cor){g.globalAlpha=a*ca;faixa(branco(q,cor))}g.restore()}
 /* o que gira: metade passa por trás do corpo, metade pela frente */
